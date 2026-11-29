@@ -208,6 +208,38 @@ textarea{min-height:96px;resize:vertical}
 .fd p{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
 .fd .lk{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}.fd .lk a{font-size:13px;font-weight:700;color:var(--b);text-decoration:none}
 .priv{font-size:12.5px;color:var(--mute);text-align:center;margin:22px 0 4px}
+/* desktop / laptop layout */
+@media(min-width:900px){
+  body{padding:0;background:#fff}
+  .phone{max-width:none;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
+  .appbar{padding:16px max(4vw,32px);border-bottom:1px solid var(--line)}
+  .appbar>*{max-width:none}
+  .prog{margin:0}
+  .body{padding:36px max(4vw,32px) 60px}
+  .body>.scr{max-width:1120px;margin:0 auto}
+  .foot{padding:14px max(4vw,32px);justify-content:center}
+  .foot>*{max-width:520px}
+  /* quiz and result screens: centred column */
+  .body>.scr:not(.cv2){max-width:680px}
+  /* cover: two-column hero */
+  .cv2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:56px;align-items:start}
+  .cv2 .h2o{grid-column:1;padding-top:40px}
+  .cv2 .pv{grid-column:2;grid-row:1/span 2;margin-top:24px}
+  .cv2 .t3{grid-column:1;margin-top:28px}
+  .cv2 .sx,.cv2 .sub,.cv2 .steps,.cv2 .gal,.cv2 .fd,.cv2 .priv{grid-column:1/-1}
+  .cv2 .hx{font-size:56px}
+  .cv2 .lead{font-size:19px;max-width:520px}
+  .cv2 .h2o .btn{width:auto!important;padding:16px 34px}
+  .cv2 .mini{text-align:left}
+  .cv2 .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cv2 .gal{margin:0;padding:0 0 10px}
+  .cv2 .gal img{height:220px}
+  .cv2 .fd{max-width:560px}
+  .cv2 .sx{font-size:28px;margin-top:56px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cel .big{width:360px}
+}
 
 </style>
 </head>
@@ -327,7 +359,7 @@ function render(){
   chrome();const t=T[L],x=X[L];
   if(step===-1){
     const C=COV[L];
-    bd.innerHTML=`<div class="scr">
+    bd.innerHTML=`<div class="scr cv2">
       <section class="h2o"><span class="eyebrow">✦ ${x.pill}</span><h1 class="hx">${x.h1}</h1><p class="lead">${x.lead}</p>
         <button class="btn pri" id="go2" type="button" style="width:100%;margin-top:18px">${x.go} ${ic('arr')}</button>
         <div class="mini">⏱️ ${C.m1} · 🔒 ${C.m2} · 🎁 ${C.m3}</div></section>
