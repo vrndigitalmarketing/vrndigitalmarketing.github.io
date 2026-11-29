@@ -208,13 +208,17 @@ footer p,footer a{font-size:13.5px}
 .phd{padding:72px 0 8px;background:linear-gradient(180deg,var(--paper),#fff)}
 .phd h1{max-width:18em;margin-bottom:14px}.phd p{color:var(--mut);max-width:40em;margin:0}
 .gsec .gal{margin-top:0}.gal.lg9 img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}.pd .pr{font-size:clamp(24px,2.6vw,32px)!important}.pd .for{font-size:15px}
+.pn{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,14px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pn::-webkit-scrollbar{display:none}
+.pn a{flex:none;text-decoration:none;font:500 13px var(--sans,Poppins,sans-serif);color:var(--ink,#2B2F3E);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.pn a.on{background:var(--navy,#1C397F);border-color:var(--navy,#1C397F);color:#fff}
+@media (min-width:1000px){.pn{display:none}}
 @media (max-width:860px){section{padding:68px 0}.sh{margin-bottom:36px}.phd{padding:48px 0 0}}
 </style>
 <header>
 <div class="wrap hb"><a class="lg" href="index.html" aria-label="VRN Digital Marketing home"><img alt="VRN Digital Marketing Company" src="assets/vrn-logo.png"></a>
 <nav class="tn" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html" class=on>Work</a><a href="about.html">About</a><a href="pricing.html">Plans</a><a href="pricing.html#faq">FAQ</a><a class="tcta" href="contact.html">Contact</a></nav><div class="hr"><button class="tg" id="tg" data-skip type="button" aria-label="Change language">ગુજરાતી</button><button class="mn" id="mo" type="button" aria-label="Open menu"><i></i><span>Menu</span></button></div></div>
 <div class="bar" id="bar"><div class="wrap"><a class="bkp" id="bk" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span id="bkl">Back to home</span></a></div></div>
-</header>
+<nav class="pn" aria-label="Pages"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html" class=on>Work</a><a href="about.html">About</a><a href="pricing.html">Plans</a><a href="pricing.html#faq">FAQ</a><a href="contact.html">Contact</a></nav><script>(function(){var n=document.querySelector(".pn"),a=n&&n.querySelector("a.on");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})()</script></header>
 
 <div id="menu" hidden>
 <div class="wrap hb"><a class="lg" href="index.html"><img alt="VRN Digital Marketing Company" src="assets/vrn-logo.png"></a><button class="mn" id="mc" type="button" aria-label="Close menu"><span>Close</span></button></div>
