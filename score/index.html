@@ -356,7 +356,7 @@ I.bolt='<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>';I.users='<circle cx="9" cy="8" r
 QI.push('bolt','users','cal');
 let WORK=null,workBusy=false;
 function loadWork(){if(WORK||workBusy)return;workBusy=true;
-  fetch('../',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(h=>{
+  fetch('../work.html',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(h=>{
     const d=new DOMParser().parseFromString(h,'text/html');
     const im=[...d.querySelectorAll('img[alt]')].filter(i=>/^(Logo design|Social media post design|Work|Portfolio)/i.test(i.getAttribute('alt'))).map(i=>i.getAttribute('src')).filter(u=>u&&(u.startsWith('data:image/')||u.startsWith('assets/')||u.startsWith('/')));
     if(!im.length)return;
