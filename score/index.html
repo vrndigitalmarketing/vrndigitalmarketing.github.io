@@ -93,7 +93,7 @@ textarea{min-height:96px;resize:vertical}
 .rcard .lg img{height:34px;width:auto}
 .dial{position:relative;max-width:260px;margin:0 auto}
 .dial svg{width:100%;height:auto;display:block}
-.dial .num{position:absolute;left:0;right:0;bottom:0}
+.dial .num{position:absolute;left:0;right:0;bottom:0;text-align:center}
 .dial .num b{font-size:60px;line-height:1;display:block;font-weight:800;letter-spacing:-.03em}
 .dial .num small{color:var(--mute);font-size:13px;font-weight:600}
 .badge{display:inline-block;font-weight:800;font-size:15px;padding:8px 16px;border-radius:99px;margin:14px 0 8px}
@@ -180,6 +180,34 @@ textarea{min-height:96px;resize:vertical}
 
 .cvlogo{display:block;width:min(72%,260px);height:auto;margin:4px auto 0}
 .byl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:12px;color:var(--mute)}.byl img{height:26px;width:auto}
+.h2o{padding:6px 0 4px}
+.hx{font-size:clamp(32px,9vw,40px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.hx em{font-style:normal;color:var(--b);background:linear-gradient(transparent 62%,#d9f0df 62%)}
+.lead{margin:0;color:var(--mute);font-size:16.5px}
+.mini{text-align:center;font-size:13px;color:var(--mute);margin-top:10px;font-weight:600}
+.pv{margin-top:26px;border:1px solid var(--line);border-radius:26px;padding:16px 18px 18px;box-shadow:0 20px 50px rgba(28,57,127,.10);background:#fff}
+.pvh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:12.5px}
+.pvh span{background:var(--soft);color:var(--mute);font-weight:700;padding:4px 10px;border-radius:99px}.pvh b{font-weight:700;color:var(--ink2)}
+.pv .cat{margin-top:12px;margin-bottom:0}
+.t3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.t3>*{border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.t3 b{font-size:19px;font-weight:800;color:var(--b);white-space:nowrap}.t3 span{font-size:11.5px;color:var(--mute);line-height:1.3}
+.t3 .st{color:#F4B400;font-size:12px;letter-spacing:-1px}.t3 .st.h{color:#DBE1EA}.t3 b .st{display:inline}
+.sx{font-size:22px;font-weight:800;margin:34px 0 14px;letter-spacing:-.01em}
+.sub{margin:-8px 0 14px;color:var(--mute);font-size:14px}
+.steps{display:grid;gap:10px}
+.stp{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.stp .no{flex:none;width:38px;height:38px;border-radius:12px;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:800}
+.stp:nth-child(2) .no{background:var(--g)}.stp:nth-child(3) .no{background:#33333E}
+.stp b{display:block;font-size:15.5px;font-weight:700}.stp span{font-size:13.5px;color:var(--mute)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.gal img{flex:none;height:150px;width:auto;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;background:#fff}
+.fd{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--sh)}
+.fd img{flex:none;width:88px;height:110px;object-fit:cover;object-position:top;border-radius:18px;background:var(--soft)}
+.fd b{display:block;font-size:17px;font-weight:800}.fd span{display:block;font-size:13px;color:var(--g);font-weight:700}
+.fd p{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+.fd .lk{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}.fd .lk a{font-size:13px;font-weight:700;color:var(--b);text-decoration:none}
+.priv{font-size:12.5px;color:var(--mute);text-align:center;margin:22px 0 4px}
 
 </style>
 </head>
@@ -257,6 +285,10 @@ const X={gu:{apt:'માર્કેટિંગ સ્કોર',pill:'મફ�
 q:'સવાલ',cat:'વિભાગ પ્રમાણે સ્કોર',plan30:'તમારો 30 દિવસનો પ્લાન',wk:'અઠવાડિયું',cp:'રિપોર્ટ કોપી કરો',cpd:'કોપી થઈ ગયો',rep:'માર્કેટિંગ રિપોર્ટ',ready:'તમારો રિપોર્ટ તૈયાર છે',tap:'જોવા માટે ટૅપ કરો',lv:['ધ્યાન આપવાની જરૂર','સારી શરૂઆત','ખૂબ સરસ!']},
 en:{apt:'Marketing Score',pill:'Free business check-up',h1:'How <em>strong</em> is your business online?',lead:'Answer 12 simple questions and get a free report in 1 minute.',ch:['⏱️ 1 minute','🎁 Free','📋 30-day plan'],st:[['1000+','branding clients'],['50+','marketing clients'],['Surat','Gujarat']],go:'Start free check',
 q:'Question',cat:'Score by area',plan30:'Your 30-day plan',wk:'Week',cp:'Copy report',cpd:'Copied',rep:'Marketing report',ready:'Your report is ready',tap:'Tap to view',lv:['Needs attention','Good start','Excellent!']}};
+const GMAP='https://www.google.com/maps/search/?api=1&query=VRN+Digital+Marketing+Silver+Trade+Center+Mota+Varachha+Surat';
+const GAL=['logo-1.webp','post-1.webp','logo-2.webp','post-2.webp','logo-3.webp','post-3.webp','logo-5.webp','post-4.webp','logo-6.webp'];
+const COV={gu:{m1:'1 મિનિટ',m2:'લૉગિન નહીં',m3:'100% મફત',sample:'ઉદાહરણ રિપોર્ટ',bars:[['સોશિયલ મીડિયા',83],['Google પર હાજરી',50],['WhatsApp અને વેચાણ',33]],g:'Google રેટિંગ (73 રિવ્યૂ)',b:'બ્રાન્ડિંગ ક્લાયન્ટ્સ',d:'ડિજિટલ માર્કેટિંગ ક્લાયન્ટ્સ',how:'કેવી રીતે કામ કરે છે',st:[['12 સરળ સવાલ','ફક્ત ટૅપ કરો, ટાઇપિંગ નહીં'],['તરત સ્કોર અને રિપોર્ટ','6 વિભાગનો સ્કોર અને 30 દિવસનો પ્લાન'],['2 દિવસમાં ફુલ ઓડિટ','VRN ટીમ તમારા બિઝનેસનો મફત ઓડિટ મોકલશે']],work:'અમારું કામ',worksub:'VRN એ સુરતના બિઝનેસ માટે બનાવેલી ડિઝાઇન',workalt:'VRN ડિઝાઇન',who:'તમારા બિઝનેસને સંભાળશે',role:'Founder, VRN Digital Marketing',addr:'3rd Floor, Silver Trade Center, 327, Mota Varachha, Surat',map:'ઓફિસ Google Maps પર',site:'વેબસાઇટ',priv:'આ ટૂલ તમારી માહિતી ક્યાંય સેવ કરતું નથી. તમે જાતે મોકલો ત્યારે જ VRN ટીમને મળે છે.'},
+en:{m1:'1 minute',m2:'No login',m3:'100% free',sample:'Sample report',bars:[['Social media',83],['Google presence',50],['WhatsApp & sales',33]],g:'Google rating (73 reviews)',b:'branding clients',d:'digital marketing clients',how:'How it works',st:[['12 simple questions','Just tap, no typing'],['Instant score & report','6 area scores and a 30-day plan'],['Full audit in 2 days','The VRN team sends your free business audit']],work:'Our work',worksub:'Designs VRN made for businesses in Surat',workalt:'VRN design',who:'Who will handle your business',role:'Founder, VRN Digital Marketing',addr:'3rd Floor, Silver Trade Center, 327, Mota Varachha, Surat',map:'Office on Google Maps',site:'Website',priv:'This tool saves nothing. Your details reach the VRN team only when you send them.'}};
 const EMO=[['💡','📈','💪','🚀','✨','🎯'],['👏','📈','⭐','🚀','✨','💚'],['🎉','🏆','⭐','💚','🚀','🥳']],LVE=['💡','🚀','🏆'];
 const P='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
 const I={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C10 4 7 4 7 6s3 2 5 2c2 0 5 0 5-2s-3-2-5 2"/>',
@@ -285,14 +317,25 @@ function chrome(){$('apt').textContent=X[L].apt;$('bk').classList.toggle('ghost'
 function render(){
   chrome();const t=T[L],x=X[L];
   if(step===-1){
-    bd.innerHTML=`<div class="scr cover"><div class="cv-art"><span class="ring" style="width:340px;height:340px;left:50%;top:50%;margin:-170px 0 0 -170px"></span><span class="ring" style="width:230px;height:230px;left:50%;top:50%;margin:-115px 0 0 -115px"></span>
-      <img class="cvlogo" src="${LOGO}" alt="VRN Digital Marketing" style="position:relative;width:62%;margin-bottom:10px">
-      <div class="dial" style="max-width:220px">${dial(78,'#2C8542')}<div class="num"><b style="color:#2C8542;font-size:48px">78</b><small>${t.outof}</small></div></div>
-      <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px">${x.ch.map((c,i)=>`<span class="chipf" style="position:static;animation-delay:${-i*1.2}s">${c}</span>`).join('')}</div></div></div>
-      <div><span class="eyebrow">✦ ${x.pill}</span></div><h1>${x.h1}</h1><p class="lead">${x.lead}</p>
-      <div class="stats">${x.st.map(z=>`<div><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div></div>`;
+    const C=COV[L];
+    bd.innerHTML=`<div class="scr">
+      <section class="h2o"><span class="eyebrow">✦ ${x.pill}</span><h1 class="hx">${x.h1}</h1><p class="lead">${x.lead}</p>
+        <button class="btn pri" id="go2" type="button" style="width:100%;margin-top:18px">${x.go} ${ic('arr')}</button>
+        <div class="mini">⏱️ ${C.m1} · 🔒 ${C.m2} · 🎁 ${C.m3}</div></section>
+      <section class="pv"><div class="pvh"><span>${C.sample}</span><b>Smile Dental Clinic</b></div>
+        <div class="dial" style="max-width:200px">${dial(78,'#2C8542')}<div class="num"><b style="color:#2C8542;font-size:44px">78</b><small>${t.outof}</small></div></div>
+        ${C.bars.map((b,i)=>`<div class="cat"><div class="cl"><span>${b[0]}</span><b style="color:${colOf(b[1])}">${b[1]}%</b></div><div class="tr"><i data-w="${b[1]}%" style="background:${colOf(b[1])}"></i></div></div>`).join('')}</section>
+      <section class="t3"><a class="g" href="${GMAP}" target="_blank" rel="noopener"><b>4.3 <span class="st">★★★★</span><span class="st h">★</span></b><span>${C.g}</span></a><div><b>1000+</b><span>${C.b}</span></div><div><b>50+</b><span>${C.d}</span></div></section>
+      <h2 class="sx">${C.how}</h2>
+      <section class="steps">${C.st.map((s,i)=>`<div class="stp"><span class="no">${i+1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</section>
+      <h2 class="sx">${C.work}</h2><p class="sub">${C.worksub}</p>
+      <div class="gal" tabindex="0">${GAL.map((g,i)=>`<img src="../assets/${g}" alt="${C.workalt} ${i+1}" loading="lazy">`).join('')}</div>
+      <h2 class="sx">${C.who}</h2>
+      <section class="fd"><img src="../assets/founder.webp" alt="Nimisha Variya"><div><b>Nimisha Variya</b><span>${C.role}</span><p>${C.addr}</p>
+        <div class="lk"><a href="${GMAP}" target="_blank" rel="noopener">📍 ${C.map}</a><a href="https://www.instagram.com/vrndigitalmarketing/" target="_blank" rel="noopener">📸 Instagram</a><a href="https://vrndigitalmarketing.com" target="_blank" rel="noopener">🌐 ${C.site}</a></div></div></section>
+      <p class="priv">🔒 ${C.priv}</p></div>`;
     ft.innerHTML=`<button class="btn pri" id="go" type="button">${x.go} ${ic('arr')}</button>`;
-    $('go').onclick=()=>{step=0;render()};anim();return;
+    $('go').onclick=$('go2').onclick=()=>{step=0;render()};anim();return;
   }
   if(step===0){
     bd.innerHTML=`<div class="scr"><div class="kick">${t.step(1,N)}</div><h2>${t.s0}</h2>
@@ -339,7 +382,7 @@ function result(){
     <div class="sh">${t.lead}</div>
     <div class="box lead"><p>${t.leadp}</p><label class="f" for="yn">${t.yn}</label><input id="yn" autocomplete="name"><label class="f" for="ph2">${t.ph}</label><input id="ph2" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" style="margin-bottom:6px"><div class="err" id="er2" style="margin-top:4px"></div></div>
     <div style="text-align:center;margin-top:8px"><button class="lnk" id="cpr" type="button">${ic('copy')} <span>${x.cp}</span></button><button class="lnk" id="fbl" type="button">⭐ <span>${L==='gu'?'પ્રતિભાવ આપો':'Give feedback'}</span></button></div>
-    <p class="note">${t.call}<span style="white-space:nowrap">${WAshow}</span></p></div>`;
+    <section class="t3" style="margin-top:22px"><a class="g" href="${GMAP}" target="_blank" rel="noopener"><b>4.3 <span class="st">★★★★</span><span class="st h">★</span></b><span>${COV[L].g}</span></a><div><b>1000+</b><span>${COV[L].b}</span></div><div><b>50+</b><span>${COV[L].d}</span></div></section><section class="fd" style="margin-top:14px"><img src="../assets/founder.webp" alt="Nimisha Variya"><div><b>Nimisha Variya</b><span>${COV[L].role}</span><p>${COV[L].addr}</p></div></section><p class="note">${t.call}<span style="white-space:nowrap">${WAshow}</span></p></div>`;
   ft.innerHTML=`<button class="btn sec" id="re" type="button" aria-label="${t.again}">${ic('re')}</button><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">${ic('wa')} ${t.send}</a>`;
   $('bnm').textContent=info.name.trim()?info.name.trim()+': ':'';anim();
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let n=red?s:0;$('sc').textContent=n;
