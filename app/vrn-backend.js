@@ -87,4 +87,8 @@ async function start(){const{data:{session}}=await sb.auth.getSession();if(!sess
  hideScreen();if(booted)return;booted=true;await pull();live();menuBtn();ready&&ready()}
 function boot(){return new Promise(r=>{ready=r;start().catch(e=>loginForm('in','Could not connect. Check the internet and try again.'))})}
 const user={id:async()=>uidv,isOwner:()=>isOwn};
-return{boot,db,user,assets,dl}})();
+async function ask(text){const {data}=await sb.auth.getSession();if(!data||!data.session)throw new Error('Please sign in again');
+  const r=await fetch(URL_+'/functions/v1/VRN-AI',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({contents:[{role:'user',parts:[{text}]}]})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error==='daily_limit'?'Your VRN AI questions for today are finished':d.error==='ai_busy'?'VRN AI is busy, try again in a few minutes':'VRN AI error');
+  try{sb.from('ai_log').insert({q:'(work app) '+text.split('\n')[0].slice(0,200)}).then(()=>{},()=>{})}catch(e){}return d.text||''}
+return{boot,db,user,assets,dl,ask}})();

@@ -152,7 +152,7 @@ label.btn{display:inline-block;text-align:center;border-radius:11px;padding:10px
 <input type="file" id="sf" accept="image/*" capture="user" style="position:absolute;opacity:0;width:1px;height:1px;left:-9999px" onchange="photoTaken(this)">
 <main id="app"><p class="mu">Loading…</p></main></div></div><nav class="bnav" id="bnav" style="display:none"></nav><div class="sheet" id="more" onclick="if(event.target===this)this.classList.remove('on')"><div class="in" id="morein"></div></div>
 <script src="supabase.min.js"></script>
-<script src="vrn-backend.js?v=2"></script>
+<script src="vrn-backend.js?v=3"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 <script>
 var __m={};function __req(n){n=n.split("/").pop().replace(".js","");var o=__m[n];if(!o.l){var m={exports:{}};o.f(m,m.exports);o.v=m.exports;o.l=1}return o.v}
@@ -2358,4 +2358,4 @@ function slipExtra(sid,ym,R){const s=D.staff.find(x=>x.id===sid);if(!s||s.role!=
 
 function setSf(k){sfKind=k;$('sf').setAttribute('capture',k==='in'?'user':'environment')}
 init()
-</script><script src="dm.js?v=1"></script></body></html>
+</script><script src="dm.js?v=2"></script></body></html>

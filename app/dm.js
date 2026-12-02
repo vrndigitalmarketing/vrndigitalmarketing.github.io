@@ -186,7 +186,7 @@ function dmMonthly(c){const ym=dmYm||addDaysFrom(today().slice(0,7)+'-01',-1).sl
    <div class="row noprint"><input id="mr_sum" placeholder="Summary in 1 sentence (goal vs result, why)" value="${esc(R.sum||'')}"></div>
    <div class="row noprint"><input id="mr_top" placeholder="Top 3 creatives and lessons" value="${esc(R.top||'')}"><input id="mr_no" placeholder="What did not work and why" value="${esc(R.no||'')}"></div>
    <div class="row noprint"><input id="mr_next" placeholder="Next month plan + budget" value="${esc(R.next||'')}"><input id="mr_need" placeholder="What we need from the client" value="${esc(R.need||'')}">${dmOrg(c)?'':`<input id="mr_total" type="number" placeholder="Client’s total sales ₹ (for MER)" value="${R.total||''}">`}</div>
-   <div class="row noprint"><button onclick="dmMSave('${c.id}','${ym}')">Save report</button>${owner&&R.ym?`<button class="s" onclick="save('dmlog','${c.id}_m_${ym}',{approved:true},1)">${R.approved?'Approved ✔':'Approve'}</button>`:''}<button class="s" onclick="window.print()">Print / save PDF</button>${R.ym?`<a class="wa" target="_blank" rel="noopener" href="${esc(waLink(c.phone,'Hello '+c.name+' 🙏\nYour monthly report for '+ym+' from VRN Digital Marketing:\n\n'+(R.sum||'')+'\n\nWe are sending the full report PDF here.'))}">WhatsApp</a>`:''}</div>
+   <div class="row noprint"><button class="s" id="mr_ai" onclick="dmAI('${c.id}','${ym}')">✨ Write with VRN AI</button></div><div class="row noprint"><button onclick="dmMSave('${c.id}','${ym}')">Save report</button>${owner&&R.ym?`<button class="s" onclick="save('dmlog','${c.id}_m_${ym}',{approved:true},1)">${R.approved?'Approved ✔':'Approve'}</button>`:''}<button class="s" onclick="window.print()">Print / save PDF</button>${R.ym?`<a class="wa" target="_blank" rel="noopener" href="${esc(waLink(c.phone,'Hello '+c.name+' 🙏\nYour monthly report for '+ym+' from VRN Digital Marketing:\n\n'+(R.sum||'')+'\n\nWe are sending the full report PDF here.'))}">WhatsApp</a>`:''}</div>
    <div class="paper" style="margin-top:12px">${lh()}<h2 class="dh">Monthly Marketing Report · ${esc(ym)}</h2><p><b>${esc(c.name)}</b> · ${esc(c.plan||'')}</p>
    <p><b>Result:</b> ${goalLine}${R.sum?' — '+esc(R.sum):''}</p>
    <table class="ft"><tr><th>KPI</th><th>This month</th><th>Last month</th>${dmOrg(c)?'':'<th>Change</th>'}</tr>${rows.map(r=>`<tr>${r.map((x,i)=>i===0?`<th>${esc(x)}</th>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>
@@ -205,3 +205,19 @@ function dmReports(){const ym=today().slice(0,7);const L=D.dm.filter(dmMine);
     <table class="ft" style="margin-top:8px"><tr><th>Client</th><th>Result</th><th>Focus</th><th>Minutes</th><th>Daily logs</th></tr>${cs.map(c=>{const M=dmMonth(c,ym),r=dmResult(c),f=dmFocus(c);return `<tr><td>${esc(c.name)}</td><td>${r.p==null?'–':r.p+'%'}</td><td>${f.p==null?'–':f.p+'%'}</td><td>${M.mins}</td><td>${M.logs}</td></tr>`}).join('')}</table></div>`});
   return L.length?h:h+'<p class="mu">No client accounts yet.</p>'}
 try{Object.assign(GU,{"Digital Marketing":"ડિજિટલ માર્કેટિંગ","DM reports":"DM રિપોર્ટ","My clients":"મારા ક્લાયન્ટ","+ New client account":"+ નવું ક્લાયન્ટ એકાઉન્ટ","All good.":"બધું બરાબર."})}catch(e){}
+
+async function dmAI(cid,ym){const c=D.dm.find(x=>x.id===cid);if(!c||typeof VRN==='undefined'||!VRN.ask)return say('VRN AI is not available');
+  const b=$('mr_ai');if(b){b.disabled=true;b.textContent='VRN AI is writing…'}
+  const M=dmMonth(c,ym),pm=addDaysFrom(ym+'-01',-1).slice(0,7),P=dmMonth(c,pm),N=dmNums(c);
+  const W=dmLogs(c.id,'weekly').filter(w=>(w.date||'').slice(0,7)===ym).map(w=>`${w.date}: spend ${n0(w.spend)}, results ${n0(w.res)}, CTR ${w.ctr||'-'}%, good leads ${n0(w.qual)}, sales ${n0(w.sales)}, posts ${n0(w.posts)}, reels ${n0(w.reels)}, reach ${n0(w.reach)}. Worked: ${w.w||'-'}. Changed: ${w.c||'-'}. Next: ${w.n||'-'}. Need: ${w.need||'-'}`).join('\n');
+  const CH=dmLogs(c.id,'change').filter(l=>(l.date||'').slice(0,7)===ym).map(l=>`${l.date}: ${l.what} (${l.why||''})`).join('\n');
+  const prompt=`You write the monthly marketing report for a client of VRN Digital Marketing (Surat). Use ONLY the numbers below, never invent numbers. Simple English a business owner understands.
+Client: ${c.name}. Plan: ${c.plan}. Type: ${c.type}. Monthly goal: ${n0(c.goal)} ${c.unit||'results'}. Ad budget: ₹${n0(c.budget)}. Max cost per result: ${N.max?'₹'+N.max:'not set'}.
+This month (${ym}): spend ₹${M.spend}, results ${M.res}, good leads ${M.qual}, sales ${M.sales}, revenue ₹${M.rev}, posts ${M.posts}, reels ${M.reels}, reach ${M.reach}, new followers ${M.fol}, new creatives tested ${M.newCre}.
+Last month (${pm}): spend ₹${P.spend}, results ${P.res}, good leads ${P.qual}, sales ${P.sales}, posts ${P.posts}, reels ${P.reels}.
+Weekly notes:\n${W||'none'}\nChanges made:\n${CH||'none'}
+Return ONLY JSON with these keys, each one short (1-2 sentences): {"sum":"goal vs result and why","top":"top creatives and lessons","no":"what did not work and why","next":"next month plan and budget","need":"what we need from the client"}`;
+  try{let t=await VRN.ask(prompt);t=t.replace(/```(json)?/g,'');const a=t.indexOf('{'),z=t.lastIndexOf('}');const j=JSON.parse(t.slice(a,z+1));
+    [['sum','mr_sum'],['top','mr_top'],['no','mr_no'],['next','mr_next'],['need','mr_need']].forEach(([k,id])=>{if(j[k]&&$(id))$(id).value=j[k]});say('Draft ready. Check it, then press Save report.')}
+  catch(e){say(e.message||'VRN AI could not write the report')}
+  if(b){b.disabled=false;b.textContent='✨ Write with VRN AI'}}
