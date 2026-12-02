@@ -1449,7 +1449,7 @@ async function init(){
   await VRN.boot();user=VRN.user;db=VRN.db;assets=VRN.assets;dl=VRN.dl;
   if(!db||!user){$('app').innerHTML='<div class="card">Sign-in is required to use this app.</div>';return}
   me=await user.id();owner=user.isOwner();
-  const cols=['orders','tasks','leads','staff','config','notes','dr'];
+  const cols=['orders','tasks','leads','staff','config','notes','dr','dm','dmlog'];
   cols.forEach(n=>db.collection(n).onSnapshot(s=>{D[n]=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(n==='staff'){subF();if(owner)D.staff.forEach(x=>subMeet(x.id))}render(true)},()=>{}));
   db.collection('attendance').onSnapshot(q=>{D.attendance=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
   db.collection('leaves').onSnapshot(q=>{D.leaves=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
@@ -1465,18 +1465,18 @@ const canSell=()=>role==='sales'||role==='owner';
 function render(auto){
   {const hl=$('hlogo');if(hl&&!hl.getAttribute('src')&&typeof LOGO!=='undefined')hl.src=LOGO}
   const my=D.staff.find(s=>s.id===me);role=owner?viewAs:(my?my.role:null);
-  if(owner)$('vw').innerHTML='<span class="mu">Who do you want to view as? </span><select onchange="this.blur();viewAs=this.value;tab=\'\';render()"><option value="owner"'+(viewAs==='owner'?' selected':'')+'>Owner (All)</option><option value="sales"'+(viewAs==='sales'?' selected':'')+'>Sales</option><option value="service"'+(viewAs==='service'?' selected':'')+'>Service</option></select>';
-  $('who').textContent=owner?'Owner':(my?my.name+' · '+(my.role==='sales'?'Sales':'Service'):'');
+  if(owner)$('vw').innerHTML='<span class="mu">Who do you want to view as? </span><select onchange="this.blur();viewAs=this.value;tab=\'\';render()"><option value="owner"'+(viewAs==='owner'?' selected':'')+'>Owner (All)</option><option value="sales"'+(viewAs==='sales'?' selected':'')+'>Sales</option><option value="service"'+(viewAs==='service'?' selected':'')+'>Graphic Design</option><option value="dm"'+(viewAs==='dm'?' selected':'')+'>Digital Marketing</option></select>';
+  $('who').textContent=owner?'Owner':(my?my.name+' · '+(my.role==='sales'?'Sales':my.role==='dm'?'Digital Marketing':'Graphic Design'):'');
   $('avt').textContent=ini();
   $('langb').innerHTML=owner?`<span class="lang" title="App language (owner only)"><button class="${LANG==='en'?'on':''}" onclick="setLang('en')">EN</button><button class="${LANG==='gu'?'on':''}" onclick="setLang('gu')">ગુ</button></span>`:'';
   const a=$('app');if(auto&&busy)return;
   if(auto&&document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.type!=='file')return;
   autoCxPersist();
   if(!role){a.innerHTML=joinForm();$('side').innerHTML='';$('bnav').style.display='none';trAll();return}
-  const tabs=role==='sales'?[['z','Today'],['l','Leads'],['o','Orders'],['g','Target & salary'],['y','Daily report'],['q','Proposal'],['f','Meetings'],['m','Attendance'],['v','Leave'],['k','Tasks'],['h','Help']]:role==='service'?[['z','Today'],['t','Designs'],['a','All tasks'],['m','Attendance'],['v','Leave'],['h','Help']]:[['z','Today'],['o','Orders'],['g','Sales team'],['l','Leads'],['q','Proposal'],['d','Audit'],['c','Clients'],['x','CRM & Sheets'],['r','Report'],['k','Tasks'],['m','Attendance'],['e','Employees'],['p','Payroll'],['v','Leave'],['f','Meetings'],['h','Help']];
+  const tabs=role==='dm'?[['z','Today'],['u','My clients'],['w','Reports'],['m','Attendance'],['v','Leave'],['h','Help']]:role==='sales'?[['z','Today'],['l','Leads'],['o','Orders'],['g','Target & salary'],['y','Daily report'],['q','Proposal'],['f','Meetings'],['m','Attendance'],['v','Leave'],['k','Tasks'],['h','Help']]:role==='service'?[['z','Today'],['t','Designs'],['a','All tasks'],['m','Attendance'],['v','Leave'],['h','Help']]:[['z','Today'],['o','Orders'],['u','Digital Marketing'],['w','DM reports'],['g','Sales team'],['l','Leads'],['q','Proposal'],['d','Audit'],['c','Clients'],['x','CRM & Sheets'],['r','Report'],['k','Tasks'],['m','Attendance'],['e','Employees'],['p','Payroll'],['v','Leave'],['f','Meetings'],['h','Help']];
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
   const lbl=(tabs.find(t=>t[0]===tab)||['',''])[1],dt=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  a.innerHTML=`<div class="ptitle noprint"><h2>${lbl}</h2><span>${dt}</span></div>`+({z:home,o:orders,l:leads,t:todayWork,a:allWork,d:audit,c:clients,x:crmTab,r:reports,k:taskForm,q:propendTab,h:()=>help()+hrHelp(),m:attend,e:empView,p:payroll,v:leaveTab,f:meet,g:()=>role==='owner'?salesTeam():targetPage(me),y:dailyRep})[tab]();
+  a.innerHTML=`<div class="ptitle noprint"><h2>${lbl}</h2><span>${dt}</span></div>`+({z:home,o:orders,l:leads,t:todayWork,a:allWork,d:audit,c:clients,x:crmTab,r:reports,k:taskForm,q:propendTab,h:()=>help()+hrHelp(),m:attend,e:empView,p:payroll,v:leaveTab,f:meet,g:()=>role==='owner'?salesTeam():targetPage(me),y:dailyRep,u:dmTab,w:dmReports})[tab]();
   navRender(tabs);
   if(lastOrd){const e=$('qrl_'+lastOrd),o=D.orders.find(x=>x.id===lastOrd);if(e&&o)drawQR(e,o)}
   if(qrOpen){const e=$('qr_'+qrOpen),o=D.orders.find(x=>x.id===qrOpen);if(e&&o)drawQR(e,o)}
@@ -1999,7 +1999,7 @@ function joinForm(){
   const r=(l,i,t)=>`<tr><th>${l}</th><td><input id="${i}"${t?` type="${t}"`:''} autocomplete="off"></td></tr>`;
   return `<div class="hero"><b>Welcome to VRN Digital Marketing</b><div class="mu">Please complete your employee details form to get started.</div></div><div class="paper">${lh()}<h2 class="dh">Employee Details Form</h2><table class="ft">
 <tr><th>Full name</th><td><input id="jn" autocomplete="off"></td></tr>
-<tr><th>Role</th><td><select id="jr"><option value="sales">Sales</option><option value="service">Service (Design)</option></select></td></tr>
+<tr><th>Role</th><td><select id="jr"><option value="sales">Sales</option><option value="service">Graphic Design</option><option value="dm">Digital Marketing</option></select></td></tr>
 ${r('Date of birth','jdob','date')}${r('Mobile number','jp','tel')}${r('Email','jem','email')}${r('Current address','ja')}${r('Permanent address','jpa')}${r('Aadhaar number','jd')}${r('PAN number','jx')}${r('Bank name & branch','jbk')}${r('Bank account number','jb')}${r('IFSC code','ji')}${r('Highest qualification','jql')}${r('Previous experience','jex')}${r('Emergency contact (name & relation)','je')}${r('Emergency contact number','jq','tel')}</table>
 <label class="mu" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="jck" style="width:auto;margin-top:3px"> I declare that the information given above is true and complete. I will inform the company of any change.</label>
 <p class="mu">This information is visible to the owner only.</p><button class="big s" onclick="join()">Submit form</button><div class="pf">VRN Digital Marketing | Employee Details Form</div></div>`
@@ -2083,6 +2083,7 @@ function home(){
   const t=today(),ym=t.slice(0,7),big=(x,tb,c)=>`<button class="big ${c||''}" onclick="go('${tb}')">${x}</button>`,r=att(me,t);
   const attC=`<div class="card"><b>${r?(r.ok===false?'⏳ Attendance marked ('+r.in+') · Awaiting owner approval':r.out?'✅ Day completed':'✅ Attendance marked · '+r.in):'⏳ Attendance not marked yet'}</b>${big(r?'Attendance / Breaks':'📸 Mark attendance','m',r?'g':'')}</div>`;
   let h='';
+  if(role==='dm'){return attC+(typeof dmToday==='function'?dmToday():'')}
   if(role==='service'){
     const L=D.tasks.filter(x=>x.status!=='done'&&(x.kind==='quota'||x.due<=t)&&vis(x)),od=D.tasks.filter(x=>x.assignee===me&&overdue(x)),R=report(me,ym),lw=lateWork(me,ym).length;
     h+=`<div class="hero2"><div><small>Your salary this month (so far)</small><b class="num">${money(R.net)}</b></div><div class="m">${lw?lw+' late task date(s) = half-day cut each. Finish on time to keep full salary.':'Finish every task by its due date to keep your full salary.'}</div></div>`;
@@ -2230,10 +2231,10 @@ function siteCard(){return `<div class="card"><b>🌐 Share the company website<
 function svcInfo(o){if(!o||!o.id)return '';const P=PROD[o.pi]||[],it=(P[3]||[]).concat(o.extra?(P[4]||[]):[]);
   return `<details><summary class="mu">📋 Work details and what to deliver</summary><div class="mu" style="line-height:1.8;margin-top:4px">${o.desc?'<b>Details:</b> '+esc(o.desc)+'<br>':''}<b>${esc(P[0]||'')}</b>${o.kind==='monthly'?' (monthly)':''}<br>${it.map(x=>'• '+esc(x[0])+(x[1]>1?' × '+x[1]+(x[4]==='q'?' per month':''):'')+' · within '+x[2]+' day'+(x[2]>1?'s':'')).join('<br>')}</div></details>`}
 /* --- navigation --- */
-const IC={z:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',o:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',l:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.2 2.6 3.5 5.5"/>',g:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',y:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',q:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',f:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',m:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',v:'<path d="M5 21V4h11l-1.5 4L16 12H5"/>',k:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',h:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/>',t:'<path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/>',a:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',d:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',c:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',r:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',e:'<circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2 20c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M14 15.7c.9-.2 1.9-.2 3-.2 3 0 5.4 1.5 6 4.5"/>',p:'<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M7 15h3"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+const IC={u:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',w:'<path d="M6 2h9l5 5v15H6z"/><path d="M9 13h6M9 17h6"/>',z:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',o:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',l:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.2 2.6 3.5 5.5"/>',g:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',y:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',q:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',f:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',m:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',v:'<path d="M5 21V4h11l-1.5 4L16 12H5"/>',k:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',h:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/>',t:'<path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/>',a:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',d:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',c:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',r:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',e:'<circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2 20c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M14 15.7c.9-.2 1.9-.2 3-.2 3 0 5.4 1.5 6 4.5"/>',p:'<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M7 15h3"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
 IC.x='<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>';
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]||IC.z}</svg>`;
-const BN={sales:['z','l','o','g'],service:['z','t','a','m'],owner:['z','o','g','m']};
+const BN={sales:['z','l','o','g'],service:['z','t','a','m'],dm:['z','u','w','m'],owner:['z','o','g','m']};
 
 /* ---------- CRM & SHEETS (owner) · merged with live version 1795317179-08e9 ---------- */
 let crm={s:'clients',cat:'',q:'',due:false,idb:false,ym:'',svc:''};
@@ -2256,7 +2257,7 @@ function crmData(){
   const Ld=D.leads.slice().sort((a,b)=>(a.next||'')<(b.next||'')?-1:1).map(l=>[l.name||'',String(l.phone||''),l.note||'',l.next||'',l.done?'Converted to order':'Open',sName(l.by)]);
   const oBy={};D.orders.forEach(o=>oBy[o.id]=o);
   const T=D.tasks.slice().sort((a,b)=>(a.due||'')<(b.due||'')?-1:1).map(t=>{const o=oBy[t.orderId]||{};return [t.code||'',t.label||t.title||'',o.client||t.client||'',catOfO(o),t.product||'',t.assigneeName||'',ST[t.status]||t.status||'',t.due||'',t.kind==='quota'?((t.count||0)+' / '+t.total):'',t.mins||'']});
-  const E=D.staff.map(s=>{const h=hrd(s.id);const r=[s.name||'',s.role==='sales'?'Sales':s.role==='service'?'Service':s.role||'',h.phone||'',h.email||'',h.dob||'',h.address||'',h.paddr||'',h.qual||'',h.exp||'',h.emg||'',h.emgp||'',s.join||h.join||'',+h.salary||+s.salary||''];if(crm.idb)r.push(h.aadhaar||'',h.pan||'',h.bank||'',h.bankbr||'',h.ifsc||'');return r});
+  const E=D.staff.map(s=>{const h=hrd(s.id);const r=[s.name||'',s.role==='sales'?'Sales':s.role==='service'?'Graphic Design':s.role==='dm'?'Digital Marketing':s.role||'',h.phone||'',h.email||'',h.dob||'',h.address||'',h.paddr||'',h.qual||'',h.exp||'',h.emg||'',h.emgp||'',s.join||h.join||'',+h.salary||+s.salary||''];if(crm.idb)r.push(h.aadhaar||'',h.pan||'',h.bank||'',h.bankbr||'',h.ifsc||'');return r});
   const A=D.attendance.filter(a=>String(a.date||'').startsWith(ym)).sort((a,b)=>a.date<b.date?1:-1).map(a=>[a.date,a.name||sName(a.sid),a.in||'',a.out||'',a.ok===false?'Waiting for owner approval':'Approved',(a.br||[]).length?outMin(a)+' min':'']);
   const PY=D.staff.map(s=>{let r={};try{r=report(s.id,ym)}catch(e){r={}}return [s.name||'',s.role==='sales'?'Sales':'Service',ym,+r.sal||0,r.abs||0,r.late||0,r.half||0,+r.amt||0,+r.net||0]});
   const LV=D.leaves.slice().sort((a,b)=>(b.date||'')<(a.date||'')?-1:1).map(l=>[l.name||sName(l.sid),l.date||'',l.reason||'',l.st==='ok'?'Approved':l.st==='no'?'Rejected':'Pending']);
@@ -2333,7 +2334,7 @@ function crmDl(mode){
 }
 function navRender(tabs){
   const lab=k=>(tabs.find(t=>t[0]===k)||[k,k])[1];
-  $('side').innerHTML=`<div class="lg"><img src="${typeof LOGO!=='undefined'?LOGO:''}" alt="VRN"><b>WORK APP</b></div><div class="who"><div class="avt">${esc(ini())}</div><div><b>${esc(owner?'Owner':myName())}</b><small>${role==='sales'?'Sales':role==='service'?'Service':'Owner · all departments'}</small></div></div><div class="snav">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')">${icon(t[0])}<span>${t[1]}</span></button>`).join('')}</div>${sideSum()}`;
+  $('side').innerHTML=`<div class="lg"><img src="${typeof LOGO!=='undefined'?LOGO:''}" alt="VRN"><b>WORK APP</b></div><div class="who"><div class="avt">${esc(ini())}</div><div><b>${esc(owner?'Owner':myName())}</b><small>${role==='sales'?'Sales':role==='service'?'Graphic Design':role==='dm'?'Digital Marketing':'Owner · all departments'}</small></div></div><div class="snav">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')">${icon(t[0])}<span>${t[1]}</span></button>`).join('')}</div>${sideSum()}`;
   const bn=(BN[role]||[]).filter(k=>tabs.some(t=>t[0]===k)),inMore=!bn.includes(tab);
   $('bnav').style.display='';
   $('bnav').innerHTML=bn.map(k=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${icon(k)}<span>${lab(k)}</span></button>`).join('')+`<button class="${inMore?'on':''}" onclick="$('more').classList.add('on')">${icon('more')}<span>More</span></button>`;
@@ -2357,4 +2358,4 @@ function slipExtra(sid,ym,R){const s=D.staff.find(x=>x.id===sid);if(!s||s.role!=
 
 function setSf(k){sfKind=k;$('sf').setAttribute('capture',k==='in'?'user':'environment')}
 init()
-</script></body></html>
+</script><script src="dm.js?v=1"></script></body></html>
