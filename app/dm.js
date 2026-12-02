@@ -75,7 +75,7 @@ function dmAlerts(c){const t=today(),A=[],n=dmDay(c);if(c.status==='paused'||!c.
   return A}
 const pill=(x,lab)=>x&&x.p!=null?`<span class="tag ${x.col}">${lab} ${x.p}%</span>`:`<span class="tag">${lab} –</span>`;
 function dmFest(){const t=today(),y=+t.slice(0,4),out=[];DM_FEST.forEach(f=>{[y,y+1].forEach(yy=>{const d=yy+'-'+String(f[0]).padStart(2,'0')+'-'+String(f[1]).padStart(2,'0');const k=(Date.parse(d)-Date.parse(t))/864e5;if(k>=0&&k<=28)out.push(f[2]+' on '+d+' ('+Math.round(k)+' days): prepare creatives and audiences now')})});return out}
-function waLink(ph,txt){let d=String(ph||'').replace(/\D/g,'');if(d.length===10)d='91'+d;return 'https://wa.me/'+(d.length>=11?d:'')+'?text='+encodeURIComponent(txt)}
+function waLink(ph,txt){let d=owner?String(ph||'').replace(/\D/g,''):'';if(d.length===10)d='91'+d;return 'https://wa.me/'+(d.length>=11?d:'')+'?text='+encodeURIComponent(txt)}
 
 /* ---------- main tab ---------- */
 function dmTab(){const L=D.dm.filter(dmMine).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
@@ -147,7 +147,7 @@ function dmClient(c){const n=dmDay(c),r=dmResult(c),f=dmFocus(c),N=dmNums(c),st=
    <div class="row"><input id="lw_ctr" type="number" step="0.01" placeholder="CTR %"><input id="lw_clicks" type="number" placeholder="Link clicks"><input id="lw_qual" type="number" placeholder="Good-quality leads"><input id="lw_sales" type="number" placeholder="Sales from leads"><input id="lw_newCre" type="number" placeholder="New creatives tested"></div>`}
    <div class="row"><input id="lw_w" placeholder="What worked"><input id="lw_c" placeholder="What we changed"></div><div class="row"><input id="lw_n" placeholder="What we test next week"><input id="lw_need" placeholder="What we need from the client"></div>
    <div class="row"><label class="btn s">📎 Ads Manager screenshot<input type="file" id="lw_shot" accept="image/*" style="display:none"></label><button onclick="dmWeekly('${c.id}')">Save weekly update</button></div>
-   ${WL.slice(0,6).map(w=>`<div style="border-top:1px solid var(--bd);padding:8px 0"><b>${esc(w.date)}</b> <span class="tag ${w.sent?'ok':'wr'}">${w.sent?'Sent':'Not sent'}</span><div class="mu">${dmOrg(c)?n0(w.posts)+' posts · '+n0(w.reels)+' reels · reach '+n0(w.reach):money(w.spend)+' · '+n0(w.res)+' results · CTR '+(w.ctr||'-')+'%'}${w.shot?` · <a href="${esc(w.shot)}" target="_blank" rel="noopener">screenshot</a>`:''}</div>${dmDiag(c,w)}<div class="row"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(c.phone,dmWeekMsg(c,w)))}" onclick="save('dmlog','${w.id}',{sent:true},1)">Send to client on WhatsApp</a></div></div>`).join('')}`);
+   ${WL.slice(0,6).map(w=>`<div style="border-top:1px solid var(--bd);padding:8px 0"><b>${esc(w.date)}</b> <span class="tag ${w.sent?'ok':'wr'}">${w.sent?'Sent':'Not sent'}</span><div class="mu">${dmOrg(c)?n0(w.posts)+' posts · '+n0(w.reels)+' reels · reach '+n0(w.reach):money(w.spend)+' · '+n0(w.res)+' results · CTR '+(w.ctr||'-')+'%'}${w.shot?` · <a href="${esc(w.shot)}" target="_blank" rel="noopener">screenshot</a>`:''}</div>${dmDiag(c,w)}<div class="row"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(c.phone,dmWeekMsg(c,w)))}" onclick="save('dmlog','${w.id}',{sent:true},1)">Send to client on WhatsApp</a>${owner?'':'<span class="mu" style="align-self:center">WhatsApp opens; choose the client’s chat.</span>'}</div></div>`).join('')}`);
   /* monthly */
   h+=sec('monthly','📄 Monthly report',dmMonthly(c));
   /* brief */
