@@ -388,7 +388,7 @@ function render(){
       <h2 class="sx">${C.work}</h2><p class="sub">${C.worksub}</p>
       <div class="gal" id="gal" tabindex="0">${(WORK||GAL.map(g=>"../assets/"+g)).map((g,i)=>`<img src="${g}" alt="${C.workalt} ${i+1}" loading="lazy">`).join('')}</div>
       <h2 class="sx">${C.who}</h2>
-      <section class="fd"><img src="../assets/founder.webp" alt="Nimisha Variya"><div><b>Nimisha Variya</b><span>${C.role}</span><div class="lk"><a href="https://www.instagram.com/vrndigitalmarketing/" target="_blank" rel="noopener">📸 Instagram</a><a href="https://vrndigitalmarketing.com" target="_blank" rel="noopener">🌐 ${C.site}</a></div></div></section>
+      <section class="fd"><img src="../assets/founder-rahul-card.webp" alt="Rahul Variya"><div><b>Rahul Variya</b><span>${C.role}</span><div class="lk"><a href="https://www.instagram.com/vrndigitalmarketing/" target="_blank" rel="noopener">📸 Instagram</a><a href="https://vrndigitalmarketing.com" target="_blank" rel="noopener">🌐 ${C.site}</a></div></div></section>
       <p class="priv">🔒 ${C.priv}</p></div>`;
     ft.innerHTML=`<button class="btn pri" id="go" type="button">${x.go} ${ic('arr')}</button>`;
     $('go').onclick=$('go2').onclick=()=>{step=0;render()};anim();loadWork();return;
@@ -447,7 +447,7 @@ function result(){
     <div class="sh">${t.lead}</div>
     <div class="box lead"><p>${t.leadp}</p><label class="f" for="yn">${t.yn}</label><input id="yn" autocomplete="name"><label class="f" for="ph2">${t.ph}</label><input id="ph2" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" style="margin-bottom:6px"><div class="err" id="er2" style="margin-top:4px"></div></div>
     <div style="text-align:center;margin-top:8px"><button class="lnk" id="cpr" type="button">${ic('copy')} <span>${x.cp}</span></button><button class="lnk" id="fbl" type="button">⭐ <span>${L==='gu'?'પ્રતિભાવ આપો':'Give feedback'}</span></button></div>
-    <section class="t3" style="margin-top:22px"><a class="g" href="${GMAP}" target="_blank" rel="noopener"><b>4.3 <span class="st">★★★★</span><span class="st h">★</span></b><span>${COV[L].g}</span></a><div><b>1000+</b><span>${COV[L].b}</span></div><div><b>50+</b><span>${COV[L].d}</span></div></section><section class="fd" style="margin-top:14px"><img src="../assets/founder.webp" alt="Nimisha Variya"><div><b>Nimisha Variya</b><span>${COV[L].role}</span></div></section><p class="note">${t.call}<span style="white-space:nowrap">${WAshow}</span></p></div>`;
+    <section class="t3" style="margin-top:22px"><a class="g" href="${GMAP}" target="_blank" rel="noopener"><b>4.3 <span class="st">★★★★</span><span class="st h">★</span></b><span>${COV[L].g}</span></a><div><b>1000+</b><span>${COV[L].b}</span></div><div><b>50+</b><span>${COV[L].d}</span></div></section><section class="fd" style="margin-top:14px"><img src="../assets/founder-rahul-card.webp" alt="Rahul Variya"><div><b>Rahul Variya</b><span>${COV[L].role}</span></div></section><p class="note">${t.call}<span style="white-space:nowrap">${WAshow}</span></p></div>`;
   ft.innerHTML=`<button class="btn sec" id="re" type="button" aria-label="${t.again}">${ic('re')}</button><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">${ic('wa')} ${t.send}</a>`;
   $('bnm').textContent=info.name.trim()?info.name.trim()+': ':'';anim();
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let n=red?s:0;$('sc').textContent=n;
