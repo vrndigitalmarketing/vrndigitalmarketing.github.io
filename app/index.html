@@ -152,7 +152,7 @@ label.btn{display:inline-block;text-align:center;border-radius:11px;padding:10px
 <input type="file" id="sf" accept="image/*" capture="user" style="position:absolute;opacity:0;width:1px;height:1px;left:-9999px" onchange="photoTaken(this)">
 <main id="app"><p class="mu">Loading…</p></main></div></div><nav class="bnav" id="bnav" style="display:none"></nav><div class="sheet" id="more" onclick="if(event.target===this)this.classList.remove('on')"><div class="in" id="morein"></div></div>
 <script src="supabase.min.js"></script>
-<script src="vrn-backend.js?v=3"></script>
+<script src="vrn-backend.js?v=4"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 <script>
 var __m={};function __req(n){n=n.split("/").pop().replace(".js","");var o=__m[n];if(!o.l){var m={exports:{}};o.f(m,m.exports);o.v=m.exports;o.l=1}return o.v}
@@ -1476,7 +1476,7 @@ function render(auto){
   const tabs=role==='dm'?[['z','Today'],['j','Team chat'],['u','My clients'],['w','Reports'],['m','Attendance'],['v','Leave'],['h','Help']]:role==='sales'?[['z','Today'],['j','Team chat'],['l','Leads'],['o','Orders'],['g','Target & salary'],['y','Daily report'],['q','Proposal'],['f','Meetings'],['m','Attendance'],['v','Leave'],['k','Tasks'],['h','Help']]:role==='service'?[['z','Today'],['j','Team chat'],['t','Designs'],['a','All tasks'],['m','Attendance'],['v','Leave'],['h','Help']]:[['z','Today'],['j','Team chat'],['o','Orders'],['u','Digital Marketing'],['w','DM reports'],['g','Sales team'],['l','Leads'],['q','Proposal'],['d','Audit'],['c','Clients'],['x','CRM & Sheets'],['r','Report'],['k','Tasks'],['m','Attendance'],['e','Employees'],['p','Payroll'],['v','Leave'],['f','Meetings'],['h','Help']];
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
   const lbl=(tabs.find(t=>t[0]===tab)||['',''])[1],dt=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  a.innerHTML=`<div class="ptitle noprint"><h2>${lbl}</h2><span>${dt}</span></div>`+({z:home,o:orders,l:leads,t:todayWork,a:allWork,d:audit,c:clients,x:crmTab,r:reports,k:taskForm,q:propendTab,h:()=>help()+hrHelp(),m:attend,e:empView,p:payroll,v:leaveTab,f:meet,g:()=>role==='owner'?salesTeam():targetPage(me),y:dailyRep,u:dmTab,w:dmReports,j:chatTab})[tab]();
+  a.innerHTML=`<div class="ptitle noprint"><h2>${lbl}</h2><span>${dt}</span></div>`+({z:home,o:orders,l:leads,t:todayWork,a:allWork,d:audit,c:clients,x:crmTab,r:reports,k:taskForm,q:propendTab,h:()=>help()+hrHelp()+'<div class="card"><b>🔑 Change my password</b><div class="mu">Change the password you use to sign in to the Work app and VRN AI.</div><button class="big" onclick="VRN.pwSheet()">Change password</button></div>',m:attend,e:empView,p:payroll,v:leaveTab,f:meet,g:()=>role==='owner'?salesTeam():targetPage(me),y:dailyRep,u:dmTab,w:dmReports,j:chatTab})[tab]();
   navRender(tabs);
   if(lastOrd){const e=$('qrl_'+lastOrd),o=D.orders.find(x=>x.id===lastOrd);if(e&&o)drawQR(e,o)}
   if(qrOpen){const e=$('qr_'+qrOpen),o=D.orders.find(x=>x.id===qrOpen);if(e&&o)drawQR(e,o)}

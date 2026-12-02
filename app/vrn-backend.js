@@ -69,12 +69,20 @@ async function ownerMenu(){const{data}=await sb.from('members').select('*').orde
  <b>Waiting for approval (${pend.length})</b>${pend.map(m=>`<div class="row"><span>${m.email}</span><button class="g" data-ap="${m.uid}">Approve</button><button data-rm="${m.uid}">Reject</button></div>`).join('')||'<p class="mu">No one is waiting.</p>'}
  <b>Approved (${ok.length})</b>${ok.map(m=>`<div class="row"><span>${m.email}</span><button data-off="${m.uid}">Remove access</button></div>`).join('')||'<p class="mu">No approved employees yet.</p>'}
  <hr style="border:0;border-top:1px solid #E2E6EE;margin:16px 0"><h3>Backup</h3><p class="mu">Download all app data as one file. Keep it safe on your phone or Google Drive. Do this once a month.</p><button class="p" id="vbk">Download backup</button>
- <hr style="border:0;border-top:1px solid #E2E6EE;margin:16px 0"><p class="mu">Signed in as ${emailv}</p><button id="vlo2">Sign out</button> <button id="vcl">Close</button></div>`;
+ <hr style="border:0;border-top:1px solid #E2E6EE;margin:16px 0"><p class="mu">Signed in as ${emailv}</p><button class="p" id="vpw">🔑 Change my password</button> <button id="vlo2">Sign out</button> <button id="vcl">Close</button></div>`;
  document.body.appendChild(d);
  d.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{await sb.from('members').update({approved:true}).eq('uid',b.dataset.ap);d.remove();ownerMenu();checkPend()});
  d.querySelectorAll('[data-off]').forEach(b=>b.onclick=async()=>{if(b.dataset.c){await sb.from('members').update({approved:false}).eq('uid',b.dataset.off);d.remove();ownerMenu()}else{b.dataset.c=1;b.textContent='Tap again to remove'}});
  d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{await sb.from('members').delete().eq('uid',b.dataset.rm);d.remove();ownerMenu();checkPend()});
- d.querySelector('#vbk').onclick=backup;d.querySelector('#vlo2').onclick=logout;d.querySelector('#vcl').onclick=()=>d.remove()}
+ d.querySelector('#vbk').onclick=backup;d.querySelector('#vpw').onclick=()=>{d.remove();pwSheet()};d.querySelector('#vlo2').onclick=logout;d.querySelector('#vcl').onclick=()=>d.remove()}
+function pwSheet(){const d=document.createElement('div');d.className='vsheet';d.onclick=e=>{if(e.target===d)d.remove()};
+ d.innerHTML=`<div><h3>Change password</h3><p class="mu">Login: ${emailv}</p><input id="vn1" type="password" placeholder="New password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #d5dbe8;border-radius:10px;font-size:16px"><input id="vn2" type="password" placeholder="New password again" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #d5dbe8;border-radius:10px;font-size:16px"><div class="er" id="vpe" style="color:#c62828;min-height:18px"></div><button class="p" id="vps">Save new password</button> <button id="vpc">Cancel</button></div>`;
+ document.body.appendChild(d);d.querySelector('#vpc').onclick=()=>d.remove();
+ d.querySelector('#vps').onclick=async()=>{const a=d.querySelector('#vn1').value,b=d.querySelector('#vn2').value,e=d.querySelector('#vpe');
+  if(a.length<8){e.textContent='Use at least 8 characters';return}if(a!==b){e.textContent='The two passwords do not match';return}
+  const btn=d.querySelector('#vps');btn.disabled=true;btn.textContent='Saving…';const r=await sb.auth.updateUser({password:a});btn.disabled=false;btn.textContent='Save new password';
+  if(r.error){e.textContent=/same/i.test(r.error.message)?'New password must be different from the old one':r.error.message;return}
+  d.querySelector('div').innerHTML='<h3>Password changed ✔</h3><p class="mu">Use the new password next time you sign in, in the Work app and in VRN AI.</p><button class="p" onclick="this.closest(\'.vsheet\').remove()">OK</button>'}}
 async function backup(){await pull();const all={};cache.forEach((v,p)=>{if(v!=null)all[p]=v});const blob=new Blob([JSON.stringify({app:'VRN WORK APP',exported:new Date().toISOString(),docs:all},null,1)],{type:'application/json'});dl.save({filename:'VRN-backup-'+new Date().toISOString().slice(0,10)+'.json',data:blob})}
 async function checkPend(){if(!isOwn)return;const{data}=await sb.from('members').select('uid,email').eq('approved',false);pendN=(data||[]).filter(m=>m.email!==OWNER).length;const b=document.getElementById('vmb');if(b)b.innerHTML='👥'+(pendN?'<span class="vdot"></span>':'')}
 function menuBtn(){style();const b=document.createElement('button');b.className='vmenu';b.id='vmb';b.setAttribute('aria-label',isOwn?'Team logins and backup':'Account');b.innerHTML=isOwn?'👥':'⎋';b.onclick=()=>isOwn?ownerMenu():(confirmOut());document.body.appendChild(b);if(isOwn){checkPend();setInterval(checkPend,60000)}}
@@ -91,4 +99,4 @@ async function ask(text){const {data}=await sb.auth.getSession();if(!data||!data
   const r=await fetch(URL_+'/functions/v1/VRN-AI',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({contents:[{role:'user',parts:[{text}]}]})});
   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error==='daily_limit'?'Your VRN AI questions for today are finished':d.error==='ai_busy'?'VRN AI is busy, try again in a few minutes':'VRN AI error');
   try{sb.from('ai_log').insert({q:'(work app) '+text.split('\n')[0].slice(0,200)}).then(()=>{},()=>{})}catch(e){}return d.text||''}
-return{boot,db,user,assets,dl,ask}})();
+return{boot,db,user,assets,dl,ask,pwSheet}})();
