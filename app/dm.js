@@ -1,5 +1,6 @@
 /* ===== Digital Marketing department (performance marketing) ===== */
-D.dm=D.dm||[];D.dmlog=D.dmlog||[];
+D.dm=D.dm||[];D.dmlog=D.dmlog||[];D.dmph=D.dmph||[];
+const dmPhone=c=>((D.dmph.find(x=>x.id===c.id)||{}).phone)||c.phone||'';
 let dmSel='',dmOpen='',dmYm='',dmNew=false;
 const DM_ADS=[
 ['s1',1,'Send onboarding form + kickoff call','Form answers and call notes'],
@@ -102,7 +103,7 @@ function dmToday(){const L=D.dm.filter(c=>c.assignee===me&&c.status!=='paused'),
 function dmForm(c){c=c||{};const sel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>`<option value="${o[0]}"${o[0]===v?' selected':''}>${o[1]}</option>`).join('')}</select>`;
   const staff=D.staff.filter(s=>s.role==='dm'||s.role==='service');const i=(id,ph,v,t)=>`<label class="mu" style="flex:1;min-width:140px">${ph}<input id="${id}"${t?` type="${t}"`:''} value="${esc(v==null?'':v)}"></label>`;
   return `<div class="card"><b>${c.id?'Edit client account':'New client account'}</b>
-  <div class="row">${i('dn','Client / business name',c.name)}${i('dp','Client WhatsApp number',c.phone,'tel')}</div>
+  <div class="row">${i('dn','Client / business name',c.name)}${i('dp','Client WhatsApp number (owner only)',c.id?dmPhone(c):'','tel')}</div>
   <div class="row"><label class="mu">Plan${sel('dpl',[['Starter','Starter (posts & reels)'],['Growth','Growth'],['Branding + Marketing','Branding + Marketing'],['Custom','Custom']],c.plan||'Growth')}</label><label class="mu">Business type${sel('dty',[['lead','Lead generation'],['ecom','E-commerce'],['local','Local store'],['org','No ads: posts & reels only']],c.type||'lead')}</label></div>
   <div class="row"><label class="mu">Digital marketer${sel('das',[['','Not assigned']].concat(staff.map(s=>[s.id,s.name])),c.assignee||'')}</label>${i('dst','Day 1 (start date)',c.start||today(),'date')}</div>
   <div class="row">${i('dg','Monthly goal (number)',c.goal,'number')}${i('du','Goal unit (leads, sales, calls…)',c.unit||'leads')}${i('db','Monthly ad budget ₹',c.budget,'number')}</div>
@@ -111,8 +112,9 @@ function dmForm(c){c=c||{};const sel=(id,opts,v)=>`<select id="${id}">${opts.map
   <div class="row">${i('dmx','Max cost per result ₹ (optional, overrides)',c.maxCpa,'number')}</div>
   <div class="row"><button onclick="dmSave('${c.id||''}')">Save</button><button class="s" onclick="dmNew=false;dmOpen='';render()">Cancel</button></div></div>`}
 function dmSave(id){const nm=val('dn').trim();if(!nm)return say('Enter the client name');const as=val('das');
-  const o={name:nm,phone:val('dp'),plan:val('dpl'),type:val('dty'),assignee:as,assigneeName:as?dmName(as):'',start:val('dst')||today(),goal:n0(val('dg')),unit:val('du')||'leads',budget:n0(val('db')),margin:n0(val('dmg')),aov:n0(val('dav')),value:n0(val('dvl')),close:n0(val('dcl')),maxCpa:n0(val('dmx'))};
-  if(id){save('dm',id,o,true)}else{o.steps={};o.status='active';o.created=Date.now();save('dm',uid(),o)}
+  const ph=val('dp');const o={name:nm,plan:val('dpl'),type:val('dty'),assignee:as,assigneeName:as?dmName(as):'',start:val('dst')||today(),goal:n0(val('dg')),unit:val('du')||'leads',budget:n0(val('db')),margin:n0(val('dmg')),aov:n0(val('dav')),value:n0(val('dvl')),close:n0(val('dcl')),maxCpa:n0(val('dmx'))};
+  const nid=id||uid();if(id){save('dm',id,o,true)}else{o.steps={};o.status='active';o.created=Date.now();save('dm',nid,o)}
+  if(owner)save('dmph',nid,{phone:ph});
   dmNew=false;dmOpen='';say('Saved ✔');render()}
 
 /* ---------- one client ---------- */
@@ -147,7 +149,7 @@ function dmClient(c){const n=dmDay(c),r=dmResult(c),f=dmFocus(c),N=dmNums(c),st=
    <div class="row"><input id="lw_ctr" type="number" step="0.01" placeholder="CTR %"><input id="lw_clicks" type="number" placeholder="Link clicks"><input id="lw_qual" type="number" placeholder="Good-quality leads"><input id="lw_sales" type="number" placeholder="Sales from leads"><input id="lw_newCre" type="number" placeholder="New creatives tested"></div>`}
    <div class="row"><input id="lw_w" placeholder="What worked"><input id="lw_c" placeholder="What we changed"></div><div class="row"><input id="lw_n" placeholder="What we test next week"><input id="lw_need" placeholder="What we need from the client"></div>
    <div class="row"><label class="btn s">📎 Ads Manager screenshot<input type="file" id="lw_shot" accept="image/*" style="display:none"></label><button onclick="dmWeekly('${c.id}')">Save weekly update</button></div>
-   ${WL.slice(0,6).map(w=>`<div style="border-top:1px solid var(--bd);padding:8px 0"><b>${esc(w.date)}</b> <span class="tag ${w.sent?'ok':'wr'}">${w.sent?'Sent':'Not sent'}</span><div class="mu">${dmOrg(c)?n0(w.posts)+' posts · '+n0(w.reels)+' reels · reach '+n0(w.reach):money(w.spend)+' · '+n0(w.res)+' results · CTR '+(w.ctr||'-')+'%'}${w.shot?` · <a href="${esc(w.shot)}" target="_blank" rel="noopener">screenshot</a>`:''}</div>${dmDiag(c,w)}<div class="row"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(c.phone,dmWeekMsg(c,w)))}" onclick="save('dmlog','${w.id}',{sent:true},1)">Send to client on WhatsApp</a>${owner?'':'<span class="mu" style="align-self:center">WhatsApp opens; choose the client’s chat.</span>'}</div></div>`).join('')}`);
+   ${WL.slice(0,6).map(w=>`<div style="border-top:1px solid var(--bd);padding:8px 0"><b>${esc(w.date)}</b> <span class="tag ${w.sent?'ok':'wr'}">${w.sent?'Sent':'Not sent'}</span><div class="mu">${dmOrg(c)?n0(w.posts)+' posts · '+n0(w.reels)+' reels · reach '+n0(w.reach):money(w.spend)+' · '+n0(w.res)+' results · CTR '+(w.ctr||'-')+'%'}${w.shot?` · <a href="${esc(w.shot)}" target="_blank" rel="noopener">screenshot</a>`:''}</div>${dmDiag(c,w)}<div class="row"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(dmPhone(c),dmWeekMsg(c,w)))}" onclick="save('dmlog','${w.id}',{sent:true},1)">Send to client on WhatsApp</a>${owner?'':'<span class="mu" style="align-self:center">WhatsApp opens; choose the client’s chat.</span>'}</div></div>`).join('')}`);
   /* monthly */
   h+=sec('monthly','📄 Monthly report',dmMonthly(c));
   /* brief */
@@ -186,7 +188,7 @@ function dmMonthly(c){const ym=dmYm||addDaysFrom(today().slice(0,7)+'-01',-1).sl
    <div class="row noprint"><input id="mr_sum" placeholder="Summary in 1 sentence (goal vs result, why)" value="${esc(R.sum||'')}"></div>
    <div class="row noprint"><input id="mr_top" placeholder="Top 3 creatives and lessons" value="${esc(R.top||'')}"><input id="mr_no" placeholder="What did not work and why" value="${esc(R.no||'')}"></div>
    <div class="row noprint"><input id="mr_next" placeholder="Next month plan + budget" value="${esc(R.next||'')}"><input id="mr_need" placeholder="What we need from the client" value="${esc(R.need||'')}">${dmOrg(c)?'':`<input id="mr_total" type="number" placeholder="Client’s total sales ₹ (for MER)" value="${R.total||''}">`}</div>
-   <div class="row noprint"><button class="s" id="mr_ai" onclick="dmAI('${c.id}','${ym}')">✨ Write with VRN AI</button></div><div class="row noprint"><button onclick="dmMSave('${c.id}','${ym}')">Save report</button>${owner&&R.ym?`<button class="s" onclick="save('dmlog','${c.id}_m_${ym}',{approved:true},1)">${R.approved?'Approved ✔':'Approve'}</button>`:''}<button class="s" onclick="window.print()">Print / save PDF</button>${R.ym?`<a class="wa" target="_blank" rel="noopener" href="${esc(waLink(c.phone,'Hello '+c.name+' 🙏\nYour monthly report for '+ym+' from VRN Digital Marketing:\n\n'+(R.sum||'')+'\n\nWe are sending the full report PDF here.'))}">WhatsApp</a>`:''}</div>
+   <div class="row noprint"><button class="s" id="mr_ai" onclick="dmAI('${c.id}','${ym}')">✨ Write with VRN AI</button></div><div class="row noprint"><button onclick="dmMSave('${c.id}','${ym}')">Save report</button>${owner&&R.ym?`<button class="s" onclick="save('dmlog','${c.id}_m_${ym}',{approved:true},1)">${R.approved?'Approved ✔':'Approve'}</button>`:''}<button class="s" onclick="window.print()">Print / save PDF</button>${R.ym?`<a class="wa" target="_blank" rel="noopener" href="${esc(waLink(dmPhone(c),'Hello '+c.name+' 🙏\nYour monthly report for '+ym+' from VRN Digital Marketing:\n\n'+(R.sum||'')+'\n\nWe are sending the full report PDF here.'))}">WhatsApp</a>`:''}</div>
    <div class="paper" style="margin-top:12px">${lh()}<h2 class="dh">Monthly Marketing Report · ${esc(ym)}</h2><p><b>${esc(c.name)}</b> · ${esc(c.plan||'')}</p>
    <p><b>Result:</b> ${goalLine}${R.sum?' — '+esc(R.sum):''}</p>
    <table class="ft"><tr><th>KPI</th><th>This month</th><th>Last month</th>${dmOrg(c)?'':'<th>Change</th>'}</tr>${rows.map(r=>`<tr>${r.map((x,i)=>i===0?`<th>${esc(x)}</th>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>

@@ -1405,7 +1405,7 @@ function qrModules(t){var q=new (__req("index"))(-1,__req("QRErrorCorrectLevel")
 </script>
 <script>
 let db,user,assets,dl,me,owner=false,role=null,tab='',viewAs='owner',pre={n:'',p:'',id:''},busy=false,capOk='',cx='',pend=null;const WH={};
-const D={dr:[],orders:[],tasks:[],leads:[],staff:[],files:[],config:[],notes:[],attendance:[],hr:[],pay:[],warnings:[],adj:[],slips:[],leaves:[],cl:[]};
+const D={dr:[],orders:[],jobs:[],dmph:[],tasks:[],leads:[],staff:[],files:[],config:[],notes:[],attendance:[],hr:[],pay:[],warnings:[],adj:[],slips:[],leaves:[],cl:[]};
 let ofil='',qs='',lastOrd='',qrOpen='',cardPrev=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1449,8 +1449,8 @@ async function init(){
   await VRN.boot();user=VRN.user;db=VRN.db;assets=VRN.assets;dl=VRN.dl;
   if(!db||!user){$('app').innerHTML='<div class="card">Sign-in is required to use this app.</div>';return}
   me=await user.id();owner=user.isOwner();
-  const cols=['orders','tasks','leads','staff','config','notes','dr','dm','dmlog'];
-  cols.forEach(n=>db.collection(n).onSnapshot(s=>{D[n]=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(n==='staff'){subF();if(owner)D.staff.forEach(x=>subMeet(x.id))}render(true)},()=>{}));
+  const cols=['orders','jobs','tasks','leads','staff','config','notes','dr','dm','dmlog'].concat(owner?['dmph']:[]);
+  cols.forEach(n=>db.collection(n).onSnapshot(s=>{D[n]=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(n==='orders'||n==='jobs'){D._o=n==='orders'?D[n]:(D._o||[]);D._j=n==='jobs'?D[n]:(D._j||[]);D.orders=D._o.length?D._o:D._j}if(n==='staff'){subF();if(owner)D.staff.forEach(x=>subMeet(x.id))}render(true)},()=>{}));
   db.collection('attendance').onSnapshot(q=>{D.attendance=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
   db.collection('leaves').onSnapshot(q=>{D.leaves=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
   db.collection('cl').onSnapshot(q=>{D.cl=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
@@ -2358,4 +2358,4 @@ function slipExtra(sid,ym,R){const s=D.staff.find(x=>x.id===sid);if(!s||s.role!=
 
 function setSf(k){sfKind=k;$('sf').setAttribute('capture',k==='in'?'user':'environment')}
 init()
-</script><script src="dm.js?v=3"></script></body></html>
+</script><script src="dm.js?v=4"></script></body></html>
