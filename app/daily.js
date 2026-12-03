@@ -1,6 +1,8 @@
 /* ===== Daily must-do work: half-day rule, live owner alerts, client page links, VRN social ===== */
 D.vrnsoc=D.vrnsoc||[];
 const DW_FROM=()=>cfg().dwStart||'2026-12-04';
+/* first month = warning only; half-day cut starts from this date */
+const DW_CUT=()=>cfg().dwCut||'2027-01-04';
 const dwT=()=>{const d=new Date();return pd(d.getHours())+':'+pd(d.getMinutes())};
 const dwEnd=d=>new Date(d+'T23:59:59').getTime();
 const dwStaff=sid=>Object.assign({},D.staff.find(x=>x.id===sid),typeof hrd==='function'?hrd(sid):{});
@@ -24,8 +26,8 @@ function dwNeeds(sid,d){const L=[];
   return L}
 
 /* dates in the month where the person was present but left must-do work undone → one half-day each */
-function dwMiss(sid,ym){const s=dwStaff(sid),T=today(),F=DW_FROM(),out=[];const[Y,M]=ym.split('-').map(Number),n=new Date(Y,M,0).getDate();
-  for(let i=1;i<=n;i++){const d=ym+'-'+pd(i);if(d>=T)break;if(d<F||(s.join&&d<s.join))continue;
+function dwMiss(sid,ym,warn){const s=dwStaff(sid),T=today(),F=DW_FROM(),out=[];const[Y,M]=ym.split('-').map(Number),n=new Date(Y,M,0).getDate();
+  for(let i=1;i<=n;i++){const d=ym+'-'+pd(i);if(d>=T)break;if(d<F||(s.join&&d<s.join))continue;if(!warn&&d<DW_CUT())continue;if(warn&&d>=DW_CUT())continue;
     if(new Date(Y,M-1,i).getDay()===0||hol(d)||!pres(sid,d))continue;
     if(dwNeeds(sid,d).some(x=>!x.done))out.push(d)}
   return out}
@@ -34,7 +36,7 @@ lateWork=function(sid,ym){return [...new Set(_lw0(sid,ym).concat(dwMiss(sid,ym))
 
 /* employee: today's must-do card */
 function dwCard(sid){const t=today(),L=dwNeeds(sid,t);if(!L.length)return '';const left=L.filter(x=>!x.done),now=dwT();
-  return `<div class="card ${left.length?'hl':''}"><b>✅ Today’s must-do work (${L.length-left.length}/${L.length})</b><div class="mu">If anything stays undone today, one half-day is cut from salary automatically. The owner gets an alert when a time is missed.</div>
+  return `<div class="card ${left.length?'hl':''}"><b>✅ Today’s must-do work (${L.length-left.length}/${L.length})</b><div class="mu">${today()<DW_CUT()?`Warning month: until ${dmy(DW_CUT())} missed work gives a warning only. From ${dmy(DW_CUT())} one half-day is cut for each day with work left undone.`:'If anything stays undone today, one half-day is cut from salary automatically.'} The owner gets an alert when a time is missed.</div>${(()=>{const w=dwMiss(sid,t.slice(0,7),1);return w.length?`<div class="bad" style="margin-top:6px">⚠ Warnings this month: ${w.length} (${w.map(x=>x.slice(8)).join(', ')})</div>`:''})()}
 ${L.map(x=>`<div class="li"><span>${x.done?'✔':x.by<now?'⛔':'⏳'} ${esc(x.t)}</span>${x.done?'<span class="tag ok">Done</span>':x.cid?dwOpenBtns(x.cid,x.k.startsWith('op_')):`<button onclick="go('${x.go}')">By ${x.by}</button>`}</div>`).join('')}</div>`}
 function dwOpenBtns(cid,openOnly){const c=D.dm.find(x=>x.id===cid)||{},b=[];
   if(openOnly){if(c.fb)b.push(`<a class="btn s" target="_blank" rel="noopener" href="${esc(c.fb)}" onclick="dwOpen('${cid}','fb')">Facebook</a>`);
@@ -54,7 +56,7 @@ function dwAlerts(){const t=today(),now=dwT(),A=[];
 function dwOwnerCard(){const A=dwAlerts(),on=typeof Notification!=='undefined'&&Notification.permission==='granted';
   return `<div class="card ${A.length?'hl':''}"><b>🚨 Live alerts today (${A.length})</b>${on?'':` <button class="s" onclick="dwAsk()">🔔 Turn on phone alerts</button>`}
 ${A.length?A.map(a=>{const x=dwStaff(a.s.id);return `<div class="li"><span><b>${esc(a.s.name||'')}</b>: ${esc(a.t)}</span>${x.phone?`<a class="wa" target="_blank" rel="noopener" href="${wa(x.phone,'Hello '+(a.s.name||'')+', this work is not done yet: '+a.t+'. Please finish it now. – VRN')}">WhatsApp</a>`:''}</div>`}).join(''):'<p class="mu ok">Everyone is on time ✔</p>'}
-<div class="mu" style="margin-top:6px">Half-day rule for missed daily work starts from ${dmy(DW_FROM())}.</div></div>`}
+<div class="mu" style="margin-top:6px">Warning only until ${dmy(DW_CUT())}; half-day cut for missed daily work starts from ${dmy(DW_CUT())}.</div>${(()=>{const W=D.staff.map(s=>[s,dwMiss(s.id,today().slice(0,7),1)]).filter(x=>x[1].length);return W.length?`<div style="margin-top:8px"><b>Warnings this month</b>${W.map(x=>`<div class="mu">${esc(x[0].name||'')}: ${x[1].length} day(s) – ${x[1].map(d=>d.slice(8)).join(', ')}</div>`).join('')}</div>`:''})()}</div>`}
 function dwAsk(){if(typeof Notification==='undefined')return say('This browser does not support alerts');Notification.requestPermission().then(()=>{render();dwPing()})}
 function dwPing(){try{if(!owner||typeof Notification==='undefined'||Notification.permission!=='granted')return;
   const t=today(),key='vrn_dw_'+t;let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
