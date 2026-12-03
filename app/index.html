@@ -1449,7 +1449,7 @@ async function init(){
   await VRN.boot();user=VRN.user;db=VRN.db;assets=VRN.assets;dl=VRN.dl;
   if(!db||!user){$('app').innerHTML='<div class="card">Sign-in is required to use this app.</div>';return}
   me=await user.id();owner=user.isOwner();
-  const cols=['orders','jobs','tasks','leads','staff','config','notes','dr','dm','dmlog','chat'].concat(owner?['dmph']:[]);
+  const cols=['orders','jobs','tasks','leads','staff','config','notes','dr','dm','dmlog','chat','vrnsoc'].concat(owner?['dmph']:[]);
   cols.forEach(n=>db.collection(n).onSnapshot(s=>{D[n]=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(n==='orders'||n==='jobs'){D._o=n==='orders'?D[n]:(D._o||[]);D._j=n==='jobs'?D[n]:(D._j||[]);D.orders=D._o.length?D._o:D._j}if(n==='staff'){subF();if(owner)D.staff.forEach(x=>subMeet(x.id))}render(true)},()=>{}));
   db.collection('attendance').onSnapshot(q=>{D.attendance=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
   db.collection('leaves').onSnapshot(q=>{D.leaves=q.docs.map(d=>Object.assign({id:d.id},d.data()));render(true)},()=>{});
@@ -1473,10 +1473,10 @@ function render(auto){
   if(auto&&document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.type!=='file')return;
   autoCxPersist();
   if(!role){a.innerHTML=joinForm();$('side').innerHTML='';$('bnav').style.display='none';trAll();return}
-  const tabs=role==='dm'?[['z','Today'],['j','Team chat'],['u','My clients'],['n','Social posting'],['w','Reports'],['m','Attendance'],['v','Leave'],['h','Help']]:role==='sales'?[['z','Today'],['j','Team chat'],['l','Leads'],['o','Orders'],['n','Social posting'],['g','Target & salary'],['y','Daily report'],['q','Proposal'],['f','Meetings'],['m','Attendance'],['v','Leave'],['k','Tasks'],['h','Help']]:role==='service'?[['z','Today'],['j','Team chat'],['t','Designs'],['n','Social posting'],['a','All tasks'],['m','Attendance'],['v','Leave'],['h','Help']]:[['z','Today'],['j','Team chat'],['o','Orders'],['n','Social posting'],['u','Digital Marketing'],['w','DM reports'],['g','Sales team'],['l','Leads'],['q','Proposal'],['d','Audit'],['c','Clients'],['x','CRM & Sheets'],['r','Report'],['k','Tasks'],['m','Attendance'],['e','Employees'],['p','Payroll'],['v','Leave'],['f','Meetings'],['h','Help']];
+  const tabs=role==='dm'?[['z','Today'],['j','Team chat'],['u','My clients'],['n','Social posting'],['b','VRN Social'],['w','Reports'],['m','Attendance'],['v','Leave'],['h','Help']]:role==='sales'?[['z','Today'],['j','Team chat'],['l','Leads'],['o','Orders'],['n','Social posting'],['g','Target & salary'],['y','Daily report'],['q','Proposal'],['f','Meetings'],['m','Attendance'],['v','Leave'],['k','Tasks'],['h','Help']]:role==='service'?[['z','Today'],['j','Team chat'],['t','Designs'],['n','Social posting'],['a','All tasks'],['m','Attendance'],['v','Leave'],['h','Help']]:[['z','Today'],['j','Team chat'],['o','Orders'],['n','Social posting'],['b','VRN Social'],['u','Digital Marketing'],['w','DM reports'],['g','Sales team'],['l','Leads'],['q','Proposal'],['d','Audit'],['c','Clients'],['x','CRM & Sheets'],['r','Report'],['k','Tasks'],['m','Attendance'],['e','Employees'],['p','Payroll'],['v','Leave'],['f','Meetings'],['h','Help']];
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
   const lbl=(tabs.find(t=>t[0]===tab)||['',''])[1],dt=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  a.innerHTML=`<div class="ptitle noprint"><h2>${lbl}</h2><span>${dt}</span></div>`+({z:home,o:orders,l:leads,t:todayWork,a:allWork,d:audit,c:clients,x:crmTab,r:reports,k:taskForm,q:propendTab,h:()=>help()+hrHelp()+'<div class="card"><b>🔑 Change my password</b><div class="mu">Change the password you use to sign in to the Work app and VRN AI.</div><button class="big" onclick="VRN.pwSheet()">Change password</button></div>',m:attend,e:empView,p:payroll,v:leaveTab,f:meet,g:()=>role==='owner'?salesTeam():targetPage(me),y:dailyRep,u:dmTab,w:dmReports,j:chatTab,n:socialTab})[tab]();
+  a.innerHTML=`<div class="ptitle noprint"><h2>${lbl}</h2><span>${dt}</span></div>`+({z:home,o:orders,l:leads,t:todayWork,a:allWork,d:audit,c:clients,x:crmTab,r:reports,k:taskForm,q:propendTab,h:()=>help()+hrHelp()+'<div class="card"><b>🔑 Change my password</b><div class="mu">Change the password you use to sign in to the Work app and VRN AI.</div><button class="big" onclick="VRN.pwSheet()">Change password</button></div>',m:attend,e:empView,p:payroll,v:leaveTab,f:meet,g:()=>role==='owner'?salesTeam():targetPage(me),y:dailyRep,u:dmTab,w:dmReports,j:chatTab,n:socialTab,b:()=>typeof vrnSocTab==='function'?vrnSocTab():''})[tab]();
   navRender(tabs);
   if(lastOrd){const e=$('qrl_'+lastOrd),o=D.orders.find(x=>x.id===lastOrd);if(e&&o)drawQR(e,o)}
   if(qrOpen){const e=$('qr_'+qrOpen),o=D.orders.find(x=>x.id===qrOpen);if(e&&o)drawQR(e,o)}
@@ -1961,7 +1961,7 @@ function report(sid,ym){
     if(r.out&&r.out<OOUT){h=1;L.push(d+': Left early ('+r.out+') → half-day')}
     half+=h;let ob=0,bm=0;(r.br||[]).forEach(b=>{const m=mn(b.e||r.out||b.s)-mn(b.s);if(b.t==='lunch')bm+=Math.max(0,m-35);else ob+=m});bm+=Math.max(0,ob-ALLOW);
     if(bm>0){bmin+=bm;L.push(d+': Extra break '+bm+' min')}}
-  const aj=(D.adj.find(x=>x.id===sid)||{})[ym]||{},lw=lateWork(sid,ym),tH=lw.length+(+aj.half||0);bmin+=+aj.min||0;if(lw.length)L.push('Overdue tasks (automatic): '+lw.length+' half-day(s) for dates '+lw.map(x=>x.slice(8)).join(', '));if(+aj.half)L.push('Extra deduction (manual): '+aj.half+' half-day(s)');if(aj.min)L.push('Overdue work time: '+aj.min+' min deducted');
+  const aj=(D.adj.find(x=>x.id===sid)||{})[ym]||{},lw=lateWork(sid,ym),tH=lw.length+(+aj.half||0);bmin+=+aj.min||0;if(lw.length)L.push('Daily work not done / overdue tasks (automatic): '+lw.length+' half-day(s) for dates '+lw.map(x=>x.slice(8)).join(', '));if(+aj.half)L.push('Extra deduction (manual): '+aj.half+' half-day(s)');if(aj.min)L.push('Overdue work time: '+aj.min+' min deducted');
   const sal=+s.salary||0,days=abs+(half+tH)/2+sun,amt=Math.round(sal/30*days+sal/30/570*bmin);
   return {s,late,abs,half:half+tH,sun,bmin,days,amt,sal,net:sal-amt,L,ym,pc}
 }
@@ -2358,4 +2358,4 @@ function slipExtra(sid,ym,R){const s=D.staff.find(x=>x.id===sid);if(!s||s.role!=
 
 function setSf(k){sfKind=k;$('sf').setAttribute('capture',k==='in'?'user':'environment')}
 init()
-</script><script src="dm.js?v=4"></script><script src="chat.js?v=1"></script><script src="social.js?v=1"></script></body></html>
+</script><script src="dm.js?v=5"></script><script src="chat.js?v=1"></script><script src="social.js?v=1"></script><script src="daily.js?v=1"></script></body></html>

@@ -106,13 +106,16 @@ function dmForm(c){c=c||{};const sel=(id,opts,v)=>`<select id="${id}">${opts.map
   <div class="row">${i('dn','Client / business name',c.name)}${i('dp','Client WhatsApp number (owner only)',c.id?dmPhone(c):'','tel')}</div>
   <div class="row"><label class="mu">Plan${sel('dpl',[['Starter','Starter (posts & reels)'],['Growth','Growth'],['Branding + Marketing','Branding + Marketing'],['Custom','Custom']],c.plan||'Growth')}</label><label class="mu">Business type${sel('dty',[['lead','Lead generation'],['ecom','E-commerce'],['local','Local store'],['org','No ads: posts & reels only']],c.type||'lead')}</label></div>
   <div class="row"><label class="mu">Digital marketer${sel('das',[['','Not assigned']].concat(staff.map(s=>[s.id,s.name])),c.assignee||'')}</label>${i('dst','Day 1 (start date)',c.start||today(),'date')}</div>
+  <div class="row">${i('dfb','Facebook page link',c.fb)}${i('dig','Instagram link',c.ig)}</div>
+  <div class="row"><label class="mu"><input type="checkbox" id="dma"${c.meta?' checked':''}> Page access received in Meta Business Suite</label></div>
   <div class="row">${i('dg','Monthly goal (number)',c.goal,'number')}${i('du','Goal unit (leads, sales, calls…)',c.unit||'leads')}${i('db','Monthly ad budget ₹',c.budget,'number')}</div>
   <p class="mu" style="margin-top:10px"><b>The 4 numbers</b> (from the first meeting)</p>
   <div class="row">${i('dmg','Gross margin %',c.margin,'number')}${i('dav','Average order value ₹ (e-com)',c.aov,'number')}${i('dvl','Customer value ₹ (leads)',c.value,'number')}${i('dcl','Lead → customer %',c.close,'number')}</div>
   <div class="row">${i('dmx','Max cost per result ₹ (optional, overrides)',c.maxCpa,'number')}</div>
   <div class="row"><button onclick="dmSave('${c.id||''}')">Save</button><button class="s" onclick="dmNew=false;dmOpen='';render()">Cancel</button></div></div>`}
 function dmSave(id){const nm=val('dn').trim();if(!nm)return say('Enter the client name');const as=val('das');
-  const ph=val('dp');const o={name:nm,plan:val('dpl'),type:val('dty'),assignee:as,assigneeName:as?dmName(as):'',start:val('dst')||today(),goal:n0(val('dg')),unit:val('du')||'leads',budget:n0(val('db')),margin:n0(val('dmg')),aov:n0(val('dav')),value:n0(val('dvl')),close:n0(val('dcl')),maxCpa:n0(val('dmx'))};
+  const ph=val('dp');const o={name:nm,plan:val('dpl'),type:val('dty'),assignee:as,assigneeName:as?dmName(as):'',start:val('dst')||today(),goal:n0(val('dg')),unit:val('du')||'leads',budget:n0(val('db')),margin:n0(val('dmg')),aov:n0(val('dav')),value:n0(val('dvl')),close:n0(val('dcl')),maxCpa:n0(val('dmx')),fb:val('dfb').trim(),ig:val('dig').trim(),meta:!!($('dma')||{}).checked};
+  if((o.fb&&!/^https?:\/\//i.test(o.fb))||(o.ig&&!/^https?:\/\//i.test(o.ig)))return say('Page links must start with https://');
   const nid=id||uid();if(id){save('dm',id,o,true)}else{o.steps={};o.status='active';o.created=Date.now();save('dm',nid,o)}
   if(owner)save('dmph',nid,{phone:ph});
   dmNew=false;dmOpen='';say('Saved ✔');render()}
@@ -124,6 +127,7 @@ function dmClient(c){const n=dmDay(c),r=dmResult(c),f=dmFocus(c),N=dmNums(c),st=
   <div class="mu">${esc(c.plan||'')} · ${esc(dmName(c.assignee))} · Goal: ${n0(c.goal)||'-'} ${esc(c.unit||'')} / month · Budget ${money(c.budget)}</div>
   <div class="row" style="gap:6px">${pill(r,'Result')}${pill(f,'Focus')}<span class="tag">${M.mins} min this month</span></div><div class="mu" style="margin-top:4px">${esc(r.txt||'')}</div>
   ${dmOrg(c)?'':`<div class="kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px"><div class="kpi"><b>${N.be||'-'}</b><span class="mu">Break-even ROAS</span></div><div class="kpi"><b>${N.max?money(N.max):'-'}</b><span class="mu">Max cost per ${c.type==='ecom'?'order':'lead'}</span></div><div class="kpi"><b>${N.test?money(N.test):'-'}</b><span class="mu">Test budget / day</span></div><div class="kpi"><b>${M.res?money(Math.round(M.spend/M.res)):'-'}</b><span class="mu">Cost per result (month)</span></div></div>`}
+  <div class="row" style="gap:6px">${c.fb?`<a class="btn s" target="_blank" rel="noopener" href="${esc(c.fb)}" onclick="typeof dwOpen==='function'&&dwOpen('${c.id}','fb')">📘 Facebook page</a>`:''}${c.ig?`<a class="btn s" target="_blank" rel="noopener" href="${esc(c.ig)}" onclick="typeof dwOpen==='function'&&dwOpen('${c.id}','ig')">📸 Instagram</a>`:''}<a class="btn s" target="_blank" rel="noopener" href="https://business.facebook.com/latest/home" onclick="typeof dwOpen==='function'&&dwOpen('${c.id}','mbs')">Meta Business Suite</a><span class="tag ${c.meta?'ok':'wr'}" style="align-self:center">${c.meta?'Meta access ✔':'Meta access not received'}</span></div>
   ${dmAlerts(c).map(a=>`<div style="margin-top:6px"><span class="tag ${a[0]}">!</span> ${esc(a[1])}</div>`).join('')}
   ${owner?`<div class="row"><button class="s" onclick="dmOpen='edit';render()">Edit account</button><button class="s" onclick="save('dm','${c.id}',{status:'${c.status==='paused'?'active':'paused'}'},1)">${c.status==='paused'?'Resume':'Pause'}</button></div>`:''}</div>`;
   if(dmOpen==='edit'&&owner)h+=dmForm(c);
