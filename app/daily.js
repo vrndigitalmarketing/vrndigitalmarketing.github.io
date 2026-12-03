@@ -69,7 +69,19 @@ setInterval(dwPing,5*60*1000);setTimeout(dwPing,20000);
 
 /* home: add the must-do card for staff and live alerts for the owner */
 const _home0=home;
-home=function(){const h=_home0();if(role==='owner')return dwOwnerCard()+h;return (me&&role?dwCard(me):'')+h};
+const QT={m:['Attendance','#E6F4EA','#2C8542'],j:['Team chat','#EAF0FB','#1C397F'],u:['Clients','#F3EAFB','#7B3FC4'],b:['VRN Social','#FDEBF1','#C2185B'],w:['Reports','#E7F6F8','#0E7C86'],v:['Leave','#FFF3E0','#C27803'],l:['Leads','#FDEBF1','#C2185B'],o:['Orders','#EAF0FB','#1C397F'],y:['Daily report','#E7F6F8','#0E7C86'],g:['Target','#F3EAFB','#7B3FC4'],f:['Meetings','#FFF3E0','#C27803'],t:['Designs','#F3EAFB','#7B3FC4'],a:['All tasks','#E7F6F8','#0E7C86'],n:['Social','#FDEBF1','#C2185B'],e:['Employees','#F3EAFB','#7B3FC4'],p:['Payroll','#E6F4EA','#2C8542'],c:['Clients','#E7F6F8','#0E7C86'],x:['CRM','#FFF3E0','#C27803']};
+const QR={owner:['o','m','e','p','u','b','x'],dm:['m','j','u','b','w','v','n'],sales:['m','j','l','o','y','g','f'],service:['m','j','t','a','n','v','b']};
+function vrnHero(){const hr=new Date().getHours(),gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',em=hr<12?' ☀️':hr<17?' 🌤':' 🌙',t=today(),dn=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const rl=role==='sales'?'Sales':role==='service'?'Graphic Design':role==='dm'?'Digital Marketing':'Owner · all departments';
+  let st;
+  if(role==='owner'){const pr=D.attendance.filter(a=>a.date===t&&a.ok!==false).length,ap=D.attendance.filter(a=>a.ok===false).length+(D.leaves||[]).filter(l=>l.st==='pending').length;
+    st=[[pr+' / '+D.staff.length,'Present today'],[dwAlerts().length,'Live alerts'],[ap,'Need approval']]}
+  else{const L=dwNeeds(me,t),r=att(me,t),w=dwMiss(me,t.slice(0,7),1).length;
+    st=[[L.filter(x=>x.done).length+' / '+L.length,'Must-do done'],[r?(r.out?'Done':r.in):'—','Check-in'],[w,'Warnings']]}
+  const nm=role==='owner'?'':', '+String(myName()).split(' ')[0];
+  const tiles=(QR[role]||[]).map(k=>{const q=QT[k];return `<button onclick="go('${k}')"><i style="background:${q[1]};color:${q[2]}">${icon(k)}</i>${q[0]}</button>`}).join('')+`<a href="/ai/" target="_blank" rel="noopener"><i style="background:linear-gradient(135deg,#1C397F,#2C8542);color:#fff"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i>VRN AI</a>`;
+  return `<div class="vh"><small>Welcome to VRN Work App</small><h1>${gr}${esc(nm)}${em}</h1><span class="chip">${rl}</span><div class="st">${st.map(x=>`<div><b>${esc(String(x[0]))}</b><span>${x[1]}</span></div>`).join('')}</div></div><div class="qt">${tiles}</div>`}
+home=function(){const h=_home0();let top='';try{top=vrnHero()}catch(e){}if(role==='owner')return top+dwOwnerCard()+h;return top+(me&&role?dwCard(me):'')+h};
 
 /* ===== VRN's own social media page ===== */
 const VS_ST=[['idea','💡 Idea'],['design','🎨 Designing'],['sched','📅 Scheduled in Buffer'],['posted','✅ Posted']];
