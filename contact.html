@@ -248,7 +248,7 @@ footer p,footer a{font-size:13.5px}
 <div class="vtg">
 <a class="vtc" href="score/"><span class="vti">📊</span><b>Free Marketing Score</b><span>Answer 9 quick questions and get your marketing score out of 100, with the top things to fix.</span><em>Check my score →</em></a>
 <a class="vtc" href="#audit"><span class="vti">🔍</span><b>Free digital marketing audit</b><span>Not sure what is holding your business back online? We review your pages and tell you what to improve first.</span><em>Request free audit →</em></a>
-<div class="vtc ai"><span class="vti">🤖</span><b>Powered by VRN AI</b><span>Our team works with VRN AI, our own in-house AI assistant. It helps us plan content, write ad copy and prepare reports faster, so your work is quicker and consistent.</span><em>Built in-house by VRN</em></div>
+<a class="vtc ai" href="caption/"><span class="vti">🤖</span><b>Free AI Caption Generator</b><span>Type your business name and get 3 ready Instagram &amp; Facebook captions with hashtags in English, Gujarati or Hindi. Made with VRN AI, our own in-house AI.</span><em style="color:#B9F6C8">Write my captions →</em></a>
 </div></div></section></div>
 
 <div id="audit" class="view"><div class="wrap pd">
@@ -310,7 +310,7 @@ footer p,footer a{font-size:13.5px}
 
 <footer><div class="wrap ft"><div><img alt="VRN Digital Marketing Company" src="assets/vrn-logo.png"><p style="color:var(--mut);margin:0;max-width:24em">We turn ideas into powerful digital brands that connect, grow and inspire. Based in Surat, serving businesses everywhere.</p></div>
 <div><a class="wab wa" data-msg="Hello VRN Digital Marketing, I would like to know more about your services." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Chat on WhatsApp</a></div></div>
-<div class="wrap"><p class="vfl"><a href="score/">📊 Free Marketing Score</a> · <a href="https://www.linkedin.com/company/vrn-digital-marketing/" target="_blank" rel="noopener">in LinkedIn</a></p><p class="cp">© VRN Digital Marketing, Surat</p></div></footer>
+<div class="wrap"><p class="vfl"><a href="score/">📊 Free Marketing Score</a> · <a href="caption/">🤖 Free Caption Generator</a> · <a href="https://www.linkedin.com/company/vrn-digital-marketing/" target="_blank" rel="noopener">in LinkedIn</a></p><p class="cp">© VRN Digital Marketing, Surat</p></div></footer>
 
 <div id="lb" hidden role="dialog" aria-label="Enlarged work"><button class="mn lbx" id="lbx" type="button"><span>Close</span></button><button class="lbn lbp" id="lbp" type="button" aria-label="Previous">‹</button><img alt="Enlarged work"><button class="lbn lbq" id="lbq" type="button" aria-label="Next">›</button><div id="lbc"></div></div>
 
@@ -355,9 +355,9 @@ menu.querySelectorAll("nav a,a.lg").forEach(function(a){a.addEventListener("clic
 function send(formId,okId,msg){
 var u=wa(msg),ok=document.getElementById(okId);ok.innerHTML="<p class=\"note\">If WhatsApp did not open, tap the button below.</p>";var l=document.createElement("a");l.className="wab";l.href=u;l.target="_blank";l.rel="noopener";l.textContent="Open WhatsApp and send";ok.appendChild(l);ok.hidden=false;window.open(u,"_blank");applyLang()}
 function v(i){return document.getElementById(i).value.trim()||"-"}
-(document.getElementById("enq")||document.createElement("form")).addEventListener("submit",function(e){e.preventDefault();
+(document.getElementById("enq")||document.createElement("form")).addEventListener("submit",function(e){e.preventDefault();window.vrnLead&&vrnLead(v("n"),v("p"),"Business: "+v("b")+" | Interested in: "+v("t")+" | Requirements: "+v("r")+" | Budget: "+v("g"),"Website enquiry");
 send("enq","ok","New enquiry from website\n\nName: "+v("n")+"\nContact: "+v("p")+"\nBusiness: "+v("b")+"\nInterested in: "+v("t")+"\nCompany details: "+v("c")+"\nRequirements: "+v("r")+"\nBudget: "+v("g"))});
-document.getElementById("aud").addEventListener("submit",function(e){e.preventDefault();
+document.getElementById("aud").addEventListener("submit",function(e){e.preventDefault();window.vrnLead&&vrnLead(v("an"),v("ap"),"Business: "+v("ab")+" | Page: "+v("al")+" | Problem: "+v("ar"),"Free audit request");
 send("aud","auok","Free audit request from website\n\nName: "+v("an")+"\nContact: "+v("ap")+"\nBusiness: "+v("ab")+"\nPage link: "+v("al")+"\nBiggest problem: "+v("ar"))});
 document.querySelectorAll(".cv").forEach(function(c){var s=document.querySelectorAll("#"+c.getAttribute("data-from")+" img"),k=c.getAttribute("data-pick").split(",");k.forEach(function(i){if(s[i]){var m=document.createElement("img");m.alt="";m.src=s[i].src;c.appendChild(m)}})});
 var lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbc=document.getElementById("lbc"),G=[],gi=0;
@@ -486,4 +486,4 @@ if(CFG.fab){var fb=document.createElement('button');fb.className='vfb-fab';fb.ty
 })();
 </script>
 
-</body></html>
+<script src="assets/vrn-lead.js?v=1" defer></script></body></html>

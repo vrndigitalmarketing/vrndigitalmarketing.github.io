@@ -456,7 +456,7 @@ function result(){
     const lines=['Hello VRN Digital Marketing, I want a FREE full audit.','Name: '+yn,'Phone: '+ph,'Business: '+info.name.trim()+' ('+TYPES.en[info.type]+')','City: '+(info.city.trim()||'-'),'Marketing score: '+s+'/100','Area scores: '+cats.map(c=>c.en+' '+c.v+'%').join(', '),'Weak areas: '+(weak.map(w=>w.q.t.en[0]).join(', ')||'-'),'Suggested plan: '+Pl.n.en+' '+Pl.p];
     return {ok:yn&&ph.length===10,url:`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`}};
   const upd=()=>{const m=msg();$('wa').href=m.ok?m.url:'#'};$('yn').oninput=upd;$('ph2').oninput=upd;
-  $('wa').onclick=e=>{const m=msg();if(!m.ok){e.preventDefault();$('er2').textContent=t.bad;$('yn').scrollIntoView({block:'center',behavior:'smooth'})}else $('er2').textContent=''};
+  $('wa').onclick=e=>{const m=msg();if(!m.ok){e.preventDefault();$('er2').textContent=t.bad;$('yn').scrollIntoView({block:'center',behavior:'smooth'})}else{$('er2').textContent='';window.vrnLead&&vrnLead($('yn').value,$('ph2').value,'Score '+s+'/100 | Business: '+info.name.trim()+' ('+TYPES.en[info.type]+') | City: '+(info.city.trim()||'-')+' | Weak: '+(weak.map(w=>w.q.t.en[0]).join(', ')||'-')+' | Suggested: '+Pl.n.en,'Marketing Score')}};
   $('cpr').onclick=async()=>{const rep=['VRN '+x.rep+' — '+info.name.trim(),x.apt+': '+s+'/100 '+LVE[lv]+' '+x.lv[lv],'',x.cat+':',...cats.map(c=>'• '+c.n+': '+c.v+'%'),'',x.plan30+':',...wks.map((a,k)=>x.wk+' '+(k+1)+': '+a),'','VRN Digital Marketing · '+WAshow].join('\n');
     try{await navigator.clipboard.writeText(rep);$('cpr').querySelector('span').textContent=x.cpd;setTimeout(()=>{const z=$('cpr');if(z)z.querySelector('span').textContent=x.cp},1500)}catch(e){}};
   $('re').onclick=()=>{if(window.VRNFB&&VRNFB.open('closing report'))return;ans=Array(Q.length).fill(-1);step=-1;render()};
@@ -552,5 +552,5 @@ if(CFG.fab){var fb=document.createElement('button');fb.className='vfb-fab';fb.ty
 })();
 </script>
 
-</body>
+<script src="../assets/vrn-lead.js?v=1" defer></script></body>
 </html>
