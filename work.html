@@ -336,10 +336,10 @@ document.getElementById("mo").addEventListener("click",function(){mset(true)});
 document.getElementById("mc").addEventListener("click",function(){mset(false)});
 menu.querySelectorAll("nav a,a.lg").forEach(function(a){a.addEventListener("click",function(){mset(false)})});
 function send(formId,okId,msg){
-var u=wa(msg),ok=document.getElementById(okId);ok.innerHTML="<p class=\"note\">If WhatsApp did not open, tap the button below.</p>";var l=document.createElement("a");l.className="wab";l.href=u;l.target="_blank";l.rel="noopener";l.textContent="Open WhatsApp and send";ok.appendChild(l);ok.hidden=false;window.open(u,"_blank");applyLang()}
+var u=wa(msg),ok=document.getElementById(okId);ok.innerHTML="<p class=\"note\">✔ Thank you! Opening WhatsApp…</p>";ok.hidden=false;location.href=u}
 function v(i){return document.getElementById(i).value.trim()||"-"}
-(document.getElementById("enq")||document.createElement("form")).addEventListener("submit",function(e){e.preventDefault();var _p=window.vrnLead?vrnLead(v("n"),v("p"),"Business: "+v("b")+" | Interested in: "+v("t")+" | Requirements: "+v("r")+" | Budget: "+v("g"),"Website enquiry"):0;(window.vrnThen||function(p,g){g()})(_p,function(){send("enq","ok","New enquiry from website\n\nName: "+v("n")+"\nContact: "+v("p")+"\nBusiness: "+v("b")+"\nInterested in: "+v("t")+"\nCompany details: "+v("c")+"\nRequirements: "+v("r")+"\nBudget: "+v("g"))})});
-document.getElementById("aud").addEventListener("submit",function(e){e.preventDefault();var _p=window.vrnLead?vrnLead(v("an"),v("ap"),"Business: "+v("ab")+" | Page: "+v("al")+" | Problem: "+v("ar"),"Free audit request"):0;(window.vrnThen||function(p,g){g()})(_p,function(){send("aud","auok","Free audit request from website\n\nName: "+v("an")+"\nContact: "+v("ap")+"\nBusiness: "+v("ab")+"\nPage link: "+v("al")+"\nBiggest problem: "+v("ar"))})});
+(document.getElementById("enq")||document.createElement("form")).addEventListener("submit",function(e){e.preventDefault();var _d=String(v("p")).replace(/\D/g,"");if(_d.length<10||_d.length>12){alert("Please enter a correct 10-digit mobile number");return}var _p=window.vrnLead?vrnLead(v("n"),v("p"),"Business: "+v("b")+" | Interested in: "+v("t")+" | Requirements: "+v("r")+" | Budget: "+v("g"),"Website enquiry"):0;(window.vrnThen||function(p,g){g()})(_p,function(){send("enq","ok","New enquiry from website\n\nName: "+v("n")+"\nContact: "+v("p")+"\nBusiness: "+v("b")+"\nInterested in: "+v("t")+"\nCompany details: "+v("c")+"\nRequirements: "+v("r")+"\nBudget: "+v("g"))})});
+document.getElementById("aud").addEventListener("submit",function(e){e.preventDefault();var _d=String(v("ap")).replace(/\D/g,"");if(_d.length<10||_d.length>12){alert("Please enter a correct 10-digit mobile number");return}var _p=window.vrnLead?vrnLead(v("an"),v("ap"),"Business: "+v("ab")+" | Page: "+v("al")+" | Problem: "+v("ar"),"Free audit request"):0;(window.vrnThen||function(p,g){g()})(_p,function(){send("aud","auok","Free audit request from website\n\nName: "+v("an")+"\nContact: "+v("ap")+"\nBusiness: "+v("ab")+"\nPage link: "+v("al")+"\nBiggest problem: "+v("ar"))})});
 document.querySelectorAll(".cv").forEach(function(c){var s=document.querySelectorAll("#"+c.getAttribute("data-from")+" img"),k=c.getAttribute("data-pick").split(",");k.forEach(function(i){if(s[i]){var m=document.createElement("img");m.alt="";m.src=s[i].src;c.appendChild(m)}})});
 var lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbc=document.getElementById("lbc"),G=[],gi=0;
 function lshow(){lbi.src=G[gi].src;lbc.textContent=(gi+1)+" / "+G.length}
@@ -467,4 +467,4 @@ if(CFG.fab){var fb=document.createElement('button');fb.className='vfb-fab';fb.ty
 })();
 </script>
 
-<script src="assets/vrn-lead.js?v=2" defer></script></body></html>
+<script src="assets/vrn-lead.js?v=3" defer></script></body></html>
