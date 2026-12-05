@@ -5,7 +5,7 @@ Monthly plans (ad budget separate, paid by client to Meta/Google; taxes extra; w
 Starter ₹8,999/month: Instagram + Facebook management, 12 graphic posts, 4 reels, WhatsApp catalogue setup, captions + hashtags, monthly report.
 Growth ₹14,999/month (most popular): everything in Starter + Meta Ads management, Google My Business setup, WhatsApp marketing, weekly call support, lead reports.
 Branding + Marketing ₹21,999/month: everything in Growth + complete branding kit, 1 landing page, priority support.
-One-time: Logo ₹1,499; Logo + stationery combo ₹1,999; Business post ₹499; Festival post package ₹1,999; Google My Business setup ₹1,499; Meta Ads setup ₹1,999; Landing page ₹4,999; Reel edit ₹599.`;
+One-time: Logo ₹1,499; Logo + stationery combo ₹1,999; Business post ₹499; Festival post package ₹1,999; Google My Business setup ₹1,499; Meta Ads setup ₹1,999; Landing page ₹4,999; Reel edit ₹599. SEO: Google Business Profile Setup ₹2,999 one-time (audit, profile setup/verification, photos, services, description, review QR); Local SEO Basic ₹4,999/month (4 Google profile posts, review replies, 2 free listings, monthly SEO report; minimum 3 months); Local SEO + Website ₹8,999/month (Basic + website SEO titles/sitemap/Search Console, 2 SEO blogs, monthly Search Console report). No guarantee of #1 rank; results usually show in 2–3 months.`;
 let aiwK='reply',aiwOut='',aiwBusy=false;
 const AIW={
   proposal:{t:'📄 Proposal',who:['owner','sales'],f:[['Client name','an'],['Business type and city','ab'],['What the client needs','aneed','ta'],['Plan to offer','aplan','sel',['Starter ₹8,999','Growth ₹14,999','Branding + Marketing ₹21,999','One-time work (write below)']]],

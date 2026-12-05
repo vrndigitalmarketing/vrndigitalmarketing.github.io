@@ -1467,10 +1467,10 @@ const ST={todo:'Pending',doing:'Ongoing',done:'Done'};
 const SIGN='VRN Digital Marketing, Surat | 📞 8306895861 | ✉ vrninfo7@gmail.com';
 const ST1=[['Onboarding + content calendar',1,3,90,'e'],['Graphic posts',12,30,30,'q'],['Reels',4,30,60,'q'],['WhatsApp catalog setup',1,7,60,'e'],['Monthly performance report',1,30,45,'e']];
 const GR1=ST1.concat([['Meta ads setup + management',1,5,150,'e'],['Google My Business setup',1,7,60,'e'],['WhatsApp marketing',1,10,60,'e'],['Weekly call support',4,30,20,'q'],['Lead + performance report',1,30,60,'e']]);
-const PROD=[['Logo Design','one',1499,[['Logo design',4,1,60,'e']],[['Extra logo design (optional)',4,5,60,'e']]],
+const SEOB=[['Monthly SEO audit + keywords',1,3,45,'e'],['Google profile posts',4,30,20,'q'],['Reply to reviews',4,30,15,'q'],['Free business listings (Justdial / Sulekha / Bing / IndiaMART)',2,20,40,'q'],['Monthly SEO report',1,30,45,'e']];const PROD=[['Logo Design','one',1499,[['Logo design',4,1,60,'e']],[['Extra logo design (optional)',4,5,60,'e']]],
 ['Logo + Stationery Combo','one',1999,[['Logo design',4,1,60,'e'],['Visiting card design',2,5,60,'e'],['Letterhead',1,7,45,'e']],[['Extra logo design (optional)',4,8,60,'e']]],
 ['Product Design','one',1499,[['Product design',1,2,105,'e']]],['Business Post','one',499,[['Business post',1,1,30,'e']]],['Festival Post Package','one',1999,[['Festival posts package',1,3,90,'e']]],
-['Starter plan','monthly',8999,ST1],['Growth plan','monthly',14999,GR1],['Branding + Marketing plan','monthly',21999,GR1.concat([['Branding kit (logo+colour+social kit)',1,10,240,'e'],['Landing page',1,15,300,'e'],['Extra creative variations',4,30,45,'q']])],['Other','one',0,[['Custom work',1,3,60,'e']]]];
+['Starter plan','monthly',8999,ST1],['Growth plan','monthly',14999,GR1],['Branding + Marketing plan','monthly',21999,GR1.concat([['Branding kit (logo+colour+social kit)',1,10,240,'e'],['Landing page',1,15,300,'e'],['Extra creative variations',4,30,45,'q']])],['Other','one',0,[['Custom work',1,3,60,'e']]],['Google Business Profile Setup (SEO)','one',2999,[['SEO audit + keyword list',1,1,45,'e'],['Google Business Profile setup / verification',1,2,90,'e'],['Profile logo, photos and services',1,4,60,'e'],['Description, Q&A and first post',1,5,45,'e'],['Review link + QR code to client',1,6,20,'e']]],['Local SEO Basic plan','monthly',4999,SEOB],['Local SEO + Website plan','monthly',8999,SEOB.concat([['Website SEO: titles, sitemap, Search Console',1,7,120,'e'],['SEO blog / service page',2,30,90,'q'],['Search Console check',4,30,15,'q']])]];
 const BIZ=['Beauty parlour','Boutique / Clothing','Clinic / Dental','Restaurant / Cafe','Tuition / Education','Retail / Shop','Service business','Other'];
 const people=()=>{const a=[{v:me,l:myName()}];D.staff.filter(x=>x.role==='service'&&x.id!==me).forEach(x=>a.push({v:x.id,l:x.name}));(cfg().team||[]).forEach(n=>a.push({v:'n:'+n,l:n}));return a};
 const vis=t=>owner||!t.assignee||t.assignee===me||String(t.assignee).startsWith('n:');
@@ -2172,7 +2172,7 @@ function meet(){
 
 /* ===== 2026-11 redesign: targets, incentive, daily report, website share, owner Gujarati view ===== */
 const SITE_DEF='https://vrndigitalmarketing.com';
-const INC_FIX={0:100,1:100,2:100,3:30,4:100}; // Logo, Combo, Product, Business post, Festival (by PROD index)
+const INC_FIX={0:100,1:100,2:100,3:30,4:100,9:100}; // Logo, Combo, Product, Business post, Festival (by PROD index)
 const RENEW_INC=200,AUTO_CXL=15,CALLS_REQ=70,WDAYS=26;
 const isPlan=o=>o.kind==='monthly';
 const oTasks=o=>D.tasks.filter(t=>t.orderId===o.id&&!(t.month>0));
