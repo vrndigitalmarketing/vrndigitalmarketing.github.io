@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suvarnam Jewellers Rajkot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant, unhurried, trustworthy; a family jeweller with a showroom feel.
+   IDEA: the velvet jewellery tray under showroom light: deep green velvet, gold pieces laid out.
+   PICTURE: a large SVG necklace and ring on emerald velvet with a soft spotlight and slow shimmer.
+   COLOUR and TYPE: emerald velvet fields, gold accent, ivory paper; Cormorant Garamond + Hind Vadodara.
+   LAYOUT: bilingual (ગુજરાતી / English) site with live rate, collections, booking, savings plan, blog; hash pages. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0a1714);--ink:light-dark(#1a2622,#f3ecd9);--e:#0f3d33;--e2:light-dark(#e8efe9,#12261f);--g:#c9a24a;--g2:light-dark(#8a6a1f,#e2c27a);--card:light-dark(#fff,#10211c);--line:light-dark(#e6dcc4,#2a3d35);--mut:light-dark(#5c6a63,#b4bfb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=gu] .en,html[lang=en] .gu{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Vadodara",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.demo{background:#06120f;color:#e9dfc4;font-size:13px;text-align:center;padding:6px 12px}.demo a{color:var(--g)}
+.rate{background:var(--e);color:#f3ecd9;font-size:14px;display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid #ffffff1a}
+.rate b{color:var(--g);white-space:nowrap}
+header{position:sticky;top:0;z-index:6;background:var(--e);color:#f3ecd9}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.logo{text-decoration:none;margin-right:auto;font:700 28px/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--g)}
+.logo small{display:block;font:600 12px "Hind Vadodara",sans-serif;color:#f3ecd9;letter-spacing:0}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:100%;order:3;width:100%}
+nav a{flex:none;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#ffffff1f;color:var(--g)}
+.lang{display:flex;border:1px solid var(--g);border-radius:99px;overflow:hidden}
+.lang button{font:inherit;font-weight:700;border:0;background:none;color:#f3ecd9;padding:6px 14px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);color:#0f3d33}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1,h2{font-family:"Cormorant Garamond","Hind Vadodara",serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 14px}
+html[lang=gu] h1,html[lang=gu] h2{font-family:"Hind Vadodara",sans-serif;line-height:1.2}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,38px)}h3{margin:0 0 4px;font-size:19px}
+.hero{background:radial-gradient(ellipse at 70% 40%,#1d5a4b,#0f3d33 60%,#0a2a23);color:#f3ecd9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.btn{border:0;font:inherit;font-weight:700;padding:11px 20px;border-radius:10px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.g{background:var(--g);color:#0f3d33}.btn.e{background:var(--e);color:#f3ecd9}.btn.l{background:none;border:1px solid currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:15px;color:#e2c27a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pc button.im{border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 50% 40%,#1d5a4b,#0f3d33);display:block}
+.pc svg{display:block;width:100%;height:auto}
+.pc .in{padding:12px 14px;display:grid;gap:4px;flex:1}
+.mut{color:var(--mut)}.wt{font-size:14px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--e);color:var(--g);border-color:var(--e)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
+form{display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.big{font:700 clamp(36px,6vw,56px)/1 "Cormorant Garamond",serif;color:var(--g2);white-space:nowrap}
+.rows{display:grid;grid-template-columns:1fr auto;gap:6px 16px}.rows span:nth-child(even){text-align:right;white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.days button,.slots button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;min-height:44px}
+.days button{flex:none;scroll-snap-align:start;width:76px;padding:8px 4px;text-align:center;line-height:1.2}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--e);color:var(--g);border-color:var(--e)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.ok{background:var(--e2);border-left:4px solid var(--g);border-radius:10px;padding:12px 14px}
+.post{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;background:none;border-inline:0;border-top:0;color:inherit;font:inherit;text-align:left;width:100%}
+.post svg{width:110px;height:80px;border-radius:10px}
+article.read{max-width:720px}
+.ov{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:16px}.ov[hidden]{display:none}
+.modal{background:var(--bg);border-radius:20px;max-width:780px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.modal .in{padding:22px;display:grid;gap:10px;align-content:start}
+.x{border:0;background:none;color:inherit;font-size:26px;width:44px;height:44px;cursor:pointer;justify-self:end}
+footer{background:#06120f;color:#e9dfc4;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px}
+footer a{display:block;padding:3px 0}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9}
+.fab button{width:58px;height:58px;border-radius:50%;border:0;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 16px #0006;cursor:pointer}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:30;background:#ece5dd;color:#111;max-width:420px;margin:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px #0005;overflow:hidden}
+.sheet .top{background:#075e54;color:#fff;padding:12px 16px;font-weight:700}
+.sheet .bub{background:#dcf8c6;margin:14px 16px 6px auto;max-width:85%;padding:8px 12px;border-radius:10px 0 10px 10px;white-space:pre-line}
+.sheet p{font-size:13px;margin:6px 16px;color:#444}
+.sheet .btn{margin:8px 16px 16px;background:#075e54;color:#fff;width:calc(100% - 32px)}
+[data-p]{display:none}[data-p].show{display:block}
+@media(min-width:1000px){nav{order:0;width:auto}}
+@media(max-width:760px){.hero .wrap,.modal{grid-template-columns:1fr}}
+@media(max-width:480px){.post{grid-template-columns:80px 1fr}.post svg{width:80px;height:60px}}
+@media(prefers-reduced-motion:no-preference){.shine{animation:sh 3.5s ease-in-out infinite}.shine:nth-of-type(2){animation-delay:1.2s}.shine:nth-of-type(3){animation-delay:2.2s}@keyframes sh{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}.shine{transform-box:fill-box;transform-origin:center}}
+</style>
+</head>
+<body>
+<div class="demo">VRN Digital Marketing <span class="gu">નો ડેમો</span><span class="en">demo</span> · <b><span class="gu">પ્રીમિયમ પેકેજ ₹49,999</span><span class="en">Premium package ₹49,999</span></b> · <span class="gu">ગુજરાતી + અંગ્રેજી, બુકિંગ, બ્લોગ · નામ અને ભાવ કાલ્પનિક</span><span class="en">bilingual, booking, blog · name and prices are fictional</span> · <a href="https://vrndigitalmarketing.com">vrndigitalmarketing.com</a></div>
+<div class="rate" id="rate"></div>
+<header><div class="hd">
+  <a class="logo" href="#home">Suvarnam<small><span class="gu">જ્વેલર્સ · રાજકોટ · 1972 થી</span><span class="en">Jewellers · Rajkot · since 1972</span></small></a>
+  <nav id="nav"></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="gu" aria-pressed="true">ગુજ</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main>
+<section data-p="home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1><span class="gu">પેઢીઓથી ભરોસો, દરેક દાગીનામાં</span><span class="en">Three generations of trust in every piece</span></h1>
+      <p style="font-size:18px"><span class="gu">BIS હોલમાર્ક સોનું, હીરા અને ચાંદીના દાગીના. શોરૂમ વિઝિટ બુક કરો, આજનો ભાવ જુઓ અને ઘરેથી ડિઝાઇન પસંદ કરો.</span><span class="en">BIS hallmarked gold, diamond and silver jewellery. Book a showroom visit, check today's rate and shortlist designs from home.</span></p>
+      <div class="btns"><a class="btn g" href="#booking"><span class="gu">શોરૂમ વિઝિટ બુક કરો</span><span class="en">Book a showroom visit</span></a><a class="btn l" href="#collections"><span class="gu">કલેક્શન જુઓ</span><span class="en">View collections</span></a></div>
+      <div class="trust"><span>✓ BIS Hallmark</span><span>✓ <span class="gu">જૂના સોનાનું એક્સચેન્જ</span><span class="en">Old gold exchange</span></span><span>✓ <span class="gu">માસિક બચત યોજના</span><span class="en">Monthly savings plan</span></span></div>
+    </div>
+    <svg viewBox="0 0 560 440" role="img" aria-label="Gold necklace and ring on velvet">
+      <defs><radialGradient id="spot" cx="50%" cy="40%" r="55%"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d9ad4f"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+      <g id="bead"><circle r="11" fill="url(#gold)"/><circle r="4" cx="-3" cy="-4" fill="#fff8dc" opacity=".8"/></g>
+      <path id="star" d="M0-12L3-3 12 0 3 3 0 12-3 3-12 0-3-3z" fill="#fff8dc"/></defs>
+      <ellipse cx="280" cy="230" rx="260" ry="200" fill="url(#spot)"/>
+      <path d="M110 70 Q280 330 450 70" fill="none" stroke="url(#gold)" stroke-width="5"/>
+      <g id="beads"></g>
+      <path d="M280 268 l34 26 -34 70 -34 -70z" fill="url(#gold)"/><path d="M280 290 l16 12 -16 34 -16 -34z" fill="#b3122d"/>
+      <circle cx="280" cy="380" r="12" fill="url(#gold)"/><circle cx="280" cy="380" r="5" fill="#2e8b57"/>
+      <ellipse cx="455" cy="352" rx="70" ry="14" fill="#0006"/>
+      <ellipse cx="455" cy="320" rx="56" ry="40" fill="none" stroke="url(#gold)" stroke-width="14"/>
+      <path d="M440 278 l15 -22 15 22 -15 12z" fill="#e8f6ff" stroke="#c9a24a" stroke-width="3"/>
+      <use class="shine" href="#star" x="160" y="140"/><use class="shine" href="#star" x="470" y="262"/><use class="shine" href="#star" x="300" y="290"/>
+    </svg>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2><span class="gu">અમારા કલેક્શન</span><span class="en">Our collections</span></h2>
+    <div class="grid" id="feat"></div>
+  </div></div>
+  <div class="band" style="background:var(--e2)"><div class="wrap two">
+    <div><h2><span class="gu">સુવર્ણ બચત યોજના</span><span class="en">Gold savings plan</span></h2><p><span class="gu">11 મહિના હપ્તો ભરો, 12મો હપ્તો અમારા તરફથી. પૂરી રકમના દાગીના ખરીદો.</span><span class="en">Pay 11 monthly instalments and we add the 12th. Buy jewellery worth the full amount.</span></p><a class="btn e" href="#scheme"><span class="gu">ગણતરી કરો</span><span class="en">Calculate</span></a></div>
+    <div><h2><span class="gu">જ્વેલરી ટિપ્સ</span><span class="en">From our journal</span></h2><div id="mini"></div></div>
+  </div></div>
+</section>
+
+<section data-p="collections"><div class="band"><div class="wrap">
+  <h1><span class="gu">કલેક્શન</span><span class="en">Collections</span></h1>
+  <p class="mut"><span class="gu">પ્રીમિયમ પેકેજમાં 300 સુધી પ્રોડક્ટ. ભાવ આજના દર પ્રમાણે આપોઆપ ગણાય છે (ડેમો).</span><span class="en">Premium package holds up to 300 products. Prices update from today's rate automatically (demo).</span></p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></div></section>
+
+<section data-p="rate"><div class="band"><div class="wrap two">
+  <div><h1><span class="gu">આજનો સોનાનો ભાવ</span><span class="en">Today's gold rate</span></h1><div class="card" id="ratebox"></div><p class="mut" style="font-size:14px"><span class="gu">ડેમો દર. અસલી વેબસાઇટમાં દુકાનદાર રોજ સવારે ફોનથી ભાવ બદલી શકે.</span><span class="en">Sample rates. On the real site the owner updates them each morning from a phone.</span></p></div>
+  <div class="card"><h2><span class="gu">દાગીનાની કિંમત ગણો</span><span class="en">Jewellery price calculator</span></h2>
+    <form id="calc"><label><span class="gu">કેરેટ</span><span class="en">Purity</span><select id="ck"><option value="22">22K</option><option value="18">18K</option><option value="24">24K</option></select></label>
+    <label><span class="gu">વજન (ગ્રામ)</span><span class="en">Weight (grams)</span><input id="cw" type="number" min="0.1" step="0.1" value="10" inputmode="decimal"></label>
+    <label><span class="gu">મેકિંગ ચાર્જ (%)</span><span class="en">Making charge (%)</span><input id="cmk" type="number" min="0" max="30" step="0.5" value="12"></label></form>
+    <div class="big" id="cres" style="margin-top:14px"></div><div class="rows" id="crows" style="margin-top:10px"></div></div>
+</div></div></section>
+
+<section data-p="booking"><div class="band"><div class="wrap two">
+  <div><h1><span class="gu">શોરૂમ વિઝિટ બુક કરો</span><span class="en">Book a showroom visit</span></h1><p><span class="gu">તમારા માટે અલગ કાઉન્ટર અને ડિઝાઇનર તૈયાર રહેશે. બ્રાઇડલ શોપિંગ માટે 90 મિનિટ.</span><span class="en">A private counter and designer will be ready for you. Bridal visits get 90 minutes.</span></p><p class="mut" style="font-size:14px"><span class="gu">ભરેલા સ્લોટ પર લીટી છે (ડેમો).</span><span class="en">Struck-out slots are already booked (demo).</span></p></div>
+  <div class="card"><form id="bk">
+    <b><span class="gu">તારીખ</span><span class="en">Date</span></b><div class="days" id="days"></div>
+    <b><span class="gu">સમય</span><span class="en">Time</span></b><div class="slots" id="slots"></div>
+    <label><span class="gu">હેતુ</span><span class="en">Purpose</span><select id="bp"><option value="Bridal">Bridal / લગ્ન</option><option value="Gift">Gift / ભેટ</option><option value="Exchange">Old gold exchange / જૂનું સોનું</option><option value="Diamond">Diamond / હીરા</option></select></label>
+    <label><span class="gu">નામ</span><span class="en">Name</span><input id="bn" required autocomplete="name"></label>
+    <label><span class="gu">મોબાઇલ</span><span class="en">Mobile</span><input id="bm" required inputmode="tel" autocomplete="tel"></label>
+    <button class="btn e" type="submit"><span class="gu">બુકિંગ કન્ફર્મ કરો</span><span class="en">Confirm booking</span></button>
+    <div class="ok" id="bok" hidden></div>
+  </form></div>
+</div></div></section>
+
+<section data-p="scheme"><div class="band"><div class="wrap two">
+  <div><h1><span class="gu">સુવર્ણ બચત યોજના</span><span class="en">Gold savings plan</span></h1><p><span class="gu">દર મહિને નક્કી રકમ ભરો. 11 હપ્તા પછી 12મો હપ્તો સુવર્ણમ ભરે છે.</span><span class="en">Save a fixed amount every month. After 11 instalments Suvarnam pays the 12th.</span></p></div>
+  <div class="card"><label><span class="gu">માસિક હપ્તો (₹)</span><span class="en">Monthly instalment (₹)</span><input id="sm" type="number" min="1000" step="500" value="5000" inputmode="numeric"></label><div class="big" id="sres" style="margin:16px 0 8px"></div><div class="rows" id="srows"></div></div>
+</div></div></section>
+
+<section data-p="custom"><div class="band"><div class="wrap two">
+  <div><h1><span class="gu">તમારી ડિઝાઇન બનાવડાવો</span><span class="en">Custom design</span></h1><p><span class="gu">ફોટો કે આઇડિયા મોકલો, અમારા કારીગરો 3D ડિઝાઇન બતાવી 15–20 દિવસમાં દાગીનો બનાવે છે.</span><span class="en">Share a photo or idea; our karigars show a 3D design and craft it in 15 to 20 days.</span></p></div>
+  <div class="card"><form id="cu"><label><span class="gu">શું બનાવવું છે?</span><span class="en">What would you like made?</span><textarea id="cud" rows="3" required></textarea></label><label><span class="gu">ડિઝાઇનનો ફોટો (વૈકલ્પિક)</span><span class="en">Reference photo (optional)</span><input type="file" accept="image/*"></label><label><span class="gu">બજેટ</span><span class="en">Budget</span><select id="cub"><option>₹25,000 – 50,000</option><option>₹50,000 – 1,00,000</option><option>₹1,00,000+</option></select></label><button class="btn e" type="submit"><span class="gu">WhatsApp પર મોકલો</span><span class="en">Send on WhatsApp</span></button></form></div>
+</div></div></section>
+
+<section data-p="blog"><div class="band"><div class="wrap" style="max-width:860px">
+  <h1><span class="gu">જ્વેલરી જર્નલ</span><span class="en">Jewellery journal</span></h1><p class="mut"><span class="gu">બ્લોગ Google પર નવા ગ્રાહકો લાવે છે (એડવાન્સ SEO).</span><span class="en">A blog brings new customers from Google (advanced SEO).</span></p>
+  <div id="posts"></div><article class="read" id="postv" hidden></article>
+</div></div></section>
+
+<section data-p="about"><div class="band"><div class="wrap two">
+  <div><h1><span class="gu">1972 થી સોની બજાર, રાજકોટ</span><span class="en">Soni Bazaar, Rajkot, since 1972</span></h1><p><span class="gu">ત્રણ પેઢીથી અમે રાજકોટની ઘડાઈ કળા સાચવીએ છીએ. દરેક દાગીનો હોલમાર્ક સાથે અને દરેક બિલમાં વજન, કેરેટ અને મેકિંગ અલગ લખેલું.</span><span class="en">For three generations we have kept Rajkot's craft alive. Every piece is hallmarked, and every bill lists weight, purity and making separately.</span></p></div>
+  <div class="grid"><div class="card"><h3>BIS Hallmark</h3><p class="mut"><span class="gu">દરેક સોનાના દાગીના પર HUID.</span><span class="en">HUID on every gold piece.</span></p></div><div class="card"><h3><span class="gu">ખુલ્લો હિસાબ</span><span class="en">Transparent bill</span></h3><p class="mut"><span class="gu">વજન, ભાવ, મેકિંગ અલગ.</span><span class="en">Weight, rate and making shown separately.</span></p></div><div class="card"><h3><span class="gu">આજીવન સર્વિસ</span><span class="en">Lifetime service</span></h3><p class="mut"><span class="gu">ફ્રી પોલિશ અને સફાઈ.</span><span class="en">Free polishing and cleaning.</span></p></div></div>
+</div></div></section>
+
+<section data-p="contact"><div class="band"><div class="wrap two">
+  <div><h1><span class="gu">શોરૂમ</span><span class="en">Visit the showroom</span></h1><p><b><span class="gu">સરનામું</span><span class="en">Address</span>:</b> Sample Building, Soni Bazaar, Rajkot<br><b><span class="gu">ફોન</span><span class="en">Phone</span>:</b> 98XXX XXXXX (demo)<br><b>Email:</b> hello@suvarnam-demo.in<br><b><span class="gu">સમય</span><span class="en">Hours</span>:</b> 10:30 – 8:30, <span class="gu">બુધવાર બંધ</span><span class="en">closed Wednesday</span></p><a class="btn e" href="#booking"><span class="gu">વિઝિટ બુક કરો</span><span class="en">Book a visit</span></a></div>
+  <svg viewBox="0 0 400 240" role="img" aria-label="Map (demo)" style="width:100%;border-radius:16px;border:1px solid var(--line)"><rect width="400" height="240" fill="#e8eef0"/><path d="M0 140H400M200 0V240M60 0L340 240" stroke="#fff" stroke-width="16"/><path d="M0 140H400" stroke="#f5c84c" stroke-width="5"/><path d="M230 126c-14-22-22-30-22-42a22 22 0 0 1 44 0c0 12-8 20-22 42z" fill="#d93025"/><circle cx="230" cy="84" r="8" fill="#fff"/></svg>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font:700 26px 'Cormorant Garamond',serif;color:var(--g)">Suvarnam</b><br><span class="gu">જ્વેલર્સ, રાજકોટ</span><span class="en">Jewellers, Rajkot</span></div>
+  <div id="fl"></div>
+  <div>Instagram · Facebook · YouTube<br><span style="font-size:13px">GSTIN, BIS licence (demo)</span></div>
+  <div style="font-size:13px">Website by VRN Digital Marketing</div>
+</div></footer>
+
+<div class="ov" id="pm" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="Product" id="pmb"></div></div>
+<div class="fab"><button data-wa="નમસ્તે, મારે દાગીના વિશે માહિતી જોઈએ છે." aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></button></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="WhatsApp demo"><div class="top">Suvarnam Jewellers · WhatsApp</div><div class="bub" id="msg"></div><p><span class="gu">ડેમો: અસલી વેબસાઇટમાં આ બટન જ્વેલર્સના WhatsApp પર મેસેજ સાથે ચેટ ખોલે છે.</span><span class="en">Demo: on the real site this opens the jeweller's WhatsApp chat with this message typed.</span></p><button class="btn" id="close"><span class="gu">બંધ કરો</span><span class="en">Close</span></button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let L='gu';try{L=localStorage.getItem('suv-lang')||'gu'}catch(e){}
+const t=(g,e)=>`<span class="gu">${g}</span><span class="en">${e}</span>`;
+const R={24:13450,22:12330,18:10090,s:165};
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+$('rate').innerHTML=`${t('આજનો ભાવ (ડેમો)','Today (sample)')}: <span>24K <b>${rs(R[24])}/g</b></span><span>22K <b>${rs(R[22])}/g</b></span><span>${t('ચાંદી','Silver')} <b>${rs(R.s)}/g</b></span>`;
+$('ratebox').innerHTML=`<div class="rows" style="font-size:18px"><span>24K (999)</span><b>${rs(R[24])}/g</b><span>22K (916)</span><b>${rs(R[22])}/g</b><span>18K (750)</span><b>${rs(R[18])}/g</b><span>${t('ચાંદી','Silver')}</span><b>${rs(R.s)}/g</b></div>`;
+const P=[["home","હોમ","Home"],["collections","કલેક્શન","Collections"],["rate","આજનો ભાવ","Gold rate"],["booking","બુકિંગ","Booking"],["scheme","બચત યોજના","Savings plan"],["custom","કસ્ટમ ડિઝાઇન","Custom"],["blog","બ્લોગ","Blog"],["about","અમારા વિશે","About"],["contact","સંપર્ક","Contact"]];
+const nl=P.map(p=>`<a href="#${p[0]}">${t(p[1],p[2])}</a>`).join('');$('nav').innerHTML=nl;$('fl').innerHTML=nl;
+const C={necklace:["નેકલેસ","Necklaces"],ring:["વીંટી","Rings"],bangle:["બંગડી","Bangles"],earring:["બુટ્ટી","Earrings"],mangalsutra:["મંગળસૂત્ર","Mangalsutra"]};
+const D=[["necklace","રાજવી ટેમ્પલ નેકલેસ","Rajwadi temple necklace",22,38.5,14,"#b3122d"],["necklace","હળવો ડેઇલી ચેઇન સેટ","Light daily chain set",22,12.2,10,"#2e8b57"],["necklace","ડાયમંડ ચોકર","Diamond choker",18,24,18,"#e8f6ff"],["ring","સોલિટેર વીંટી","Solitaire ring",18,4.2,16,"#e8f6ff"],["ring","પુરુષો માટે ગોલ્ડ વીંટી","Men's gold ring",22,8.4,10,"#c9a24a"],["ring","રૂબી ફ્લાવર વીંટી","Ruby flower ring",22,5.1,12,"#b3122d"],["bangle","રાજકોટી કડલી જોડ","Rajkoti kadli pair",22,32,12,"#c9a24a"],["bangle","મીનાકારી બંગડી","Meenakari bangles",22,28.6,15,"#2e8b57"],["earring","ઝુમખા","Jhumka earrings",22,14.3,14,"#b3122d"],["earring","ડાયમંડ સ્ટડ","Diamond studs",18,3.1,18,"#e8f6ff"],["mangalsutra","પરંપરાગત મંગળસૂત્ર","Traditional mangalsutra",22,18.4,11,"#111111"],["mangalsutra","મોડર્ન મંગળસૂત્ર","Modern mangalsutra",18,9.6,13,"#111111"]].map((d,i)=>({id:i,c:d[0],gu:d[1],en:d[2],k:d[3],w:d[4],mk:d[5],st:d[6]}));
+const price=p=>R[p.k]*p.w*(1+p.mk/100)*1.03;
+const shapes={necklace:s=>`<path d="M50 50 Q110 170 170 50" fill="none" stroke="url(#gd)" stroke-width="7"/><path d="M110 112 l18 14-18 36-18-36z" fill="url(#gd)"/><circle cx="110" cy="132" r="7" fill="${s}"/>`,ring:s=>`<ellipse cx="110" cy="120" rx="44" ry="34" fill="none" stroke="url(#gd)" stroke-width="12"/><path d="M98 78l12-16 12 16-12 10z" fill="${s}" stroke="#c9a24a" stroke-width="2"/>`,bangle:s=>`<ellipse cx="96" cy="110" rx="50" ry="50" fill="none" stroke="url(#gd)" stroke-width="12"/><ellipse cx="126" cy="110" rx="50" ry="50" fill="none" stroke="url(#gd)" stroke-width="12"/><circle cx="111" cy="62" r="6" fill="${s}"/>`,earring:s=>`<g><circle cx="80" cy="60" r="9" fill="url(#gd)"/><path d="M60 110a20 20 0 0 1 40 0z" fill="url(#gd)"/><circle cx="80" cy="120" r="5" fill="${s}"/><circle cx="140" cy="60" r="9" fill="url(#gd)"/><path d="M120 110a20 20 0 0 1 40 0z" fill="url(#gd)"/><circle cx="140" cy="120" r="5" fill="${s}"/></g>`,mangalsutra:s=>`<path d="M50 50 Q110 170 170 50" fill="none" stroke="${s}" stroke-width="4" stroke-dasharray="2 5"/><circle cx="96" cy="136" r="10" fill="url(#gd)"/><circle cx="124" cy="136" r="10" fill="url(#gd)"/>`};
+const art=p=>`<svg viewBox="0 0 220 190" role="img" aria-label="${p.en}"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#d9ad4f"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><ellipse cx="110" cy="100" rx="90" ry="70" fill="#ffffff10"/>${shapes[p.c](p.st)}</svg>`;
+const card=p=>`<article class="pc"><button class="im" data-open="${p.id}" aria-label="${p.en}">${art(p)}</button><div class="in"><span class="wt">${t(C[p.c][0],C[p.c][1])} · ${p.k}K · ${p.w} g</span><h3>${t(p.gu,p.en)}</h3><b>${t('અંદાજે','Approx.')} ${rs(price(p))}</b></div></article>`;
+let cat='all';
+const drawGrid=()=>{$('chips').innerHTML=[['all','બધા','All'],...Object.entries(C).map(([k,v])=>[k,...v])].map(c=>`<button aria-pressed="${c[0]===cat}" data-cat="${c[0]}">${t(c[1],c[2])}</button>`).join('');$('grid').innerHTML=D.filter(d=>cat==='all'||d.c===cat).map(card).join('')};
+$('feat').innerHTML=Object.entries(C).map(([k,v])=>`<a class="pc" href="#collections" data-cat="${k}" style="text-decoration:none"><span class="im" style="display:block;background:radial-gradient(circle at 50% 40%,#1d5a4b,#0f3d33)">${art(D.find(d=>d.c===k))}</span><span class="in"><h3>${t(v[0],v[1])}</h3><span class="wt">${D.filter(d=>d.c===k).length} ${t('ડિઝાઇન','designs')}</span></span></a>`).join('');
+const openP=id=>{const p=D[id];const g=R[p.k]*p.w,m=g*p.mk/100,gst=(g+m)*.03;$('pmb').innerHTML=`<div style="background:radial-gradient(circle at 50% 40%,#1d5a4b,#0f3d33)">${art(p)}</div><div class="in"><button class="x" id="pmx" aria-label="Close">×</button><h2>${t(p.gu,p.en)}</h2><div class="rows"><span>${t('સોનું','Gold')} ${p.k}K × ${p.w} g</span><span>${rs(g)}</span><span>${t('મેકિંગ','Making')} ${p.mk}%</span><span>${rs(m)}</span><span>GST 3%</span><span>${rs(gst)}</span><b>${t('કુલ (અંદાજે)','Total (approx.)')}</b><b>${rs(g+m+gst)}</b></div><a class="btn e" href="#booking" id="pbk">${t('શોરૂમમાં જોવા બુક કરો','Book to see in store')}</a><button class="btn l" data-wa="નમસ્તે, ${p.gu} (${p.w} g) ઉપલબ્ધ છે?">${t('WhatsApp પર પૂછો','Ask on WhatsApp')}</button></div>`;$('pm').hidden=false;$('pmx').focus()};
+const calc=()=>{const k=$('ck').value,w=+$('cw').value||0,mk=+$('cmk').value||0;const g=R[k]*w,m=g*mk/100,gst=(g+m)*.03;$('cres').textContent=rs(g+m+gst);$('crows').innerHTML=`<span>${t('સોનાની કિંમત','Gold value')}</span><span>${rs(g)}</span><span>${t('મેકિંગ','Making')}</span><span>${rs(m)}</span><span>GST 3%</span><span>${rs(gst)}</span>`};
+$('calc').addEventListener('input',calc);
+const sch=()=>{const m=+$('sm').value||0;$('sres').textContent=rs(m*12);$('srows').innerHTML=`<span>${t('તમે ભરો (11 હપ્તા)','You pay (11 instalments)')}</span><span>${rs(m*11)}</span><span>${t('સુવર્ણમ ઉમેરે','Suvarnam adds')}</span><span>${rs(m)}</span><span>${t('22K સોનું અંદાજે','22K gold approx.')}</span><span>${(m*12/R[22]).toFixed(2)} g</span>`};
+$('sm').addEventListener('input',sch);
+const today=new Date();let day=0,slot=null;const SL=['10:30','11:30','12:30','4:00','5:00','6:00','7:00'];
+const gd=i=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d};
+const dayList=[...Array(10).keys()].map(gd).filter(d=>d.getDay()!==3).slice(0,7);
+const drawBk=()=>{$('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="${i===day}">${d.toLocaleDateString(L==='gu'?'gu-IN':'en-IN',{weekday:'short'})}<br><b>${d.getDate()}</b><br>${d.toLocaleDateString(L==='gu'?'gu-IN':'en-IN',{month:'short'})}</button>`).join('');$('slots').innerHTML=SL.map((s,i)=>{const taken=(dayList[day].getDate()*3+i*5)%7<2;return `<button type="button" data-slot="${s}" ${taken?'disabled':''} aria-pressed="${s===slot}">${s}</button>`}).join('')};
+const posts=[["લગ્ન માટે દાગીનાની ખરીદી ક્યારે શરૂ કરવી?","When to start bridal jewellery shopping","#b3122d","લગ્નના 3 થી 4 મહિના પહેલાં ડિઝાઇન પસંદ કરો, જેથી કસ્ટમ ઓર્ડર અને ફિટિંગ માટે સમય રહે.","Start 3 to 4 months before the wedding so there is time for custom orders and fittings."],["HUID હોલમાર્ક કેવી રીતે ચેક કરવો","How to check a HUID hallmark","#2e8b57","દરેક હોલમાર્ક દાગીના પર 6 અક્ષરનો HUID કોડ હોય છે. સરકારની BIS CARE એપમાં તે નાખી દાગીનાની વિગતો જોઈ શકાય.","Every hallmarked piece carries a 6-character HUID. Enter it in the government's BIS CARE app to see the piece's details."],["જૂના સોનાના બદલામાં નવા દાગીના","Exchanging old gold for new","#c9a24a","જૂના સોનાની શુદ્ધતા મશીનથી તમારી સામે ચેક થાય છે અને આજના ભાવ પ્રમાણે કિંમત મળે છે.","Old gold is tested for purity in front of you and valued at today's rate."]];
+$('posts').innerHTML=posts.map((p,i)=>`<button class="post" data-post="${i}"><svg viewBox="0 0 110 80"><rect width="110" height="80" fill="#0f3d33"/><circle cx="55" cy="40" r="20" fill="none" stroke="${p[2]}" stroke-width="6"/></svg><span><h3>${t(p[0],p[1])}</h3><span class="mut">${t('3 મિનિટ વાંચન','3 min read')}</span></span></button>`).join('');
+$('mini').innerHTML=posts.slice(0,2).map((p,i)=>`<p><a href="#blog" data-post="${i}">${t(p[0],p[1])}</a></p>`).join('');
+const openPost=i=>{const p=posts[i];$('postv').innerHTML=`<button class="btn l" id="back">← ${t('બધા લેખ','All posts')}</button><h2 style="margin-top:18px">${t(p[0],p[1])}</h2><p>${t(p[3],p[4])}</p><p class="mut">${t('સંપૂર્ણ લેખ અસલી વેબસાઇટમાં હોય છે.','The full article appears on the real site.')}</p>`;$('posts').hidden=true;$('postv').hidden=false};
+const setL=l=>{L=l;document.documentElement.lang=l;document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('suv-lang',l)}catch(e){}drawBk()};
+const wa=m=>{$('msg').textContent=m;$('sheet').hidden=false;$('close').focus()};
+document.addEventListener('click',e=>{const x=e.target;let b;
+ if(b=x.closest('[data-l]'))setL(b.dataset.l);
+ if(b=x.closest('[data-cat]')){cat=b.dataset.cat;drawGrid()}
+ if(b=x.closest('[data-open]'))openP(+b.dataset.open);
+ if(x.id==='pmx'||x.id==='pm'||x.closest('#pbk'))$('pm').hidden=true;
+ if(b=x.closest('[data-day]')){day=+b.dataset.day;slot=null;drawBk()}
+ if(b=x.closest('[data-slot]')){slot=b.dataset.slot;drawBk()}
+ if(b=x.closest('[data-post]')){if(location.hash!=='#blog')location.hash='blog';openPost(+b.dataset.post)}
+ if(x.closest('#back')){$('posts').hidden=false;$('postv').hidden=true}
+ if(b=x.closest('[data-wa]'))wa(b.dataset.wa);
+});
+$('close').onclick=()=>$('sheet').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').hidden=true;$('pm').hidden=true}});
+$('bk').addEventListener('submit',e=>{e.preventDefault();const ok=$('bok');if(!slot){ok.hidden=false;ok.innerHTML=t('કૃપા કરી સમય પસંદ કરો.','Please pick a time.');return}const d=dayList[day].toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});ok.hidden=false;ok.innerHTML=t(`બુકિંગ થઈ ગયું (ડેમો): ${d}, ${slot}. SMS અને WhatsApp પર કન્ફર્મેશન જાય છે.`,`Booked (demo): ${d}, ${slot}. Confirmation goes by SMS and WhatsApp.`);wa(`Showroom visit booking\n${$('bn').value} · ${$('bp').value}\n${d}, ${slot}`)});
+$('cu').addEventListener('submit',e=>{e.preventDefault();wa(`Custom design request\n${$('cud').value}\nBudget: ${$('cub').value}`)});
+const pages=P.map(p=>p[0]);
+const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';document.querySelectorAll('[data-p]').forEach(s=>s.classList.toggle('show',s.dataset.p===p));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));if(pages.includes(h))scrollTo(0,0)};
+addEventListener('hashchange',show);
+const bg=document.getElementById('beads');let bh='';for(let i=0;i<=16;i++){const u=i/16,x=110+340*u,y=70+2*(1-u)*u*260;bh+=`<use href="#bead" x="${x.toFixed(1)}" y="${y.toFixed(1)}"/>`}bg.innerHTML=bh;
+setL(L);drawGrid();calc();sch();show();
+}
+</script>
+</body>
+</html>

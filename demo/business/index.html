@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smile Point Dental Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clean, reassuring; a modern neighbourhood clinic.
+   IDEA: the clinic's appointment card: clear times, clear prices, one tap to book.
+   PICTURE: a large SVG smiling tooth on a teal disc with a dental mirror and sparkles.
+   COLOUR and TYPE: white ground, deep teal fields, coral accent; Manrope.
+   LAYOUT: 7 pages via hash (Home, About, Treatments, Doctor, Gallery, FAQ, Contact); sticky nav that scrolls on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--ink:light-dark(#0e2a2c,#e3f3f3);--t:#0b6e75;--t2:light-dark(#e6f4f4,#12292b);--c:#ff6b57;--mut:light-dark(#4b6466,#9fbcbe);--line:light-dark(#d5e7e8,#244244)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.demo{background:#0e2a2c;color:#d8f1f1;font-size:13px;text-align:center;padding:6px 12px}.demo a{color:#7fe3e3}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:100%}
+nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--t2);color:var(--t)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:auto}
+.hero{background:var(--t);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 16px;text-wrap:balance}
+h3{margin:0 0 6px;font-size:18px}
+.lead{font-size:18px;max-width:56ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;font:inherit;font-weight:800;padding:12px 20px;border-radius:12px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.c{background:var(--c);color:#fff}.btn.o{background:#ffffff1f;color:#fff;border:1px solid #ffffff66}.btn.t{background:var(--t);color:#fff}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px;font-weight:600}
+.facts span{display:flex;align-items:center;gap:6px}
+.pic svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.soft{background:var(--t2)}
+.gbp{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);max-width:520px}
+.gbp .g{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid #ddd;display:grid;place-items:center;font-weight:800;font-size:24px;color:#4285f4}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:99px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--t);color:#fff;border-color:var(--t)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.p{text-align:right;white-space:nowrap;font-weight:800}
+th.p{text-align:right}
+.mut{color:var(--mut)}
+.doc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;background:var(--t2)}
+.gal figcaption{padding:8px 12px;font-weight:600;font-size:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px;align-items:start}
+form{display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{background:#e1f7ef;color:#0c5a3e;border-radius:10px;padding:10px 14px}
+footer{background:#0e2a2c;color:#d8f1f1;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
+footer a{display:block;padding:3px 0}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9}
+.fab button{width:58px;height:58px;border-radius:50%;border:0;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 16px #0004;cursor:pointer}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:#ece5dd;color:#111;max-width:420px;margin:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px #0005;overflow:hidden}
+.sheet .top{background:#075e54;color:#fff;padding:12px 16px;font-weight:800}
+.sheet .bub{background:#dcf8c6;margin:14px 16px 6px auto;max-width:85%;padding:8px 12px;border-radius:10px 0 10px 10px;white-space:pre-line}
+.sheet p{font-size:13px;margin:6px 16px;color:#444}
+.sheet .btn{margin:8px 16px 16px;background:#075e54;color:#fff;width:calc(100% - 32px);justify-content:center}
+[data-p]{display:none}[data-p].show{display:block}
+@media(max-width:760px){.hero .wrap,.doc{grid-template-columns:1fr}.pic{max-width:360px}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left}td.p{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.spk{animation:tw 2.4s ease-in-out infinite}.spk:nth-of-type(2){animation-delay:.8s}@keyframes tw{50%{opacity:.2}}}
+</style>
+</head>
+<body>
+<div class="demo">VRN Digital Marketing demo · <b>Business package ₹14,999</b> · 7 pages · clinic, doctor and numbers are fictional · <a href="https://vrndigitalmarketing.com">vrndigitalmarketing.com</a></div>
+<header><div class="hd">
+  <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0b6e75"/><path d="M12 13c3-3 6-1 8-1s5-2 8 1c2 3 0 9-1 12-1 4-2 6-3 6-2 0-2-6-4-6s-2 6-4 6c-1 0-2-2-3-6-1-3-3-9-1-12z" fill="#fff"/></svg>Smile Point Dental</a>
+  <nav id="nav"></nav>
+</div></header>
+
+<main>
+<section data-p="home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>Gentle dental care for the whole family in Vadodara</h1>
+      <p class="lead">Check-ups, root canal, braces, implants and kids' dentistry under one roof. Book on WhatsApp and get a confirmed time within an hour.</p>
+      <div class="btns"><a class="btn c" href="#contact">Book appointment</a><a class="btn o" href="#treatments">See treatment prices</a></div>
+      <div class="facts"><span>✓ Sterilised instruments</span><span>✓ Open 6 days</span><span>✓ Digital X-ray</span></div>
+    </div>
+    <div class="pic"><svg viewBox="0 0 400 360" role="img" aria-label="Illustration of a healthy tooth">
+      <circle cx="200" cy="180" r="160" fill="#ffffff18"/><circle cx="200" cy="180" r="118" fill="#ffffff14"/>
+      <ellipse cx="200" cy="320" rx="96" ry="12" fill="#00000030"/>
+      <path d="M120 120c18-34 52-26 80-20 28-6 62-14 80 20 16 32 0 80-10 112-10 36-18 74-36 74-22 0-16-70-34-70s-12 70-34 70c-18 0-26-38-36-74-10-32-26-80-10-112z" fill="#fff"/>
+      <path d="M232 104c22-2 40 6 48 22 6 14 4 34-2 54" fill="none" stroke="#cfeff0" stroke-width="10" stroke-linecap="round"/>
+      <path d="M160 190q40 34 80 0" fill="none" stroke="#0b6e75" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="170" cy="160" r="8" fill="#0b6e75"/><circle cx="230" cy="160" r="8" fill="#0b6e75"/>
+      <g fill="#ffd36b"><path class="spk" d="M300 70l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path class="spk" d="M86 110l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>
+      <g transform="rotate(-35 320 250)"><rect x="314" y="210" width="10" height="100" rx="5" fill="#ff6b57"/><circle cx="319" cy="200" r="20" fill="#e9fbfb" stroke="#ff6b57" stroke-width="6"/></g>
+    </svg></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Popular treatments</h2>
+    <div class="grid" id="pop"></div>
+  </div></div>
+  <div class="band soft"><div class="wrap two">
+    <div><h2>Find us on Google</h2><p>Your clinic's Google Business Profile is set up with photos, timings, map pin and a review link, so patients searching "dentist near me" find you first.</p></div>
+    <div class="gbp"><div class="g">G</div><div><b>Smile Point Dental Clinic</b><br><span class="mut">Dentist · Alkapuri, Vadodara</span><br><span class="mut">Open · Closes 8:30 pm</span></div></div>
+  </div></div>
+</section>
+
+<section data-p="about">
+  <div class="band"><div class="wrap two">
+    <div><h1>A clinic built around comfort</h1><p class="lead">Smile Point opened in Alkapuri to give families a dental clinic that explains every step, quotes prices upfront and never rushes.</p><p>Our chairs face a window, not a wall. Nervous patients and children get a short visit first, just to meet the team.</p></div>
+    <div class="grid">
+      <div class="card"><h3>Price before treatment</h3><p>Written estimate before any procedure.</p></div>
+      <div class="card"><h3>Sterilisation</h3><p>Class B autoclave, sealed instrument pouches.</p></div>
+      <div class="card"><h3>Kids friendly</h3><p>Separate play corner and slower appointments.</p></div>
+      <div class="card"><h3>Reminders</h3><p>WhatsApp reminder a day before each visit.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section data-p="treatments">
+  <div class="band"><div class="wrap">
+    <h1>Treatments and prices</h1>
+    <p class="mut">Catalogue of 20 services (Business package includes up to 20 catalogue items). Prices are sample starting prices.</p>
+    <div class="tabs" id="tabs"></div>
+    <table class="stack"><thead><tr><th>Treatment</th><th>What it involves</th><th class="p">From</th></tr></thead><tbody id="tb"></tbody></table>
+  </div></div>
+</section>
+
+<section data-p="doctor">
+  <div class="band"><div class="wrap doc">
+    <svg viewBox="0 0 300 340" role="img" aria-label="Doctor portrait illustration" style="width:100%;border-radius:20px;background:var(--t2)"><circle cx="150" cy="130" r="56" fill="#e7b48a"/><path d="M94 120c0-40 26-62 56-62s56 22 56 62c-8-20-30-30-56-30s-48 10-56 30z" fill="#2b1d14"/><path d="M50 340c0-70 44-110 100-110s100 40 100 110z" fill="#fff"/><path d="M120 232l30 40 30-40" fill="#0b6e75"/><path d="M110 250c-10 30 0 50 20 56" fill="none" stroke="#0e2a2c" stroke-width="5"/><circle cx="132" cy="308" r="9" fill="#0e2a2c"/></svg>
+    <div><h1>Dr. Kavya Desai, BDS, MDS</h1><p class="lead">Consulting dentist with a focus on root canal treatment and smile design.</p>
+      <div class="grid"><div class="card"><h3>Qualification</h3><p>BDS and MDS (Conservative Dentistry). Sample profile for this demo.</p></div><div class="card"><h3>Languages</h3><p>Gujarati, Hindi, English</p></div><div class="card"><h3>Consulting</h3><p>Mon to Sat, 10 am to 1 pm and 5 pm to 8:30 pm</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section data-p="gallery">
+  <div class="band"><div class="wrap"><h1>Inside the clinic</h1><p class="mut">The real site shows the clinic's own photos here.</p><div class="gal" id="gal"></div></div></div>
+</section>
+
+<section data-p="faq">
+  <div class="band"><div class="wrap" style="max-width:780px"><h1>Common questions</h1><div id="faqs"></div></div></div>
+</section>
+
+<section data-p="contact">
+  <div class="band"><div class="wrap two">
+    <div><h1>Book an appointment</h1>
+      <p><b>Address:</b> 2nd floor, Sample Complex, Alkapuri, Vadodara</p>
+      <p><b>Phone:</b> <span style="white-space:nowrap">98XXX XXXXX</span> (demo)<br><b>Email:</b> info@smilepoint-demo.in</p>
+      <p><b>Timings:</b> Mon to Sat, 10 am to 1 pm, 5 pm to 8:30 pm. Sunday closed.</p>
+      <svg viewBox="0 0 400 220" role="img" aria-label="Map (demo)" style="width:100%;border-radius:16px;border:1px solid var(--line)"><rect width="400" height="220" fill="#e8eef0"/><path d="M0 120H400M180 0V220M0 30L400 200" stroke="#fff" stroke-width="16"/><path d="M0 120H400" stroke="#f5c84c" stroke-width="5"/><path d="M220 108c-14-22-22-30-22-42a22 22 0 0 1 44 0c0 12-8 20-22 42z" fill="#d93025"/><circle cx="220" cy="66" r="8" fill="#fff"/></svg>
+    </div>
+    <div class="card"><h2>Request a time</h2>
+      <form id="f">
+        <label>Patient name<input id="n" required autocomplete="name"></label>
+        <div class="row2"><label>Preferred date<input id="d" type="date" required></label><label>Time<select id="t"><option>Morning</option><option>Evening</option></select></label></div>
+        <label>Treatment<select id="tr"></select></label>
+        <label>Note (optional)<textarea id="m" rows="3"></textarea></label>
+        <button class="btn t" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b>Smile Point Dental Clinic</b><br>Alkapuri, Vadodara<br>info@smilepoint-demo.in</div>
+  <div id="fl"></div>
+  <div>Follow us<br><a href="#home">Instagram</a><a href="#home">Facebook</a></div>
+  <div style="font-size:13px">Website by VRN Digital Marketing</div>
+</div></footer>
+
+<div class="fab"><button data-wa="Hello, I'd like to book a dental check-up." aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></button></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="WhatsApp demo"><div class="top">Smile Point Dental · WhatsApp</div><div class="bub" id="msg"></div><p>Demo: on the real website this opens the clinic's WhatsApp chat with this message already typed.</p><button class="btn" id="close">Close</button></div>
+
+<script>
+{
+const P=[["home","Home"],["about","About"],["treatments","Treatments"],["doctor","Doctor"],["gallery","Gallery"],["faq","FAQ"],["contact","Contact"]];
+const nav=P.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
+document.getElementById('nav').innerHTML=nav;document.getElementById('fl').innerHTML='<b>Pages</b>'+nav;
+const T=[["General","Consultation","Check-up and treatment plan",300],["General","Scaling and polishing","Removes tartar and stains",900],["General","Digital X-ray (IOPA)","Single tooth X-ray",250],["General","Tooth filling","Tooth-coloured composite",1200],["General","Tooth extraction","Simple removal",800],["Root canal","Root canal (front tooth)","Single sitting where possible",3500],["Root canal","Root canal (back tooth)","Molar RCT with rubber dam",5000],["Root canal","Re-RCT","Redo of old root canal",6500],["Crowns","Metal ceramic crown","Strong, natural look",4500],["Crowns","Zirconia crown","Metal-free, most natural",9000],["Crowns","Bridge (per unit)","Replaces a missing tooth",4500],["Implants","Dental implant","Titanium implant with crown",25000],["Implants","Bone graft","When bone is thin",8000],["Braces","Metal braces","Full treatment",30000],["Braces","Ceramic braces","Tooth-coloured brackets",40000],["Braces","Clear aligners","Removable trays",75000],["Cosmetic","Teeth whitening","In-clinic, one visit",6000],["Cosmetic","Veneers (per tooth)","Thin porcelain shells",8000],["Kids","Kids check-up","With fluoride application",500],["Kids","Pit and fissure sealant","Per tooth, prevents cavities",600]];
+const cats=['All',...new Set(T.map(t=>t[0]))];let cur='All';
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const draw=()=>{document.getElementById('tabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');document.getElementById('tb').innerHTML=T.filter(t=>cur==='All'||t[0]===cur).map(t=>`<tr><td data-l="Treatment"><b>${t[1]}</b></td><td data-l="Details" class="mut">${t[2]}</td><td data-l="From" class="p">${rs(t[3])}</td></tr>`).join('')};
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}};draw();
+document.getElementById('pop').innerHTML=[T[1],T[6],T[11],T[13]].map(t=>`<div class="card"><h3>${t[1]}</h3><p class="mut">${t[2]}</p><b>From ${rs(t[3])}</b></div>`).join('');
+document.getElementById('tr').innerHTML=T.map(t=>`<option>${t[1]}</option>`).join('');
+const G=[["Reception","#0b6e75","#ff6b57"],["Treatment room","#12898f","#ffd36b"],["Kids corner","#ff6b57","#ffd36b"],["Sterilisation area","#0e2a2c","#7fe3e3"],["Digital X-ray","#2b5d61","#ffffff"],["Waiting lounge","#0b6e75","#ffd36b"]];
+document.getElementById('gal').innerHTML=G.map(g=>`<figure><svg viewBox="0 0 220 150" role="img" aria-label="${g[0]}" style="display:block;width:100%"><rect width="220" height="150" fill="${g[1]}"/><rect x="20" y="90" width="180" height="40" rx="6" fill="#00000030"/><rect x="30" y="30" width="70" height="50" rx="4" fill="#ffffff40"/><circle cx="160" cy="60" r="22" fill="${g[2]}"/></svg><figcaption>${g[0]}</figcaption></figure>`).join('');
+const F=[["Does root canal treatment hurt?","It is done under local anaesthesia. Most patients say it feels like a long filling."],["Do you accept walk-ins?","Yes, but booked patients are seen first. Booking on WhatsApp saves waiting time."],["Can I pay by UPI or card?","Yes: cash, UPI and cards are accepted. EMI is available for braces and implants."],["At what age should a child first visit?","Around the first birthday, or when the first teeth appear."],["How long do braces take?","Usually 12 to 24 months, depending on the case."]];
+document.getElementById('faqs').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+const pages=P.map(p=>p[0]);
+const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';document.querySelectorAll('[data-p]').forEach(s=>s.classList.toggle('show',s.dataset.p===p));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));if(pages.includes(h))scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+const sh=document.getElementById('sheet'),msg=document.getElementById('msg');
+const open=t=>{msg.textContent=t;sh.hidden=false;document.getElementById('close').focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wa]');if(b)open(b.dataset.wa)});
+document.getElementById('close').onclick=()=>sh.hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;open(`Appointment request\nName: ${v('n')}\nDate: ${v('d')} (${v('t')})\nTreatment: ${v('tr')}${v('m')?'\nNote: '+v('m'):''}`)});
+}
+</script>
+</body>
+</html>
