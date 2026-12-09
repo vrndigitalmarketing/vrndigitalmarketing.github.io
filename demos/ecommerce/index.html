@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rangreza Sarees Surat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive, rich, confident; a Surat textile shop that now sells across India.
+   IDEA: the folded saree stack on a shop counter, each fold a product.
+   PICTURE: a hero of three large draped sarees in SVG; every product card has its own drawn saree.
+   COLOUR and TYPE: deep magenta fields, marigold accent, warm white; Yeseva One titles, Mukta body.
+   LAYOUT: shop with filters, search and sort; product pop-up; cart drawer; checkout; order confirmation. */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1a0710);--ink:light-dark(#2b0a18,#fde9f0);--m:#8e1446;--m2:light-dark(#fbe6ee,#2c0d1b);--y:#f2a516;--card:light-dark(#fff,#250a16);--line:light-dark(#f0d6df,#4a1a2e);--mut:light-dark(#6b4555,#d6a9bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.demo{background:#2b0a18;color:#fde9f0;font-size:13px;text-align:center;padding:6px 12px}.demo a{color:var(--y)}
+.offer{background:var(--y);color:#2b0a18;text-align:center;font-weight:800;font-size:14px;padding:6px}
+header{position:sticky;top:0;z-index:6;background:var(--m);color:#fff}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.logo{font-family:"Yeseva One",serif;font-size:26px;text-decoration:none;margin-right:auto;line-height:1}
+.logo small{display:block;font:600 12px Mukta,sans-serif;color:var(--y)}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:100%}
+nav a{flex:none;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#ffffff26}
+.cartb{font:inherit;font-weight:800;border:0;background:var(--y);color:#2b0a18;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1,h2{font-family:"Yeseva One",serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,36px)}
+h3{margin:0;font-size:17px;line-height:1.25}
+.hero{background:var(--m);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.btn{border:0;font:inherit;font-weight:800;padding:11px 20px;border-radius:10px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.y{background:var(--y);color:#2b0a18}.btn.m{background:var(--m);color:#fff}.btn.l{background:transparent;color:inherit;border:1px solid currentColor}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.cats button{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;cursor:pointer;min-height:64px;text-align:left}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar input,.bar select{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.bar input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pc button.img{border:0;padding:0;background:var(--m2);cursor:pointer;display:block}
+.pc svg{display:block;width:100%;height:auto}
+.pc .in{padding:12px;display:grid;gap:6px;flex:1}
+.pr{font-weight:800;font-size:18px;white-space:nowrap}.pr s{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+.tag{position:relative}.tag span{position:absolute;top:10px;left:10px;background:var(--y);color:#2b0a18;font-weight:800;font-size:13px;padding:2px 8px;border-radius:6px}
+.add{margin-top:auto}
+.mut{color:var(--mut)}
+.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+.ov{position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.modal{background:var(--bg);color:var(--ink);border-radius:20px;max-width:820px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.modal .in{padding:22px;display:grid;gap:10px;align-content:start}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.qty button{width:44px;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:20px;cursor:pointer}
+.qty b{min-width:30px;text-align:center}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:25;box-shadow:-10px 0 40px #0005;display:flex;flex-direction:column}
+.drawer[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.items{flex:1;overflow:auto;padding:8px 18px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it svg{width:64px;height:auto;border-radius:8px;background:var(--m2)}
+.df{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.sum b:nth-child(even),.sum span:nth-child(even){text-align:right;white-space:nowrap}
+.x{border:0;background:none;color:inherit;font-size:26px;width:44px;height:44px;cursor:pointer}
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+form{display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px}
+input,textarea,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--card)}
+.pay input{min-height:auto;width:20px;height:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.note{font-size:14px;background:var(--m2);border-radius:10px;padding:10px 12px}
+.pol{max-width:760px}
+footer{background:#2b0a18;color:#fde9f0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px}
+footer a{display:block;padding:3px 0}
+.fab{position:fixed;left:16px;bottom:16px;z-index:9}
+.fab button{width:58px;height:58px;border-radius:50%;border:0;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 16px #0004;cursor:pointer}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:30;background:#ece5dd;color:#111;max-width:420px;margin:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px #0005;overflow:hidden}
+.sheet .top{background:#075e54;color:#fff;padding:12px 16px;font-weight:800}
+.sheet .bub{background:#dcf8c6;margin:14px 16px 6px auto;max-width:85%;padding:8px 12px;border-radius:10px 0 10px 10px;white-space:pre-line}
+.sheet p{font-size:13px;margin:6px 16px;color:#444}
+.sheet .btn{margin:8px 16px 16px;background:#075e54;color:#fff;width:calc(100% - 32px)}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#2b0a18;color:#fff;padding:10px 18px;border-radius:99px;z-index:40;font-weight:600}
+[data-p]{display:none}[data-p].show{display:block}
+@media(max-width:760px){.hero .wrap,.co,.modal{grid-template-columns:1fr}}
+@media(max-width:600px){.r2{grid-template-columns:1fr}.hd{justify-content:space-between}}
+@media(prefers-reduced-motion:no-preference){.pc{transition:transform .2s}.pc:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<div class="demo">VRN Digital Marketing demo · <b>E-commerce package ₹29,999</b> · cart, UPI/card payment, up to 100 products · shop and prices are fictional, no real orders · <a href="/pricing.html#web">vrndigitalmarketing.com</a></div>
+<div class="offer">Free shipping across India above ₹1,999 · COD available</div>
+<header><div class="hd">
+  <a class="logo" href="#home">Rangreza<small>SAREES · SURAT</small></a>
+  <nav id="nav"></nav>
+  <button class="cartb" id="cartb" aria-label="Open cart">Cart (<span id="cc">0</span>)</button>
+</div></header>
+
+<main>
+<section data-p="home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>Sarees woven for every celebration</h1>
+      <p style="font-size:18px">Bandhani, Patola-style, silk and daily-wear sarees straight from Surat. Order online, pay by UPI, card or cash on delivery.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn y" href="#shop">Shop now</a><a class="btn l" href="#about">Our story</a></div>
+      <div class="trust"><span>✓ Easy 7-day returns</span><span>✓ Secure UPI and card</span><span>✓ Dispatch in 48 hours</span></div>
+    </div>
+    <svg viewBox="0 0 560 400" role="img" aria-label="Three draped sarees" id="heroart"></svg>
+  </div></div>
+  <div class="band"><div class="wrap"><h2>Shop by category</h2><div class="cats" id="cats"></div></div></div>
+  <div class="band" style="padding-top:0"><div class="wrap"><h2>Bestsellers</h2><div class="grid" id="best"></div></div></div>
+</section>
+
+<section data-p="shop"><div class="band"><div class="wrap">
+  <h1>All sarees</h1>
+  <div class="bar"><input id="q" type="search" placeholder="Search sarees, colours…" aria-label="Search"><select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+  <div class="chips" id="chips" style="margin-bottom:16px"></div>
+  <p class="mut" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div></div></section>
+
+<section data-p="checkout"><div class="band"><div class="wrap">
+  <h1>Checkout</h1>
+  <div class="co">
+    <form id="cof" class="box">
+      <h2 style="font-size:24px">Delivery address</h2>
+      <div class="r2"><label>Full name<input id="cn" required autocomplete="name"></label><label>Mobile<input id="cm" required inputmode="tel" autocomplete="tel"></label></div>
+      <label>Address<textarea id="ca" rows="2" required autocomplete="street-address"></textarea></label>
+      <div class="r2"><label>City<input id="ct" required autocomplete="address-level2"></label><label>PIN code<input id="cp" required inputmode="numeric" autocomplete="postal-code"></label></div>
+      <h2 style="font-size:24px;margin-top:8px">Payment</h2>
+      <div class="pay">
+        <label><input type="radio" name="pm" value="UPI" checked> UPI (GPay, PhonePe, Paytm)</label>
+        <label><input type="radio" name="pm" value="Card"> Debit / credit card, net banking</label>
+        <label><input type="radio" name="pm" value="Cash on delivery"> Cash on delivery (+₹49)</label>
+      </div>
+      <p class="note">On the real website, UPI and card open a secure payment gateway page (such as Razorpay). This demo takes no payment and saves nothing.</p>
+      <button class="btn m" type="submit" id="place">Place order</button>
+    </form>
+    <div class="box"><h2 style="font-size:24px">Order summary</h2><div id="cosum"></div></div>
+  </div>
+</div></div></section>
+
+<section data-p="done"><div class="band"><div class="wrap" style="max-width:640px;text-align:center">
+  <svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#1f9d55"/><path d="M26 46l13 13 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>Order placed (demo)</h1><p id="donetxt"></p>
+  <p class="note">The shop owner gets this order by email and WhatsApp, and the customer gets an SMS/WhatsApp confirmation with tracking.</p>
+  <a class="btn m" href="#shop">Continue shopping</a>
+</div></div></section>
+
+<section data-p="about"><div class="band"><div class="wrap pol">
+  <h1>Three generations of Surat sarees</h1>
+  <p>Rangreza began as a wholesale counter in Surat's textile market. Today we sell the same handpicked sarees directly to families across India, at wholesale-close prices.</p>
+  <p>Every saree is checked for colour, weave and fall before dispatch, and photographed in daylight so what you see is what arrives.</p>
+</div></div></section>
+
+<section data-p="policies"><div class="band"><div class="wrap pol">
+  <h1>Shipping and returns</h1>
+  <h2 style="font-size:22px">Shipping</h2><p>Dispatch within 48 hours. Delivery in 3 to 7 days across India. Free shipping above ₹1,999, otherwise ₹79.</p>
+  <h2 style="font-size:22px">Returns</h2><p>Unused sarees with tags can be returned within 7 days of delivery. Refund to the original payment method within 5 working days.</p>
+  <h2 style="font-size:22px">Cash on delivery</h2><p>Available on orders up to ₹10,000 with a ₹49 handling fee.</p>
+</div></div></section>
+
+<section data-p="contact"><div class="band"><div class="wrap pol">
+  <h1>Contact us</h1>
+  <p><b>Store:</b> Sample Textile Market, Ring Road, Surat<br><b>Phone:</b> 98XXX XXXXX (demo)<br><b>Email:</b> care@rangreza-demo.in<br><b>Hours:</b> 10:30 am to 8 pm, Monday to Saturday</p>
+  <button class="btn m" data-wa="Hello, I have a question about a saree.">Chat on WhatsApp</button>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Yeseva One',serif;font-size:22px">Rangreza</b><br>Sarees from Surat</div>
+  <div><b>Shop</b><a href="#shop">All sarees</a><a href="#policies">Shipping and returns</a></div>
+  <div><b>Help</b><a href="#contact">Contact</a><a href="#about">About</a></div>
+  <div style="font-size:13px">We accept UPI · Cards · COD<br>Website by VRN Digital Marketing</div>
+</div></footer>
+
+<div class="ov" id="pm" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="Product" id="pmb"></div></div>
+<aside class="drawer" id="drawer" hidden aria-label="Cart"><div class="dh"><h2 style="font-size:24px;margin:0">Your cart</h2><button class="x" id="dx" aria-label="Close cart">×</button></div><div class="items" id="items"></div><div class="df" id="df"></div></aside>
+<div class="fab"><button data-wa="Hello Rangreza, I want help choosing a saree." aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></button></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="WhatsApp demo"><div class="top">Rangreza Sarees · WhatsApp</div><div class="bub" id="msg"></div><p>Demo: on the real website this opens the shop's WhatsApp chat with this message typed.</p><button class="btn" id="close">Close</button></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=[["home","Home"],["shop","Shop"],["about","About"],["policies","Shipping and returns"],["contact","Contact"]];
+$('nav').innerHTML=P.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
+const D=[["Bandhani","Red bandhani georgette saree","#c0182c","#f2a516",2499,3299,"dot"],["Bandhani","Green gharchola bandhani","#1f7a3a","#c0182c",3199,3999,"dot"],["Bandhani","Yellow pure cotton bandhani","#f2c014","#8e1446",1899,0,"dot"],["Silk","Maroon banarasi silk saree","#6d0f2b","#e0b04a",5499,6999,"buta"],["Silk","Royal blue kanjivaram style","#1c3fa0","#e0b04a",6999,8499,"buta"],["Silk","Peach soft silk saree","#f3a58b","#c48a2c",3499,0,"buta"],["Patola style","Double ikat patola print","#b3123a","#1d1d1d",2899,3499,"diamond"],["Patola style","Navy patola print silk","#1e2a5a","#e44b3a",3299,0,"diamond"],["Patola style","Orange patola weave","#e86a1a","#2b0a18",2699,3199,"diamond"],["Daily wear","Lavender printed chiffon","#9b87c9","#ffffff",999,1299,"line"],["Daily wear","Teal floral georgette","#0f7f80","#f7d36b",1199,0,"line"],["Daily wear","Pink cotton handloom","#e86c9a","#ffffff",899,1099,"line"],["Wedding","Red bridal panetar","#b0101f","#f6f1e6",8999,10999,"buta"],["Wedding","Gold tissue wedding saree","#d6a43a","#8e1446",7499,0,"buta"],["Wedding","Rani pink lehenga saree","#d2186a","#e0b04a",6499,7999,"dot"],["Daily wear","Grey linen saree","#8b8f94","#c0182c",1499,0,"line"]].map((d,i)=>({id:i+1,cat:d[0],name:d[1],c:d[2],b:d[3],price:d[4],mrp:d[5],m:d[6],pop:(i*7)%16}));
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const motif=(m,b)=>m==='dot'?`<pattern id="p_${b.slice(1)}_${m}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="${b}"/></pattern>`:m==='buta'?`<pattern id="p_${b.slice(1)}_${m}" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 5c5 4 5 10 0 14-5-4-5-10 0-14z" fill="${b}"/></pattern>`:m==='diamond'?`<pattern id="p_${b.slice(1)}_${m}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 2l8 8-8 8-8-8z" fill="none" stroke="${b}" stroke-width="2.5"/></pattern>`:`<pattern id="p_${b.slice(1)}_${m}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L18 0" stroke="${b}" stroke-width="2" opacity=".6"/></pattern>`;
+const saree=(p,x=0,y=0,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><defs>${motif(p.m,p.b)}</defs><ellipse cx="110" cy="252" rx="78" ry="8" fill="#0003"/><path d="M60 40 Q110 20 160 40 L176 240 Q110 256 44 240 Z" fill="${p.c}"/><path d="M60 40 Q110 20 160 40 L176 240 Q110 256 44 240 Z" fill="url(#p_${p.b.slice(1)}_${p.m})" opacity=".9"/><path d="M44 240 Q110 256 176 240 L174 224 Q110 238 46 224 Z" fill="${p.b}"/><path d="M60 40 Q70 140 120 250" fill="none" stroke="#0002" stroke-width="10"/><path d="M60 40 Q110 20 160 40 L150 60 Q110 46 70 60 Z" fill="${p.b}"/><path d="M160 40 Q190 120 170 200" fill="none" stroke="#fff3" stroke-width="5"/></g>`;
+const art=(p)=>`<svg viewBox="0 0 220 270" role="img" aria-label="${p.name}"><rect width="220" height="270" fill="none"/>${saree(p)}</svg>`;
+$('heroart').innerHTML=`<circle cx="280" cy="210" r="180" fill="#ffffff12"/>${saree(D[4],10,90,1.05)}${saree(D[12],320,90,1.05)}${saree(D[6],160,40,1.3)}`;
+const cats=['All',...new Set(D.map(d=>d.cat))];let cat='All';
+$('cats').innerHTML=cats.slice(1).map(c=>`<button data-go="${c}">${c}<br><span class="mut" style="font-weight:400">${D.filter(d=>d.cat===c).length} designs</span></button>`).join('');
+const card=p=>`<article class="pc"><button class="img tag" data-open="${p.id}" aria-label="View ${p.name}">${art(p)}${p.mrp?`<span>${Math.round((1-p.price/p.mrp)*100)}% off</span>`:''}</button><div class="in"><span class="mut" style="font-size:13px">${p.cat}</span><h3>${p.name}</h3><div class="pr">${rs(p.price)}${p.mrp?`<s>${rs(p.mrp)}</s>`:''}</div><button class="btn m add" data-add="${p.id}">Add to cart</button></div></article>`;
+$('best').innerHTML=[D[0],D[3],D[6],D[12]].map(card).join('');
+const drawShop=()=>{const q=$('q').value.trim().toLowerCase();let L=D.filter(d=>(cat==='All'||d.cat===cat)&&(d.name+' '+d.cat).toLowerCase().includes(q));const s=$('sort').value;L.sort((a,b)=>s==='lo'?a.price-b.price:s==='hi'?b.price-a.price:a.pop-b.pop);$('chips').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-cat="${c}">${c}</button>`).join('');$('count').textContent=`${L.length} of ${D.length} sarees shown (package allows up to 100 products)`;$('grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">No sarees match. Try another word or category.</div>'};
+$('q').addEventListener('input',drawShop);$('sort').addEventListener('change',drawShop);
+let cart={};try{cart=JSON.parse(localStorage.getItem('rgz-cart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('rgz-cart',JSON.stringify(cart))}catch(e){}};
+const lines=()=>Object.entries(cart).map(([id,q])=>({p:D.find(d=>d.id==id),q})).filter(l=>l.p);
+const totals=()=>{const sub=lines().reduce((s,l)=>s+l.p.price*l.q,0);const ship=sub===0||sub>=1999?0:79;return{sub,ship}};
+const sumHTML=(cod)=>{const{sub,ship}=totals();const c=cod?49:0;return `<div class="sum"><span>Subtotal</span><span>${rs(sub)}</span><span>Shipping</span><span>${ship?rs(ship):'Free'}</span>${c?`<span>COD fee</span><span>${rs(c)}</span>`:''}<b>Total</b><b>${rs(sub+ship+c)}</b></div>`};
+const drawCart=()=>{const L=lines();$('cc').textContent=L.reduce((s,l)=>s+l.q,0);$('items').innerHTML=L.length?L.map(l=>`<div class="it">${art(l.p)}<div><b>${l.p.name}</b><br><span class="mut">${rs(l.p.price)}</span><br><span class="qty"><button data-dec="${l.p.id}" aria-label="Less">−</button><b>${l.q}</b><button data-inc="${l.p.id}" aria-label="More">+</button></span></div><button class="x" data-rm="${l.p.id}" aria-label="Remove">×</button></div>`).join(''):'<div class="empty" style="margin-top:16px">Your cart is empty.</div>';$('df').innerHTML=L.length?sumHTML()+'<a class="btn m" href="#checkout" id="goco">Checkout</a>':'<a class="btn m" href="#shop">Browse sarees</a>';drawCo()};
+const drawCo=()=>{const L=lines();const cod=document.querySelector('[name=pm]:checked')?.value==='Cash on delivery';$('cosum').innerHTML=L.length?L.map(l=>`<p style="margin:0 0 6px">${l.q} × ${l.p.name}</p>`).join('')+sumHTML(cod):'<p>Your cart is empty. <a href="#shop">Add a saree</a> to try checkout.</p>';$('place').disabled=!L.length};
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)};
+const add=(id,q=1)=>{cart[id]=(cart[id]||0)+q;save();drawCart();toast('Added to cart')};
+const openP=id=>{const p=D.find(d=>d.id==id);let q=1;$('pmb').innerHTML=`<div style="background:var(--m2)">${art(p)}</div><div class="in"><button class="x" id="pmx" aria-label="Close" style="justify-self:end">×</button><span class="mut">${p.cat}</span><h2>${p.name}</h2><div class="pr">${rs(p.price)}${p.mrp?`<s>${rs(p.mrp)}</s>`:''}</div><p>5.5 m saree with 0.8 m unstitched blouse piece. Dry clean recommended. Colour may vary slightly from screen.</p><span class="qty"><button id="qm" aria-label="Less">−</button><b id="qv">1</b><button id="qp" aria-label="More">+</button></span><button class="btn m" id="padd">Add to cart</button><button class="btn l" data-wa="Hi, is the ${p.name} (${rs(p.price)}) available?">Ask on WhatsApp</button></div>`;$('pm').hidden=false;$('pmx').focus();$('qm').onclick=()=>{q=Math.max(1,q-1);$('qv').textContent=q};$('qp').onclick=()=>{q=Math.min(10,q+1);$('qv').textContent=q};$('padd').onclick=()=>{add(p.id,q);$('pm').hidden=true}};
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-add]'))add(+b.dataset.add);
+ else if(b=t.closest('[data-open]'))openP(+b.dataset.open);
+ else if(b=t.closest('[data-cat]')){cat=b.dataset.cat;drawShop()}
+ else if(b=t.closest('[data-go]')){cat=b.dataset.go;location.hash='shop';drawShop()}
+ else if(b=t.closest('[data-inc]')){cart[b.dataset.inc]++;save();drawCart()}
+ else if(b=t.closest('[data-dec]')){const k=b.dataset.dec;if(--cart[k]<1)delete cart[k];save();drawCart()}
+ else if(b=t.closest('[data-rm]')){delete cart[b.dataset.rm];save();drawCart()}
+ else if(t.id==='pmx'||t.id==='pm')$('pm').hidden=true;
+ if(b=t.closest('[data-wa]')){$('msg').textContent=b.dataset.wa;$('sheet').hidden=false;$('close').focus()}
+ if(t.closest('#goco'))$('drawer').hidden=true;
+});
+$('cartb').onclick=()=>{$('drawer').hidden=false;$('dx').focus()};$('dx').onclick=()=>$('drawer').hidden=true;
+$('close').onclick=()=>$('sheet').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').hidden=true;$('pm').hidden=true;$('drawer').hidden=true}});
+document.querySelectorAll('[name=pm]').forEach(r=>r.addEventListener('change',drawCo));
+$('cof').addEventListener('submit',e=>{e.preventDefault();if(!lines().length)return;const pm=document.querySelector('[name=pm]:checked').value;const{sub,ship}=totals();const tot=sub+ship+(pm==='Cash on delivery'?49:0);const id='RGZ'+String(Date.now()).slice(-6);$('donetxt').textContent=`Order ${id} for ${rs(tot)} by ${pm}. Thank you, ${$('cn').value}!`;cart={};save();drawCart();e.target.reset();location.hash='done'});
+const pages=['home','shop','checkout','done','about','policies','contact'];
+const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';document.querySelectorAll('[data-p]').forEach(s=>s.classList.toggle('show',s.dataset.p===p));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));if(pages.includes(h))scrollTo(0,0)};
+addEventListener('hashchange',show);drawShop();drawCart();show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>નવરંગ કિરાણા સ્ટોર</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly neighbourhood shop, warm and plain, like a hand-painted signboard.
+   IDEA: the shop's painted signboard and striped awning over the counter.
+   PICTURE: an SVG shopfront with striped awning, shelves of jars and sacks.
+   COLOUR and TYPE: turmeric yellow ground, deep chilli red support, leaf-green accent; Baloo Bhai 2.
+   LAYOUT: 3 pages (Home, About, Contact) via hash; sticky top nav; floating WhatsApp + call. */
+:root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1d1608);--ink:light-dark(#2a1c05,#fbeecb);--y:#f5b301;--r:light-dark(#b3261e,#ff7a6b);--g:#1e7a3c;--card:light-dark(#ffffff,#2a2010);--line:light-dark(#efdcaa,#4a3a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhai 2",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.demo{background:#2a1c05;color:#fff3cf;font-size:13px;text-align:center;padding:6px 12px}
+.demo a{color:#ffd45c}
+header{position:sticky;top:0;z-index:5;background:var(--y);color:#2a1c05;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px max(5vw,16px);box-shadow:0 2px 0 #d99c00}
+.logo{font-weight:800;font-size:22px;line-height:1.1;text-decoration:none}
+.logo small{display:block;font-size:13px;font-weight:500}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;padding:8px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+nav a.on{background:#2a1c05;color:var(--y)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:auto}
+.hero{background:var(--y);color:#2a1c05;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{margin:0 0 4px;font-size:20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;font:inherit;font-weight:700;padding:10px 20px;border-radius:12px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.w{background:#1fa855;color:#fff}.btn.c{background:#2a1c05;color:var(--y)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.scene svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.card .ic{width:48px;height:48px;border-radius:12px;background:var(--y);display:grid;place-items:center;margin-bottom:10px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.hrs b{white-space:nowrap}
+.red{background:var(--r);color:#fff}
+.red h2{color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+form{display:grid;gap:12px}
+label{font-weight:700;display:grid;gap:4px}
+input,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.map{border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.ok{background:#e3f6e8;color:#14532b;border-radius:10px;padding:10px 14px}
+footer{background:#2a1c05;color:#fbeecb;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.soc{display:flex;gap:10px}.soc a{width:44px;height:44px;border-radius:50%;background:#3d2c0b;display:grid;place-items:center}
+.fab{position:fixed;right:16px;bottom:16px;display:grid;gap:10px;z-index:9}
+.fab button,.fab a{width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;box-shadow:0 6px 16px #0004;cursor:pointer}
+.fab .wa{background:#25d366}.fab .call{background:var(--r)}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:#ece5dd;color:#111;max-width:420px;margin:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px #0005;overflow:hidden}
+.sheet .top{background:#075e54;color:#fff;padding:12px 16px;font-weight:700}
+.sheet .bub{background:#dcf8c6;margin:14px 16px 6px auto;max-width:85%;padding:8px 12px;border-radius:10px 0 10px 10px}
+.sheet p.n{font-size:13px;margin:6px 16px;color:#444}
+.sheet .btn{margin:8px 16px 16px;background:#075e54;color:#fff;width:calc(100% - 32px);justify-content:center}
+[data-p]{display:none}[data-p].show{display:block}
+@media(max-width:600px){.hero{grid-template-columns:1fr}header{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:no-preference){.awn{animation:sway 4s ease-in-out infinite;transform-origin:50% 0}@keyframes sway{50%{transform:skewX(-1.5deg)}}}
+</style>
+</head>
+<body>
+<div class="demo">VRN Digital Marketing નો ડેમો · <b>સ્ટાર્ટર પેકેજ ₹6,999</b> · 3 પેજ · નામ, નંબર અને સરનામું કાલ્પનિક છે · <a href="/pricing.html#web">vrndigitalmarketing.com</a></div>
+<header>
+  <a class="logo" href="#home">નવરંગ કિરાણા સ્ટોર<small>જસદણ · 1998 થી</small></a>
+  <nav id="nav"><a href="#home">હોમ</a><a href="#about">અમારા વિશે</a><a href="#contact">સંપર્ક</a></nav>
+</header>
+
+<main>
+<section data-p="home">
+  <div class="band hero"><div class="wrap" style="display:contents">
+    <div>
+      <h1>ઘરની દરેક જરૂરિયાત, એક જ દુકાને</h1>
+      <p>અનાજ, કઠોળ, મસાલા, તેલ અને રોજની જરૂરી વસ્તુઓ. ફોન કે WhatsApp પર ઓર્ડર આપો, 3 કિમી સુધી ઘરે ફ્રી ડિલિવરી.</p>
+      <div class="btns"><button class="btn w" data-wa="નમસ્તે, મારે કિરાણાનો ઓર્ડર આપવો છે.">WhatsApp પર ઓર્ડર</button><a class="btn c" href="#contact">દુકાનનું સરનામું</a></div>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 520 380" role="img" aria-label="કિરાણા દુકાનનું ચિત્ર">
+        <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d1"/><stop offset="1" stop-color="#f2d99a"/></linearGradient>
+        <pattern id="st" width="40" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="#b3261e"/><rect x="20" width="20" height="10" fill="#fff"/></pattern>
+        <g id="jar"><rect x="-14" y="-34" width="28" height="34" rx="6" fill="#fff" opacity=".75"/><rect x="-16" y="-40" width="32" height="8" rx="3" fill="#b3261e"/></g>
+        <g id="sack"><path d="M-26 0 Q-30 -40 -18 -52 L18 -52 Q30 -40 26 0 Z" fill="#c9a26b"/><path d="M-18 -52 Q0 -60 18 -52" fill="none" stroke="#8a6a3c" stroke-width="3"/></g></defs>
+        <ellipse cx="260" cy="366" rx="250" ry="12" fill="#00000022"/>
+        <rect x="30" y="70" width="460" height="292" rx="6" fill="url(#wall)"/>
+        <rect x="30" y="20" width="460" height="56" rx="8" fill="#1e7a3c"/>
+        <text x="260" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#fff3cf" font-family="Baloo Bhai 2,sans-serif">નવરંગ કિરાણા</text>
+        <g class="awn"><rect x="22" y="76" width="476" height="40" fill="url(#st)"/><path d="M22 116 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0" fill="#b3261e"/></g>
+        <rect x="60" y="140" width="400" height="10" fill="#8a5a2b"/><rect x="60" y="206" width="400" height="10" fill="#8a5a2b"/>
+        <g fill="#f5b301"><use href="#jar" x="90" y="140"/><use href="#jar" x="130" y="140"/><use href="#jar" x="170" y="140"/><use href="#jar" x="350" y="140"/><use href="#jar" x="390" y="140"/><use href="#jar" x="430" y="140"/></g>
+        <g><rect x="200" y="112" width="34" height="28" fill="#ffcc4d"/><rect x="240" y="104" width="40" height="36" fill="#e85d3c"/><rect x="286" y="116" width="34" height="24" fill="#3aa65a"/></g>
+        <g><rect x="80" y="176" width="40" height="30" rx="3" fill="#2f6fb0"/><rect x="126" y="170" width="30" height="36" rx="3" fill="#f0b429"/><rect x="162" y="180" width="44" height="26" rx="3" fill="#b3261e"/><rect x="320" y="172" width="36" height="34" rx="3" fill="#3aa65a"/><rect x="362" y="178" width="44" height="28" rx="3" fill="#f0b429"/><rect x="412" y="170" width="34" height="36" rx="3" fill="#2f6fb0"/></g>
+        <rect x="60" y="270" width="400" height="92" rx="6" fill="#8a5a2b"/><rect x="60" y="270" width="400" height="10" fill="#a8723c"/>
+        <use href="#sack" x="110" y="362"/><use href="#sack" x="170" y="362"/><use href="#sack" x="410" y="362"/>
+        <g fill="#f5b301"><ellipse cx="110" cy="312" rx="20" ry="6"/><ellipse cx="170" cy="312" rx="20" ry="6" fill="#e85d3c"/><ellipse cx="410" cy="312" rx="20" ry="6" fill="#fff"/></g>
+        <rect x="250" y="232" width="60" height="38" rx="4" fill="#2a1c05"/><text x="280" y="257" text-anchor="middle" font-size="13" fill="#f5b301" font-family="sans-serif">UPI</text>
+      </svg>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>અમારી દુકાનમાં શું મળે છે</h2>
+    <div class="grid" id="cats"></div>
+  </div></div>
+  <div class="band red"><div class="wrap two">
+    <div><h2>દુકાનનો સમય</h2><div class="hrs"><b>સોમ – શનિ</b><span>સવારે 7:30 થી રાત્રે 9:30</span><b>રવિવાર</b><span>સવારે 8 થી બપોરે 1</span></div></div>
+    <div><h2>પેમેન્ટ</h2><p>રોકડ, UPI (GPay, PhonePe, Paytm) અને મહિનાનું ખાતું. નિયમિત ગ્રાહકો માટે મહિનાના અંતે બિલ.</p></div>
+  </div></div>
+</section>
+
+<section data-p="about">
+  <div class="band"><div class="wrap two">
+    <div>
+      <h1>25 વર્ષથી જસદણની ભરોસાની દુકાન</h1>
+      <p>1998 માં રમેશભાઈએ નાની દુકાનથી શરૂઆત કરી. આજે બીજી પેઢી દુકાન ચલાવે છે, પણ નિયમ એ જ છે: સાચો તોલ, ચોખ્ખો માલ અને વાજબી ભાવ.</p>
+      <p>અમે ખેડૂતો પાસેથી સીધું અનાજ અને કઠોળ લાવીએ છીએ અને મસાલા દુકાનમાં જ દળાવીએ છીએ.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>સાચો તોલ</h3><p>ડિજિટલ વજનકાંટો, દરેક બિલ પર વજન.</p></div>
+      <div class="card"><h3>ઘરે ડિલિવરી</h3><p>₹500 થી વધુના ઓર્ડર પર 3 કિમી સુધી ફ્રી.</p></div>
+      <div class="card"><h3>તાજા મસાલા</h3><p>હળદર, મરચું, ધાણાજીરું દુકાનમાં જ દળેલાં.</p></div>
+      <div class="card"><h3>મહિનાનું ખાતું</h3><p>નિયમિત પરિવારો માટે મહિનાના અંતે હિસાબ.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section data-p="contact">
+  <div class="band"><div class="wrap two">
+    <div>
+      <h1>દુકાને આવો કે મેસેજ કરો</h1>
+      <p><b>સરનામું:</b> શાક માર્કેટ પાસે, મેઇન બજાર, જસદણ, જિ. રાજકોટ</p>
+      <p><b>ફોન:</b> <span style="white-space:nowrap">98XXX XXXXX</span> (ડેમો નંબર)</p>
+      <div class="map"><svg viewBox="0 0 400 240" role="img" aria-label="નકશો (ડેમો)"><rect width="400" height="240" fill="#e8eef0"/><path d="M0 150 H400 M140 0 V240 M260 0 L320 240" stroke="#fff" stroke-width="16"/><path d="M0 150 H400 M140 0 V240" stroke="#f5c84c" stroke-width="5"/><rect x="170" y="40" width="60" height="40" fill="#cfe6d2"/><rect x="20" y="170" width="90" height="50" fill="#cfe6d2"/><text x="200" y="66" font-size="12" text-anchor="middle" fill="#2a5">શાક માર્કેટ</text><path d="M200 138 c-14 -22 -22 -30 -22 -42 a22 22 0 0 1 44 0 c0 12 -8 20 -22 42z" fill="#d93025"/><circle cx="200" cy="96" r="8" fill="#fff"/><rect x="12" y="12" width="120" height="26" rx="4" fill="#fff"/><text x="22" y="30" font-size="12" fill="#1a73e8">Google Map (ડેમો)</text></svg></div>
+    </div>
+    <div class="card">
+      <h2>ઇન્ક્વાયરી મોકલો</h2>
+      <form id="f">
+        <label>તમારું નામ<input id="fn" required autocomplete="name"></label>
+        <label>મોબાઇલ નંબર<input id="fp" required inputmode="tel" autocomplete="tel"></label>
+        <label>શું જોઈએ છે?<textarea id="fm" rows="4"></textarea></label>
+        <button class="btn c" type="submit">મોકલો</button>
+        <p class="ok" id="ok" hidden>આભાર! ડેમોમાં મેસેજ ક્યાંય જતો નથી; અસલી વેબસાઇટમાં તે દુકાનદારના ઇમેઇલ કે WhatsApp પર પહોંચે.</p>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b>નવરંગ કિરાણા સ્ટોર</b><br>મેઇન બજાર, જસદણ</div>
+  <div class="soc" aria-label="સોશિયલ મીડિયા"><a href="#home" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fbeecb"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a href="#home" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbeecb" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a></div>
+  <div style="font-size:13px">વેબસાઇટ: VRN Digital Marketing</div>
+</div></footer>
+
+<div class="fab"><a class="call" href="#contact" aria-label="કૉલ કરો"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><button class="wa" data-wa="નમસ્તે, મારે માહિતી જોઈએ છે." aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></button></div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="WhatsApp ડેમો">
+  <div class="top">નવરંગ કિરાણા · WhatsApp</div>
+  <div class="bub" id="msg"></div>
+  <p class="n">ડેમો: અસલી વેબસાઇટમાં આ બટન દુકાનદારના WhatsApp પર આ મેસેજ સાથે સીધી ચેટ ખોલે છે.</p>
+  <button class="btn" id="close">બંધ કરો</button>
+</div>
+
+<script>
+{
+const cats=[["અનાજ અને કઠોળ","ઘઉં, ચોખા, બાજરી, તુવેર દાળ, મગ"],["તાજા મસાલા","હળદર, મરચું, ધાણાજીરું, ગરમ મસાલો"],["તેલ અને ઘી","સિંગતેલ, કપાસિયા તેલ, દેશી ઘી"],["રોજની વસ્તુઓ","સાબુ, ડિટર્જન્ટ, ચા, ખાંડ, બિસ્કિટ"]];
+const ic='<svg width="26" height="26" viewBox="0 0 24 24" fill="#2a1c05"><path d="M4 7h16l-2 13H6z"/><path d="M8 7a4 4 0 0 1 8 0" fill="none" stroke="#2a1c05" stroke-width="2"/></svg>';
+document.getElementById('cats').innerHTML=cats.map(c=>`<div class="card"><div class="ic">${ic}</div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+const pages=['home','about','contact'];
+const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';document.querySelectorAll('[data-p]').forEach(s=>s.classList.toggle('show',s.dataset.p===p));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));if(pages.includes(h))scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+const sh=document.getElementById('sheet');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wa]');if(b){document.getElementById('msg').textContent=b.dataset.wa;sh.hidden=false;document.getElementById('close').focus()}});
+document.getElementById('close').onclick=()=>sh.hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
+}
+</script>
+</body>
+</html>
