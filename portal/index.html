@@ -55,10 +55,10 @@ function step1(msg){box(`<p class="s">See your posts, reports and payments</p><f
  document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),er=document.getElementById('er');email=document.getElementById('e').value.trim().toLowerCase();er.textContent='';b.disabled=true;b.textContent='Please wait…';
   try{const ok=await sb.rpc('portal_allowed',{p_email:email});if(ok.error)throw ok.error;
    if(!ok.data){er.textContent='This email does not have portal access yet. Please contact VRN Digital Marketing.';return}
-   const r=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(r.error)throw r.error;step2()}
+   const r=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:'https://vrndigitalmarketing.com/portal/'}});if(r.error)throw r.error;step2()}
   catch(e){er.textContent=/rate|seconds/i.test(e.message||'')?'Too many tries. Please wait a few minutes and try again.':'Could not send the code. Please try again.'}
   finally{b.disabled=false;b.textContent='Send login code'}}}
-function step2(){box(`<p class="s">We sent a 6-digit code to<br><b>${esc(email)}</b></p><form id="f"><label>Login code</label><input id="c" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required><button class="m">Open my portal</button><div class="er" id="er"></div></form><button class="lnk" id="bk">Use a different email</button>`);
+function step2(){box(`<p class="s">We sent a login email to<br><b>${esc(email)}</b><br><br>Open the email and tap <b>the login link</b>. If the email has a code, type it below.</p><form id="f"><label>Login code</label><input id="c" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required><button class="m">Open my portal</button><div class="er" id="er"></div></form><button class="lnk" id="bk">Use a different email</button>`);
  document.getElementById('bk').onclick=()=>step1();document.getElementById('c').focus();
  document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),er=document.getElementById('er');b.disabled=true;
   const r=await sb.auth.verifyOtp({email,token:document.getElementById('c').value.trim(),type:'email'});b.disabled=false;
@@ -91,6 +91,7 @@ function view(d,em){const O=d.orders||[],F=d.files||[],R=d.reports||[];
  <h2>Your reports</h2>${reps||'<div class="empty">Your weekly and monthly reports will show here.</div>'}
  <div class="foot">Signed in as ${esc(em)}<br>Questions? <a href="https://vrndigitalmarketing.com/contact.html">Contact VRN Digital Marketing</a></div></div>`;
  document.getElementById('lo').onclick=out}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&/access_token|code=/.test(location.href)){history.replaceState(null,'',location.pathname);load()}});
 load().catch(()=>step1('Could not connect. Check the internet and try again.'));
 </script>
 </body>
