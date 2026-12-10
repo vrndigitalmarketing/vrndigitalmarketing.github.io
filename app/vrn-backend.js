@@ -112,7 +112,7 @@ async function portalSheet(edit){await pull();const{data,error}=await sb.from('p
  if(e)q('#pdl').onclick=async()=>{if(!q('#pdl').dataset.c){q('#pdl').dataset.c=1;q('#pdl').textContent='Tap again to remove';return}await sb.from('portal_access').delete().eq('email',e.email);d.remove();portalSheet()};
  q('#psv').onclick=async()=>{const name=q('#pn').value.trim(),em=q('#pe').value.trim().toLowerCase(),er=q('#per');
   if(!name)return er.textContent='Enter the client name';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent='Enter a correct email';if(em===OWNER)return er.textContent='This is the owner email';
-  const o=[...d.querySelectorAll('.po:checked')].map(x=>x.value),m=[...d.querySelectorAll('.pd:checked')].map(x=>x.value);if(!o.length&&!m.length)return er.textContent='Tick at least one order or client card';
+  const o=[...d.querySelectorAll('.po:checked')].map(x=>x.value),m=[...d.querySelectorAll('.pd:checked')].map(x=>x.value);
   const r=await sb.from('portal_access').upsert({email:em,name,order_ids:o,dm_ids:m,active:e?e.active:true});if(r.error)return er.textContent=r.error.message;
   d.remove();portalSheet()}}
 /* ---------- start ---------- */
