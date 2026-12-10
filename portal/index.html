@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Client Portal | VRN Digital Marketing</title>
+<link rel="icon" href="../assets/vrn-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1C397F;--ink:#23263A;--mu:#677089;--ln:#E2E6EE;--bg:#F4F6FA;--ok:#2C8542;--warn:#B4561E}
+*{box-sizing:border-box}body{margin:0;font:14.5px/1.6 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.top img{height:44px}.top b{color:var(--b);font-size:16px;display:block;line-height:1.2}.top span{color:var(--mu);font-size:12.5px}.top button{margin-left:auto}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#F2F4F8,#E5EBF8)}
+.box{width:min(400px,100%);background:#fff;border-radius:20px;padding:30px 24px;box-shadow:0 20px 50px rgba(28,57,127,.12)}
+.box img{height:58px;display:block;margin:0 auto 10px}.box h1{font-size:21px;text-align:center;color:var(--b);margin:4px 0 2px}.box p.s{text-align:center;color:var(--mu);margin:0 0 18px;font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input{width:100%;border:1px solid #DBE1EA;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+input.code{letter-spacing:8px;text-align:center;font-size:22px;font-weight:600}
+button{border:1px solid #DBE1EA;background:#fff;color:var(--b);border-radius:10px;padding:8px 14px;font:600 13px Poppins,sans-serif;cursor:pointer}
+button.m{width:100%;margin-top:18px;border:0;background:var(--b);color:#fff;font-size:15px;padding:14px;border-radius:12px}button:disabled{opacity:.6}
+.lnk{background:none;border:0;width:100%;margin-top:12px}
+.er{color:#B42F27;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+h2{font-size:17px;color:var(--b);margin:30px 0 12px}
+.hello{background:var(--b);color:#fff;border-radius:18px;padding:22px}.hello h1{margin:0;font-size:21px}.hello p{margin:4px 0 0;opacity:.85;font-size:13.5px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:12px}
+.card h3{margin:0 0 2px;font-size:15.5px}.mu{color:var(--mu);font-size:13px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.nums div{background:var(--bg);border-radius:12px;padding:10px}.nums small{display:block;color:var(--mu);font-size:11.5px}.nums b{font-size:16px}
+.due{color:var(--warn)}.paid{color:var(--ok)}
+.bar{height:8px;background:var(--bg);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.file{background:#fff;border:1px solid var(--ln);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.file .th{aspect-ratio:1;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;font-size:30px}
+.file div.t{padding:8px 10px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep p{margin:6px 0}.tag{display:inline-block;background:#E8EDF8;color:var(--b);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.empty{color:var(--mu);background:#fff;border:1px dashed var(--ln);border-radius:14px;padding:18px;text-align:center}
+.foot{text-align:center;color:var(--mu);font-size:12.5px;margin-top:40px}.foot a{color:var(--b)}
+@media(max-width:520px){.nums{grid-template-columns:1fr 1fr 1fr}.nums b{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../app/supabase.min.js"></script>
+<script>
+const URL_='https://ejnumnurgwfwdysanakt.supabase.co',KEY='sb_publishable_nwl7X4c8ChAQUXD9rjhv-Q_gPIBAu_E';
+const sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'vrn-portal'}});
+const root=document.getElementById('root'),LOGO='../assets/vrn-logo.png';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+(Math.round(+n||0)).toLocaleString('en-IN');
+const dt=v=>{if(!v)return'';const d=typeof v==='number'?new Date(v):new Date(v+'T00:00');return isNaN(d)?esc(v):d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+let email='';
+function box(html){root.innerHTML=`<div class="auth"><div class="box"><img src="${LOGO}" alt="VRN Digital Marketing"><h1>Client Portal</h1>${html}</div></div>`}
+function step1(msg){box(`<p class="s">See your posts, reports and payments</p><form id="f"><label>Your email</label><input id="e" type="email" autocomplete="email" required value="${esc(email)}"><button class="m">Send login code</button><div class="er" id="er">${esc(msg||'')}</div></form>`);
+ document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),er=document.getElementById('er');email=document.getElementById('e').value.trim().toLowerCase();er.textContent='';b.disabled=true;b.textContent='Please wait…';
+  try{const ok=await sb.rpc('portal_allowed',{p_email:email});if(ok.error)throw ok.error;
+   if(!ok.data){er.textContent='This email does not have portal access yet. Please contact VRN Digital Marketing.';return}
+   const r=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(r.error)throw r.error;step2()}
+  catch(e){er.textContent=/rate|seconds/i.test(e.message||'')?'Too many tries. Please wait a few minutes and try again.':'Could not send the code. Please try again.'}
+  finally{b.disabled=false;b.textContent='Send login code'}}}
+function step2(){box(`<p class="s">We sent a 6-digit code to<br><b>${esc(email)}</b></p><form id="f"><label>Login code</label><input id="c" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required><button class="m">Open my portal</button><div class="er" id="er"></div></form><button class="lnk" id="bk">Use a different email</button>`);
+ document.getElementById('bk').onclick=()=>step1();document.getElementById('c').focus();
+ document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),er=document.getElementById('er');b.disabled=true;
+  const r=await sb.auth.verifyOtp({email,token:document.getElementById('c').value.trim(),type:'email'});b.disabled=false;
+  if(r.error){er.textContent='Wrong or expired code. Please check and try again.';return}load()}}
+async function out(){await sb.auth.signOut();step1()}
+async function load(){const{data:{session}}=await sb.auth.getSession();if(!session)return step1();
+ root.innerHTML='<div class="auth"><p class="mu">Loading your portal…</p></div>';
+ const r=await sb.rpc('portal_me');if(r.error||!r.data||!r.data.ok){await sb.auth.signOut();return step1(r.error?'Could not load. Please try again.':'Your portal access is not active. Please contact VRN Digital Marketing.')}
+ view(r.data,session.user.email)}
+function view(d,em){const O=d.orders||[],F=d.files||[],R=d.reports||[];
+ const due=O.filter(o=>!o.cancelled).reduce((s,o)=>s+Math.max(0,(+o.amount||0)-(+o.recv||0)),0);
+ const orders=O.map(o=>{const a=+o.amount||0,p=+o.recv||0,left=Math.max(0,a-p),pc=o.tasks?Math.round(o.done/o.tasks*100):0;
+  return`<div class="card"><h3>${esc(o.product||'Service')}</h3><div class="mu">${esc(o.business||'')}${o.months?' · Month '+esc(o.months):''}${o.cancelled?' · Stopped':''}</div>
+  <div class="nums"><div><small>Total</small><b>${rs(a)}</b></div><div><small>Paid</small><b class="paid">${rs(p)}</b></div><div><small>Pending</small><b class="${left?'due':'paid'}">${rs(left)}</b></div></div>
+  ${left&&o.due?`<p class="mu" style="margin:10px 0 0">Next payment date: <b class="due">${dt(o.due)}</b></p>`:''}
+  ${o.tasks?`<div class="bar"><i style="width:${pc}%"></i></div><p class="mu" style="margin:6px 0 0">Work done: ${o.done} of ${o.tasks} (${pc}%)</p>`:''}
+  ${o.drive&&/^https?:\/\//.test(o.drive)?`<p style="margin:10px 0 0"><a href="${esc(o.drive)}" target="_blank" rel="noopener">📁 Open your files folder</a></p>`:''}</div>`}).join('');
+ const files=F.map(f=>{const img=/\.(jpe?g|png|webp|gif)(\?|$)/i.test(f.url||'')||/\.(jpe?g|png|webp|gif)$/i.test(f.name||'');const ok=/^https?:\/\//.test(f.url||'');if(!ok)return'';
+  return`<a class="file" href="${esc(f.url)}" target="_blank" rel="noopener"><div class="th" style="${img?`background-image:url('${esc(f.url)}')`:''}">${img?'':(/\.pdf/i.test(f.url)?'📄':/\.(mp4|mov)/i.test(f.url)?'🎬':'🔗')}</div><div class="t" title="${esc(f.title||f.name)}">${esc(f.title||f.name)}<br><span class="mu">${dt(f.at)}</span></div></a>`}).join('');
+ const L={spend:'Ad spend ₹',res:'Results',rev:'Revenue ₹',clicks:'Link clicks',qual:'Good leads',sales:'Sales',ctr:'CTR %',total:'Total results'};
+ const nums=x=>{const k=Object.keys(L).filter(k=>x[k]!=null&&x[k]!==''&&+x[k]);return k.length?`<div class="nums">${k.map(k=>`<div><small>${L[k]}</small><b>${esc(x[k])}</b></div>`).join('')}</div>`:''};
+ const reps=R.map(x=>x.kind==='monthly'?`<div class="card rep"><span class="tag">Monthly report · ${esc(x.ym||'')}</span>${nums(x)}
+   ${x.sum?`<p><b>Result:</b> ${esc(x.sum)}</p>`:''}${x.top?`<p><b>What worked best:</b> ${esc(x.top)}</p>`:''}${x.no?`<p><b>What did not work:</b> ${esc(x.no)}</p>`:''}${x.next?`<p><b>Next month:</b> ${esc(x.next)}</p>`:''}${x.need?`<p><b>What we need from you:</b> ${esc(x.need)}</p>`:''}</div>`
+  :`<div class="card rep"><span class="tag">Weekly update · ${dt(x.date)}</span>${nums(x)}
+   ${x.w?`<p><b>What worked:</b> ${esc(x.w)}</p>`:''}${x.c?`<p><b>What we changed:</b> ${esc(x.c)}</p>`:''}${x.n?`<p><b>Next week:</b> ${esc(x.n)}</p>`:''}${x.need?`<p><b>What we need from you:</b> ${esc(x.need)}</p>`:''}</div>`).join('');
+ root.innerHTML=`<div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><b>VRN Digital Marketing</b><span>Client Portal</span></div><button id="lo">Sign out</button></div>
+ <div class="hello"><h1>Hello, ${esc(d.name||'')}</h1><p>${due?`Pending payment: <b>${rs(due)}</b>`:'All payments are clear. Thank you!'}</p></div>
+ <h2>Your services and payments</h2>${orders||'<div class="empty">No services added yet.</div>'}
+ <h2>Your posts and work</h2>${files?`<div class="grid">${files}</div>`:'<div class="empty">Your finished posts and designs will show here.</div>'}
+ <h2>Your reports</h2>${reps||'<div class="empty">Your weekly and monthly reports will show here.</div>'}
+ <div class="foot">Signed in as ${esc(em)}<br>Questions? <a href="https://vrndigitalmarketing.com/contact.html">Contact VRN Digital Marketing</a></div></div>`;
+ document.getElementById('lo').onclick=out}
+load().catch(()=>step1('Could not connect. Check the internet and try again.'));
+</script>
+</body>
+</html>

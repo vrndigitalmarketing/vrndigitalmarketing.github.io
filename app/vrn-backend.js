@@ -68,13 +68,14 @@ async function ownerMenu(){const{data}=await sb.from('members').select('*').orde
  d.innerHTML=`<div><h3>Team logins</h3><p class="mu">New employees create a login on the sign-in page. Approve only people you know.</p>
  <b>Waiting for approval (${pend.length})</b>${pend.map(m=>`<div class="row"><span>${m.email}</span><button class="g" data-ap="${m.uid}">Approve</button><button data-rm="${m.uid}">Reject</button></div>`).join('')||'<p class="mu">No one is waiting.</p>'}
  <b>Approved (${ok.length})</b>${ok.map(m=>`<div class="row"><span>${m.email}</span><button data-off="${m.uid}">Remove access</button></div>`).join('')||'<p class="mu">No approved employees yet.</p>'}
+ <hr style="border:0;border-top:1px solid #E2E6EE;margin:16px 0"><h3>Client Portal</h3><p class="mu">Give a client login access to vrndigitalmarketing.com/portal. They see only their own posts, reports and pending payment.</p><button class="p" id="vcp">🔐 Client access</button>
  <hr style="border:0;border-top:1px solid #E2E6EE;margin:16px 0"><h3>Backup</h3><p class="mu">Download all app data as one file. Keep it safe on your phone or Google Drive. Do this once a month.</p><button class="p" id="vbk">Download backup</button>
  <hr style="border:0;border-top:1px solid #E2E6EE;margin:16px 0"><p class="mu">Signed in as ${emailv}</p><button class="p" id="vpw">🔑 Change my password</button> <button id="vlo2">Sign out</button> <button id="vcl">Close</button></div>`;
  document.body.appendChild(d);
  d.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{await sb.from('members').update({approved:true}).eq('uid',b.dataset.ap);d.remove();ownerMenu();checkPend()});
  d.querySelectorAll('[data-off]').forEach(b=>b.onclick=async()=>{if(b.dataset.c){await sb.from('members').update({approved:false}).eq('uid',b.dataset.off);d.remove();ownerMenu()}else{b.dataset.c=1;b.textContent='Tap again to remove'}});
  d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{await sb.from('members').delete().eq('uid',b.dataset.rm);d.remove();ownerMenu();checkPend()});
- d.querySelector('#vbk').onclick=backup;d.querySelector('#vpw').onclick=()=>{d.remove();pwSheet()};d.querySelector('#vlo2').onclick=logout;d.querySelector('#vcl').onclick=()=>d.remove()}
+ d.querySelector('#vbk').onclick=backup;d.querySelector('#vcp').onclick=()=>{d.remove();portalSheet()};d.querySelector('#vpw').onclick=()=>{d.remove();pwSheet()};d.querySelector('#vlo2').onclick=logout;d.querySelector('#vcl').onclick=()=>d.remove()}
 function pwSheet(){const d=document.createElement('div');d.className='vsheet';d.onclick=e=>{if(e.target===d)d.remove()};
  d.innerHTML=`<div><h3>Change password</h3><p class="mu">Login: ${emailv}</p><input id="vn1" type="password" placeholder="New password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #d5dbe8;border-radius:10px;font-size:16px"><input id="vn2" type="password" placeholder="New password again" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #d5dbe8;border-radius:10px;font-size:16px"><div class="er" id="vpe" style="color:#c62828;min-height:18px"></div><button class="p" id="vps">Save new password</button> <button id="vpc">Cancel</button></div>`;
  document.body.appendChild(d);d.querySelector('#vpc').onclick=()=>d.remove();
@@ -87,6 +88,33 @@ async function backup(){await pull();const all={};cache.forEach((v,p)=>{if(v!=nu
 async function checkPend(){if(!isOwn)return;const{data}=await sb.from('members').select('uid,email').eq('approved',false);pendN=(data||[]).filter(m=>m.email!==OWNER).length;const b=document.getElementById('vmb');if(b)b.innerHTML='👥'+(pendN?'<span class="vdot"></span>':'')}
 function menuBtn(){style();const b=document.createElement('button');b.className='vmenu';b.id='vmb';b.setAttribute('aria-label',isOwn?'Team logins and backup':'Account');b.innerHTML=isOwn?'👥':'⎋';b.onclick=()=>isOwn?ownerMenu():(confirmOut());document.body.appendChild(b);if(isOwn){checkPend();setInterval(checkPend,60000)}}
 function confirmOut(){const d=document.createElement('div');d.className='vsheet';d.onclick=e=>{if(e.target===d)d.remove()};d.innerHTML=`<div><h3>Account</h3><p class="mu">Signed in as ${emailv}</p><button class="p" id="vlo3">Sign out</button> <button id="vcl3">Close</button></div>`;document.body.appendChild(d);d.querySelector('#vlo3').onclick=logout;d.querySelector('#vcl3').onclick=()=>d.remove()}
+
+/* ---------- Client Portal access (owner only) ---------- */
+const pesc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function portalSheet(edit){await pull();const{data,error}=await sb.from('portal_access').select('*').order('created_at',{ascending:false});
+ const d=document.createElement('div');d.className='vsheet';d.onclick=e=>{if(e.target===d)d.remove()};
+ if(error){d.innerHTML=`<div><h3>Client Portal</h3><p class="mu">The portal is not set up in the database yet. Run the Client Portal SQL in Supabase first.</p><button id="vx">Close</button></div>`;document.body.appendChild(d);d.querySelector('#vx').onclick=()=>d.remove();return}
+ const ords=[],dms=[];cache.forEach((v,p)=>{if(v==null)return;const c=parent(p),id=p.split('/').pop();if((c==='orders'||c==='jobs')&&!ords.some(o=>o.id===id))ords.push({id,t:(v.client||'')+' · '+(v.product||'')+(v.business?' ('+v.business+')':'')});if(c==='dm')dms.push({id,t:v.name||id})});
+ ords.sort((a,b)=>a.t.localeCompare(b.t));dms.sort((a,b)=>a.t.localeCompare(b.t));
+ const rows=data||[],e=edit?rows.find(r=>r.email===edit):null,on=(arr,id)=>e&&(arr||[]).includes(id)?'checked':'';
+ const inp='width:100%;box-sizing:border-box;padding:11px;margin:4px 0;border:1px solid #d5dbe8;border-radius:10px;font-size:16px';
+ const box='max-height:180px;overflow:auto;border:1px solid #E2E6EE;border-radius:10px;padding:6px 10px;margin:4px 0 10px';
+ d.innerHTML=`<div><h3>Client Portal access</h3><p class="mu">Link: <b>vrndigitalmarketing.com/portal</b> — client logs in with email code. Weekly reports show after “Send to client”; monthly reports after you approve.</p>
+ ${rows.map(r=>`<div class="row"><span><b>${pesc(r.name)}</b><br><small class="mu">${pesc(r.email)} · ${r.order_ids.length} order(s)${r.active?'':' · OFF'}</small></span><button data-ed="${pesc(r.email)}">Edit</button><button data-tg="${pesc(r.email)}">${r.active?'Turn off':'Turn on'}</button></div>`).join('')||'<p class="mu">No client has access yet.</p>'}
+ <hr style="border:0;border-top:1px solid #E2E6EE;margin:14px 0"><b>${e?'Edit access':'Give access to a client'}</b>
+ <input id="pn" placeholder="Client name" style="${inp}" value="${pesc(e?e.name:'')}"><input id="pe" type="email" placeholder="Client email" style="${inp}" value="${pesc(e?e.email:'')}" ${e?'readonly':''}>
+ <p class="mu" style="margin:8px 0 0">Orders this client can see (payments, work, posts):</p><div style="${box}">${ords.map(o=>`<label style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:6px 0"><input type="checkbox" class="po" value="${pesc(o.id)}" ${on(e&&e.order_ids,o.id)} style="width:auto">${pesc(o.t)}</label>`).join('')||'<p class="mu">No orders yet.</p>'}</div>
+ <p class="mu" style="margin:0">Digital marketing client card (for reports):</p><div style="${box}">${dms.map(o=>`<label style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:6px 0"><input type="checkbox" class="pd" value="${pesc(o.id)}" ${on(e&&e.dm_ids,o.id)} style="width:auto">${pesc(o.t)}</label>`).join('')||'<p class="mu">No digital marketing clients yet.</p>'}</div>
+ <div class="er" id="per" style="color:#c62828;min-height:18px"></div><button class="p" id="psv">${e?'Save changes':'Give access'}</button> ${e?'<button id="pdl">Remove</button> ':''}<button id="pcl">Close</button></div>`;
+ document.body.appendChild(d);const q=s=>d.querySelector(s);q('#pcl').onclick=()=>d.remove();
+ d.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{d.remove();portalSheet(b.dataset.ed)});
+ d.querySelectorAll('[data-tg]').forEach(b=>b.onclick=async()=>{const r=rows.find(x=>x.email===b.dataset.tg);await sb.from('portal_access').update({active:!r.active}).eq('email',r.email);d.remove();portalSheet()});
+ if(e)q('#pdl').onclick=async()=>{if(!q('#pdl').dataset.c){q('#pdl').dataset.c=1;q('#pdl').textContent='Tap again to remove';return}await sb.from('portal_access').delete().eq('email',e.email);d.remove();portalSheet()};
+ q('#psv').onclick=async()=>{const name=q('#pn').value.trim(),em=q('#pe').value.trim().toLowerCase(),er=q('#per');
+  if(!name)return er.textContent='Enter the client name';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent='Enter a correct email';if(em===OWNER)return er.textContent='This is the owner email';
+  const o=[...d.querySelectorAll('.po:checked')].map(x=>x.value),m=[...d.querySelectorAll('.pd:checked')].map(x=>x.value);if(!o.length&&!m.length)return er.textContent='Tick at least one order or client card';
+  const r=await sb.from('portal_access').upsert({email:em,name,order_ids:o,dm_ids:m,active:e?e.active:true});if(r.error)return er.textContent=r.error.message;
+  d.remove();portalSheet()}}
 /* ---------- start ---------- */
 let ready=null,booted=false;
 async function start(){const{data:{session}}=await sb.auth.getSession();if(!session)return loginForm('in');
