@@ -44,6 +44,7 @@ function onbView(){const o=onbData();if(onbStep<0){let i=0;while(i<3&&o[ONB_DOCS
  const nm=(D.staff.find(s=>s.id===me)||{}).name||'';
  return css+hd+`<div class="card">${onbBar()}<h2 style="margin:0;color:#1C397F">Digital Signature</h2><div class="mu" style="margin-bottom:10px">ડિજિટલ સહી · Sign with your finger in the box below. / નીચેના box માં આંગળીથી સહી કરો.</div>
  <div class="mu" style="margin-bottom:8px">You are signing: Employee Details Form, Joining Terms, Office Rules and Employee Agreement.</div>
+${hrd(me).photo?'':`<div style="margin-bottom:12px;padding:12px;border:1px solid #DBE1EA;border-radius:12px"><b>Your photo / તમારો ફોટો</b><div style="display:flex;gap:10px;align-items:center;margin-top:6px"><img id="ophv" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;display:none"><label style="display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid #DBE1EA;cursor:pointer;font-size:13px">📷 Upload photo<input type="file" accept="image/*" style="display:none" onchange="pickPhoto(this,'ophv')"></label></div></div>`}
  <canvas id="sigc"></canvas><div class="row" style="margin-top:6px"><button class="g" onclick="onbClear()">Clear</button></div>
  <label class="mu" style="display:block;margin-top:10px">Full name (as signature) / પૂરું નામ<input id="onbnm" value="${esc(nm)}" autocomplete="off"></label>
  <div class="mu" style="margin-top:6px">Date: <b>${today()}</b></div>
@@ -56,13 +57,13 @@ function onbInit(){const c=$('sigc');if(!c)return;const r=c.getBoundingClientRec
  c.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke();onbSigDirty=true};
  c.onpointerup=c.onpointercancel=()=>{dn=false}}
 function onbClear(){const c=$('sigc');c.getContext('2d').clearRect(0,0,c.width,c.height);onbSigDirty=false}
-function onbSign(){const n=val('onbnm').trim();if(!onbSigDirty)return say('Please sign in the box');if(!n)return say('Please write your full name');if(!$('onbok2').checked)return say('Please tick the confirmation');
+function onbSign(){const n=val('onbnm').trim();if(!onbSigDirty)return say('Please sign in the box');if(!n)return say('Please write your full name');if(!$('onbok2').checked)return say('Please tick the confirmation');if(!hrd(me).photo&&!jPhoto)return say('Please upload your photo');
  const c=$('sigc'),t=document.createElement('canvas');t.width=480;t.height=Math.round(480*c.height/c.width);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
- const o=Object.assign({},onbData(),{v:ONB_V,sig:t.toDataURL('image/png'),signName:n,signedAt:Date.now()});save('hr',me,{onb:o},1);const h=D.hr.find(x=>x.id===me);if(h)h.onb=o;
+ const o=Object.assign({},onbData(),{v:ONB_V,sig:t.toDataURL('image/png'),signName:n,signedAt:Date.now()});const up={onb:o};if(!hrd(me).photo&&jPhoto)up.photo=jPhoto;save('hr',me,up,1);const h=D.hr.find(x=>x.id===me);if(h)Object.assign(h,up);
  say('Signed ✔ Welcome to the VRN team!');onbStep=-1;scrollTo(0,0);render()}
 /* owner: signed copy */
 function onbStatus(id){const o=onbData(id);return o.sig?`✅ Signed on ${new Date(o.signedAt).toLocaleDateString('en-GB')} by ${esc(o.signName||'')}`:o.terms?'⏳ Started, not signed yet':'⏳ Not signed yet'}
 function onbDoc(id){const o=onbData(id),s=report(id,today().slice(0,7)).s,dt=t=>t?new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
- return `<h2 class="dh">Employee Joining Documents</h2><p>Employee: <b>${esc(s.name||'')}</b> · ${esc(s.desig||'')}<br>Mobile: ${esc(s.phone||'-')} · Email: ${esc(s.email||'-')}</p>`+
+ return `<h2 class="dh">Employee Joining Documents</h2>${s.photo?`<img src="${esc(s.photo)}" style="width:90px;height:90px;object-fit:cover;border-radius:8px;float:right;border:1px solid #ccc">`:''}<p>Employee: <b>${esc(s.name||'')}</b> · ${esc(s.desig||'')}<br>Mobile: ${esc(s.phone||'-')} · Email: ${esc(s.email||'-')}</p>`+
  ONB_DOCS.map(d=>`<h3 style="margin:14px 0 4px">${d.t} <span style="font-weight:400;font-size:12px">(${d.tg})</span></h3><ol style="font-size:12.5px;margin:0;padding-left:20px">${d.p.map(x=>`<li>${x[0]}<br><span style="color:#555">${x[1]}</span></li>`).join('')}</ol><p style="font-size:12px;color:#2C8542">Accepted: ${dt(o[d.k])}</p>`).join('')+
  `<div style="display:flex;justify-content:space-between;gap:20px;margin-top:20px;align-items:flex-end"><div style="flex:1">${o.sig?`<img src="${o.sig}" style="max-width:220px;max-height:90px;display:block">`:''}<div style="border-top:1px solid #333;padding-top:4px;font-size:13px">Employee: ${esc(o.signName||'')} · Signed ${dt(o.signedAt)}</div></div><div style="flex:1"><div style="border-top:1px solid #333;padding-top:4px;font-size:13px">Owner signature & date</div></div></div>`}
