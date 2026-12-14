@@ -2,7 +2,7 @@
 D.vrnsoc=D.vrnsoc||[];
 const DW_FROM=()=>cfg().dwStart||'2026-12-04';
 /* first month = warning only; half-day cut starts from this date */
-const DW_CUT=()=>cfg().dwCut||'2027-01-04';
+const DW_CUT=()=>cfg().dwCut||'2027-02-15';
 const dwT=()=>{const d=new Date();return pd(d.getHours())+':'+pd(d.getMinutes())};
 const dwEnd=d=>new Date(d+'T23:59:59').getTime();
 const dwStaff=sid=>Object.assign({},D.staff.find(x=>x.id===sid),typeof hrd==='function'?hrd(sid):{});

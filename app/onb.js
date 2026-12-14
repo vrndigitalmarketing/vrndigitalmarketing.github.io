@@ -19,7 +19,7 @@ const ONB_DOCS=[
   ['Payments are taken only to the company UPI or bank. Never accept money in cash for yourself or on a personal number.','પેમેન્ટ ફક્ત કંપનીના UPI/બેંકમાં. અંગત નંબર પર કે રોકડ પોતાના માટે ક્યારેય ન લેવા.'],
   ['Check spelling, numbers, phone number and logo before sending any design or post to a client.','કોઈ પણ ડિઝાઇન/પોસ્ટ મોકલતાં પહેલાં જોડણી, આંકડા, ફોન નંબર અને લોગો તપાસવા.'],
   ['If work will be late, tell the owner and the client in advance.','કામ મોડું થવાનું હોય તો માલિક અને ક્લાયન્ટને પહેલાંથી જાણ કરવી.'],
-  ['Finish your daily must-do work in the app on time. From 4 January 2027, each day with must-do work left undone is a half-day deduction.','app માં રોજનું ફરજિયાત કામ સમયસર પૂરું કરવું. 4 જાન્યુઆરી 2027 થી કામ બાકી રહે તે દરેક દિવસ = અડધો દિવસ કપાત.'],
+  ['Finish your daily must-do work in the app on time. From 15 February 2027, each day with must-do work left undone is a half-day deduction.','app માં રોજનું ફરજિયાત કામ સમયસર પૂરું કરવું. 15 ફેબ્રુઆરી 2027 થી કામ બાકી રહે તે દરેક દિવસ = અડધો દિવસ કપાત.'],
   ['Save client files only in the app or the company Drive, never on personal accounts.','ક્લાયન્ટની ફાઇલો ફક્ત app અથવા કંપનીના Drive માં, અંગત account માં ક્યારેય નહીં.'],
   ['Keep the office clean and respect office property.','ઓફિસ સ્વચ્છ રાખવી અને ઓફિસની વસ્તુઓની કાળજી રાખવી.']]},
  {k:'agree',t:'Employee Agreement (Confidentiality)',tg:'કર્મચારી કરાર (ગુપ્તતા)',p:[
