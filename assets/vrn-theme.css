@@ -129,3 +129,14 @@ footer{border-top:1px solid var(--line)}
 #menu nav a{font-family:var(--serif);color:var(--navy)}
 #menu nav a:after{color:var(--grn)}
 html[lang=gu] .rot,html[lang=gu] .rot span{height:1.45em;line-height:1.45em}
+
+/* reels */
+.rsub{color:var(--mut);margin:8px 0 0}
+.rls{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rl{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0A0F2E;box-shadow:var(--sh2);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.rl:hover{transform:translateY(-5px);box-shadow:var(--sh3)}
+.rl video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer}
+@media (max-width:860px){.rls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 18px;gap:14px}.rl{flex:0 0 62%;scroll-snap-align:start}}
+.rsec .sh{display:block}
+@media (max-width:860px){.rls{scroll-padding-left:20px}}
