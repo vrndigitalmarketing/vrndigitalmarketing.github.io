@@ -140,3 +140,5 @@ html[lang=gu] .rot,html[lang=gu] .rot span{height:1.45em;line-height:1.45em}
 @media (max-width:860px){.rls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 18px;gap:14px}.rl{flex:0 0 62%;scroll-snap-align:start}}
 .rsec .sh{display:block}
 @media (max-width:860px){.rls{scroll-padding-left:20px}}
+.rls:has(.rl:only-child){grid-template-columns:minmax(0,300px)}
+@media (max-width:860px){.rls:has(.rl:only-child) .rl{flex-basis:70%}}
