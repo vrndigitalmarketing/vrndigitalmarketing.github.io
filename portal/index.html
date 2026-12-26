@@ -53,6 +53,7 @@ ol.rules{margin:0;padding-left:20px}ol.rules li{margin:6px 0}ol.rules li.hl{font
 <body>
 <div id="root"></div>
 <script src="../app/supabase.min.js"></script>
+<script src="inv.js?v=1" defer></script>
 <script>
 const URL_='https://ejnumnurgwfwdysanakt.supabase.co',KEY='sb_publishable_nwl7X4c8ChAQUXD9rjhv-Q_gPIBAu_E';
 const sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'vrn-portal'}});
@@ -133,7 +134,7 @@ function posts(){const F=(V.d.files||[]).filter(f=>/^https?:\/\//.test(f.url||''
   <div class="fb">${fb?(fb.s==='approved'?'<span class="ap">✔ Approved</span>':`<span class="ch">✎ Change asked</span><small>${esc(fb.n)}</small>`):''}
   <div class="fbb"><button class="g" data-ap="${esc(f.id)}">✔ Approve</button><button data-chg="${esc(f.id)}">✎ Change</button></div></div></div>`}).join('')}</div>`:'<div class="empty">Your finished posts and designs will show here.</div>'}`}
 function bills(){const O=V.d.orders||[];
- return`<h2>Bills and receipts</h2><p class="mu">Download your bill as PDF. On the print screen choose <b>Save as PDF</b>.</p>${O.map(o=>{const P=o.pays||[];return`<div class="card"><div class="row1"><div><h3>${esc(o.product)}</h3><div class="mu">${ono(o)} · ${dt(o.day)}</div></div><button data-bill="${esc(o.id)}">🧾 Full bill</button></div>
+ return`<h2>Bills and receipts</h2><p class="mu">Tap to download your bill or receipt as PDF.</p>${O.map(o=>{const P=o.pays||[];return`<div class="card"><div class="row1"><div><h3>${esc(o.product)}</h3><div class="mu">${ono(o)} · ${dt(o.day)}</div></div><button data-bill="${esc(o.id)}">🧾 Full bill</button></div>
   ${P.length?P.map((p,i)=>`<div class="li"><span>${dt(p.at)}</span><b style="margin-left:auto">${rs(p.amt)}</b><button style="margin-left:10px" data-rc="${esc(o.id)}|${i}">Receipt</button></div>`).join(''):'<p class="mu">No payment received yet.</p>'}</div>`}).join('')||'<div class="empty">No bills yet.</div>'}
  <div class="note">💡 ${esc(RULES[1])}</div>`}
 function reports(){const R=V.d.reports||[],L={spend:'Ad spend ₹',res:'Results',rev:'Revenue ₹',clicks:'Link clicks',qual:'Good leads',sales:'Sales',ctr:'CTR %',total:'Total results'};
@@ -155,24 +156,14 @@ function draw(){const d=V.d,b={home,cal,posts,bills,reports,rules}[V.tab]();
  root.querySelectorAll('[data-chg]').forEach(x=>x.onclick=()=>{const n=prompt('What change do you want in this post?');if(n&&n.trim())fb(x.dataset.chg,'changes',n.trim())})}
 async function fb(ref,s,n){const r=await sb.rpc('portal_feedback_set',{p_ref:ref,p_status:s,p_note:n});
  if(r.error||!r.data){alert('Could not save. Please try again.');return}const f=(V.d.files||[]).find(x=>x.id===ref);if(f)f.fb={s,n};draw()}
-function bill(id,pi){const o=(V.d.orders||[]).find(x=>x.id===id);if(!o)return;const P=o.pays||[],a=+o.amount||0,p=+o.recv||0,left=Math.max(0,a-p),rc=pi>=0,pay=rc?P[pi]:null;
- const no=rc?ono(o)+'-R'+(pi+1):ono(o),title=rc?'Payment Receipt':'Invoice',date=rc?dt(pay.at):dt(new Date().getTime());
- const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${no} ${title}</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>
- body{font:13px/1.6 Poppins,Arial,sans-serif;color:#23263A;margin:0;padding:32px}.h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1C397F;padding-bottom:16px}
- .h img{height:56px}.h .r{text-align:right}.h h1{margin:0;color:#1C397F;font-size:24px}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #DDE2EC;padding:9px 10px;text-align:left}th{background:#F0F3F9}
- td.n,th.n{text-align:right}.tot td{font-weight:700}.box{display:flex;gap:30px;margin-top:18px}.box div{flex:1}.mu{color:#677089}.st{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:600;background:${left&&!rc?'#FDEBD9;color:#B4561E':'#E6F3EA;color:#2C8542'}}
- .t{margin-top:22px;font-size:11.5px;color:#677089}.t li{margin:2px 0}.f{margin-top:26px;text-align:center;color:#677089;font-size:11.5px;border-top:1px solid #DDE2EC;padding-top:12px}@media print{body{padding:16px}}</style></head><body>
- <div class="h"><div><img src="https://vrndigitalmarketing.com/assets/vrn-logo.png"><div><b>VRN Digital Marketing</b><br>Pragati IT Park, Opp. AR Mall, VIP Road, Mota Varachha, Surat<br>📞 83068 95861 · ✉ info@vrndigitalmarketing.com<br>vrndigitalmarketing.com</div></div>
- <div class="r"><h1>${title}</h1><div>No: <b>${no}</b></div><div>Date: <b>${date}</b></div><div>Order: <b>${ono(o)}</b></div><div style="margin-top:6px"><span class="st">${rc?'PAID':left?'BALANCE DUE':'PAID IN FULL'}</span></div></div></div>
- <div class="box"><div><span class="mu">Bill to</span><br><b>${esc(o.client||V.d.name||'')}</b>${o.business?'<br>'+esc(o.business):''}<br>${esc(V.em)}</div><div><span class="mu">Service</span><br><b>${esc(o.product||'')}</b><br>${o.kind==='monthly'?'Monthly plan · Month '+(+o.months||1)+' · Start '+dt(o.day):'One-time work · '+dt(o.day)}</div></div>
- <table><tr><th>Description</th><th class="n">Amount</th></tr>
- ${rc?`<tr><td>Payment received for ${esc(o.product||'')} (${ono(o)})</td><td class="n">${rs(pay.amt)}</td></tr><tr class="tot"><td>Amount received</td><td class="n">${rs(pay.amt)}</td></tr>`
-  :`<tr><td>${esc(o.product||'')}${o.desc?'<br><span class="mu">'+esc(o.desc)+'</span>':''}</td><td class="n">${rs(a)}</td></tr><tr class="tot"><td>Total</td><td class="n">${rs(a)}</td></tr>
-  ${P.map((x,i)=>`<tr><td class="mu">Paid on ${dt(x.at)}</td><td class="n">– ${rs(x.amt)}</td></tr>`).join('')}<tr class="tot"><td>Balance due${left&&o.due?' (by '+dt(o.due)+')':''}</td><td class="n">${rs(left)}</td></tr>`}</table>
- <div class="t"><b>Terms</b><ul><li>All payments are non-refundable.</li><li>Extra posts / extra work are charged separately (extra post from ₹499).</li><li>Ad spend is paid by the client and is not part of this bill.</li><li>${esc(UPI_NOTE)}</li></ul></div>
- <div class="f">This is a computer-generated ${rc?'receipt':'invoice'} and does not need a signature. Thank you for your business!</div>
- <script>window.onload=()=>setTimeout(()=>print(),600)<\/script></body></html>`;
- const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to download the bill.');return}w.document.open();w.document.write(h);w.document.close()}
+function items(o){const T=(V.d.tasks||[]).filter(t=>t.order===o.id),m=+o.months||1,mon=o.kind==='monthly',inc={};
+ T.filter(t=>(+t.month||0)===m-1||!mon).forEach(t=>{const k=(t.label||'').replace(/\s\d+\/\d+$/,'');if(!k)return;inc[k]=(inc[k]||0)+(t.kind==='quota'?(+t.total||1):1)});
+ return Object.entries(inc).map(([k,q])=>q+' × '+k)}
+function bill(id,pi){const o=(V.d.orders||[]).find(x=>x.id===id);if(!o)return;const RC=pi>=0?{i:pi,p:(o.pays||[])[pi]}:null;
+ if(typeof vrnInvoice!=='function'){alert('Please wait a second and try again.');return}
+ const bt=document.activeElement;if(bt)bt.disabled=true;
+ vrnInvoice(Object.assign({},o,{dueDate:o.due||''}),items(o),V.d.upi||'',RC,f=>{if(bt)bt.disabled=false;if(!f){alert('Could not create the bill. Please try again.');return}
+  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)})}
 
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&/access_token|code=/.test(location.href)){history.replaceState(null,'',location.pathname);load()}});
 load().catch(()=>step1('Could not connect. Check the internet and try again.'));

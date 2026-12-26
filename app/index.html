@@ -1599,7 +1599,7 @@ function invCard(id){const o=D.orders.find(x=>x.id===id);if(!o)return;
   const money2=n=>'Rs. '+Number(n||0).toLocaleString('en-IN')+'.00';
   x.fillStyle=NV;x.fillRect(0,0,W,22);x.fillStyle='#36AA0B';x.fillRect(0,22,W,8);
   const lh2=150,lw=im.width*lh2/im.height;x.drawImage(im,P,70,lw,lh2);
-  T('VRN Digital Marketing',W-P,110,'bold 38px sans-serif',NV,'right');T('Surat, Gujarat, India',W-P,150,'26px sans-serif',MU,'right');T('Phone: +91 83068 95861',W-P,186,'26px sans-serif',MU,'right');T('Email: vrninfo7@gmail.com',W-P,222,'26px sans-serif',MU,'right');
+  T('VRN Digital Marketing',W-P,110,'bold 38px sans-serif',NV,'right');T('Pragati IT Park, Opp. AR Mall, VIP Road, Mota Varachha, Surat',W-P,150,'23px sans-serif',MU,'right');T('Phone: +91 83068 95861',W-P,186,'26px sans-serif',MU,'right');T('Email: vrninfo7@gmail.com',W-P,222,'26px sans-serif',MU,'right');
   x.fillStyle=LN;x.fillRect(P,262,W-2*P,2);
   T('INVOICE',P,350,'bold 80px sans-serif',NV);
   const pd=rem(o)===0;x.save();x.translate(W-P-170,320);x.rotate(-0.12);x.strokeStyle=pd?GR:'#C0392B';x.fillStyle=x.strokeStyle;x.lineWidth=7;x.strokeRect(-150,-48,300,96);x.font='bold 54px sans-serif';x.textAlign='center';x.fillText(pd?'PAID':'UNPAID',0,19);x.restore();
