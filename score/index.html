@@ -262,6 +262,7 @@ textarea{min-height:96px;resize:vertical}
 .paid .ph>div:first-child{flex:1;min-width:0}.paid .pr{font-size:clamp(24px,7.5vw,32px);flex:none}
 
 </style>
+<script src="/assets/track.js" defer></script>
 </head>
 <body>
 <div class="phone" id="ph">
@@ -434,6 +435,7 @@ function showQR(){const q=document.getElementById('qr');if(!q||!UPI)return;const
   const go=()=>{try{q.innerHTML='';new QRCode(q,{text:upiLink(),width:170,height:170,correctLevel:QRCode.CorrectLevel.M})}catch(e){}};
   if(window.QRCode)go();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=go;document.head.appendChild(sc)}}
 function result(){
+  if(!window.__vrnLead){window.__vrnLead=1;try{window.vrnTrack&&vrnTrack('Lead',{content_name:'Marketing Score'})}catch(e){}}
   const t=T[L],x=X[L],s=score(),lv=s<40?0:s<70?1:2,col=colOf(s);
   const weakAll=Q.map((q,i)=>({q,i,v:ans[i]})).filter(z=>z.v<2).sort((a,b)=>a.v-b.v||a.i-b.i),weak=weakAll.slice(0,3);
   const cats=CAT.map(c=>({n:c[L],en:c.en,v:Math.round(c.q.reduce((a,i)=>a+Math.max(ans[i],0),0)/(c.q.length*2)*100)}));
