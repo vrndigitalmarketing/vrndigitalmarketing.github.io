@@ -29,6 +29,37 @@ const DM_ORG=[
 ['o7',7,'Posting starts; captions and hashtags ready','First post link'],
 ['o8',14,'2-week check: reach, best posts, next ideas','Notes'],
 ['o9',30,'First monthly page report sent to the client','Report sent']];
+/* ---------- Tracking checklist (owner rule, 29 Dec 2026: no ads without tracking) ---------- */
+const TRK_WEB=[
+['w1','Meta Pixel created in the CLIENT’s own Business portfolio (not VRN’s)','Pixel ID'],
+['w2','VRN has Partner access to the client’s Pixel, ad account and Page','Screenshot of Partner access'],
+['w3','Pixel code is on every page of the client’s website','Page where it was checked'],
+['w4','Google Analytics (GA4) created in the client’s Google account + tag on the website','Measurement / tag ID'],
+['w5','Website domain verified in the client’s Business portfolio','Screenshot: Verified'],
+['w6','Client’s ad account verified (advertiser verification)','Screenshot or note'],
+['w7','Conversion event chosen (Lead / Contact / Purchase) and tracked on clicks or form','Event name'],
+['w8','Test done: event seen in Meta Events Manager (Test events) and in GA4 Realtime','Screenshot of the test']];
+const TRK_NOWEB=[
+['n1','VRN has Partner access to the client’s Page, Instagram and ad account','Screenshot of Partner access'],
+['n2','Client’s ad account verified (advertiser verification)','Screenshot or note'],
+['n3','Ad type chosen: Click-to-WhatsApp (chats counted by Meta) or Instant Form (leads counted by Meta)','Which type'],
+['n4','WhatsApp Business number connected to the Facebook Page (for Click-to-WhatsApp)','Number connected / not needed'],
+['n5','Test done: a test chat or test form reached the client and shows in Meta','Screenshot of the test'],
+['n6','Lead follow-up set: every lead is noted in Work App → Leads and the client confirms sales','Who notes the leads']];
+const trkNeed=c=>!dmOrg(c);
+const trkList=c=>c.web==='yes'?TRK_WEB:c.web==='no'?TRK_NOWEB:[];
+const trkOk=c=>!trkNeed(c)||(!!c.web&&trkList(c).every(x=>(c.trk||{})[x[0]]));
+const trkCount=c=>trkList(c).filter(x=>(c.trk||{})[x[0]]).length;
+async function trkStep(cid,k){const c=D.dm.find(x=>x.id===cid);if(!c)return;const p=val('tp_'+k).trim(),u=await dmUp('tf_'+k);if(!p&&!u)return say('Add proof: a note or a file');
+  const t=Object.assign({},c.trk||{});t[k]={d:today(),by:me,p:p,u:u};dmOpen='trk';await save('dm',cid,{trk:t},1);say('Checked ✔');render()}
+function trkUndo(cid,k){if(!owner)return;const c=D.dm.find(x=>x.id===cid);const t=Object.assign({},c.trk||{});delete t[k];dmOpen='trk';save('dm',cid,{trk:t},1);render()}
+function trkWeb(cid,v){dmOpen='trk';save('dm',cid,{web:v},1);render()}
+function trkSec(c){const T=c.trk||{},L=trkList(c),ok=trkOk(c);
+  let h=`<div class="card" style="background:${ok?'var(--grs)':'var(--bads)'};margin:8px 0"><b>${ok?'✅ Tracking ready – ads can start':'🔒 Ads cannot start yet'}</b><div class="mu">VRN rule: no ads without tracking. Every client’s Pixel, ad account and data stay in the client’s own name; VRN only gets Partner access.</div></div>`;
+  h+=`<div class="row"><span class="mu">Does the client have a website?</span><button class="${c.web==='yes'?'':'s'}" onclick="trkWeb('${c.id}','yes')">🌐 Yes, website</button><button class="${c.web==='no'?'':'s'}" onclick="trkWeb('${c.id}','no')">📱 No website</button></div>`;
+  if(!c.web)return h+'<p class="mu">Choose one to see the checklist.</p>';
+  h+=`<p class="mu">${c.web==='yes'?'Website client: Pixel + GA4 + domain + ad account, then a test.':'No website: use Click-to-WhatsApp or Instant Form ads, which Meta counts itself. No Pixel or GA4 needed.'}</p>`;
+  return h+L.map(x=>{const d=T[x[0]];return `<div style="border-top:1px solid var(--bd);padding:10px 0"><span class="tag ${d?'ok':'wr'}">${d?'✔':'To do'}</span> <b>${esc(x[1])}</b>${d?`<div class="mu">✔ ${esc(d.d)} by ${esc(dmName(d.by))}${d.p?' · '+esc(d.p):''}${d.u?` · <a href="${esc(d.u)}" target="_blank" rel="noopener">proof</a>`:''}${owner?` · <a href="#" onclick="trkUndo('${c.id}','${x[0]}');return false">undo</a>`:''}</div>`:`<div class="row"><input id="tp_${x[0]}" placeholder="Proof: ${esc(x[2])}"><label class="btn s" style="flex:0 0 auto">📎<input type="file" id="tf_${x[0]}" accept="image/*,application/pdf" style="display:none"></label><button onclick="trkStep('${c.id}','${x[0]}')">Done</button></div>`}</div>`}).join('')}
 const DM_FEST=[[1,14,'Uttarayan'],[1,26,'Republic Day'],[2,14,'Valentine’s Day'],[3,8,'Women’s Day'],[8,15,'Independence Day'],[12,25,'Christmas'],[1,1,'New Year']];
 const dmOrg=c=>c.type==='org';
 const dmSteps=c=>dmOrg(c)?DM_ORG:DM_ADS;
@@ -48,7 +79,7 @@ function dmNums(c){const m=n0(c.margin)/100,out={};
 function dmMonth(c,ym){const L=dmLogs(c.id).filter(l=>(l.date||'').slice(0,7)===ym),dl=L.filter(l=>l.kind==='daily'),wk=L.filter(l=>l.kind==='weekly');
   const s=(a,k)=>a.reduce((t,l)=>t+n0(l[k]),0);
   const spend=dl.length?s(dl,'spend'):s(wk,'spend'),res=dl.length?s(dl,'res'):s(wk,'res');
-  return{spend,res,rev:s(wk,'rev'),qual:s(wk,'qual'),sales:s(wk,'sales'),mins:s(dl,'mins')+s(L.filter(l=>l.kind==='change'),'mins'),posts:s(wk,'posts'),reels:s(wk,'reels'),reach:s(wk,'reach'),fol:s(wk,'fol'),newCre:s(wk,'newCre'),logs:dl.length}}
+  return{spend,res,rev:s(wk,'rev'),qual:s(wk,'qual'),sales:s(wk,'sales'),mins:s(dl,'mins')+s(L.filter(l=>l.kind==='change'),'mins'),posts:s(wk,'posts'),reels:s(wk,'reels'),reach:s(wk,'reach'),fol:s(wk,'fol'),newCre:s(wk,'newCre'),vis:s(wk,'vis'),pix:s(wk,'pix'),wa:s(wk,'wa'),chat:s(wk,'chat'),form:s(wk,'form'),logs:dl.length}}
 function dmResult(c){const t=today(),ym=t.slice(0,7),M=dmMonth(c,ym),dom=+t.slice(8),dim=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate();
   if(dmOrg(c)){const plan=16,done=M.posts+M.reels,exp=plan*dom/dim;if(!done&&dom<5)return{p:null,txt:'No data yet'};const p=Math.round(100*done/Math.max(1,exp));return{p,col:p>=80?'ok':p<50?'bad':'wr',txt:done+' of '+plan+' posts/reels'}}
   const g=n0(c.goal);if(!g)return{p:null,txt:'Set a monthly goal'};
@@ -64,6 +95,7 @@ function dmFocus(c){const t=today(),d0=c.start>addDays(-13)?c.start:addDays(-13)
   if(!parts.length)return{p:null};const wt=parts.reduce((a,b)=>a+b[0],0),p=Math.round(100*parts.reduce((a,b)=>a+b[0]*b[1],0)/wt);return{p,col:p>=90?'ok':p<60?'bad':'wr'}}
 function addDaysFrom(d,n){return new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10)}
 function dmAlerts(c){const t=today(),A=[],n=dmDay(c);if(c.status==='paused'||!c.start||c.start>t)return A;
+  if(trkNeed(c)&&!trkOk(c))A.push(['bad','Tracking checklist not complete ('+(c.web?trkCount(c)+'/'+trkList(c).length:'website yes/no not chosen')+'). Ads must not run.']);
   const st=c.steps||{},od=dmSteps(c).filter(s=>!st[s[0]]&&dmDate(c,s[1])<t);if(od.length)A.push(['bad',od.length+' step'+(od.length>1?'s':'')+' overdue. First: Day '+od[0][1]+' – '+od[0][2]]);
   const D2=[];for(let i=1,k=0;k<2&&i<10;i++){const d=addDays(-i);if(d<c.start)break;if(dmWork(d)){D2.push(d);k++}}
   if(D2.length===2&&!dmLogs(c.id,'daily').some(l=>D2.includes(l.date)||l.date===t))A.push(['bad','No daily log for 2 working days']);
@@ -89,7 +121,7 @@ function dmTab(){const L=D.dm.filter(dmMine).sort((a,b)=>(a.name||'').localeComp
   h+=L.length?L.map(c=>{const r=dmResult(c),f=dmFocus(c),M=dmMonth(c,today().slice(0,7)),n=dmDay(c);
     return `<div class="card" onclick="dmSel='${c.id}';dmOpen='';render();window.scrollTo(0,0)" style="cursor:pointer"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(c.name)}</b><span class="tag ${c.status==='paused'?'wr':''}">${c.status==='paused'?'Paused':n>0?'Day '+n:'Starts '+esc(c.start||'-')}</span></div>
     <div class="mu">${esc(c.plan||'')} · ${dmOrg(c)?'Posts & reels':c.type==='ecom'?'E-commerce':c.type==='local'?'Local store':'Lead generation'} · ${esc(dmName(c.assignee))}</div>
-    <div class="row" style="gap:6px">${pill(r,'Result')}${pill(f,'Focus')}<span class="tag">${M.mins} min this month</span></div><div class="mu" style="margin-top:4px">${esc(r.txt||'')}</div></div>`}).join(''):'<p class="mu">No client accounts yet.'+(owner?' Add one above.':' The owner will assign clients to you.')+'</p>';
+    <div class="row" style="gap:6px">${pill(r,'Result')}${pill(f,'Focus')}<span class="tag">${M.mins} min this month</span>${trkNeed(c)?`<span class="tag ${trkOk(c)?'ok':'bad'}">${trkOk(c)?'Tracking ✔':'Tracking 🔒'}</span>`:''}</div><div class="mu" style="margin-top:4px">${esc(r.txt||'')}</div></div>`}).join(''):'<p class="mu">No client accounts yet.'+(owner?' Add one above.':' The owner will assign clients to you.')+'</p>';
   return h}
 function dmToday(){const L=D.dm.filter(c=>c.assignee===me&&c.status!=='paused'),t=today();let h='';
   const due=[];L.forEach(c=>{const st=c.steps||{},n=dmDay(c);dmSteps(c).forEach(s=>{if(!st[s[0]]&&s[1]<=n)due.push([c,s])})});
@@ -107,6 +139,7 @@ function dmForm(c){c=c||{};const sel=(id,opts,v)=>`<select id="${id}">${opts.map
   <div class="row"><label class="mu">Plan${sel('dpl',[['Starter','Starter (posts & reels)'],['Growth','Growth'],['Branding + Marketing','Branding + Marketing'],['Custom','Custom']],c.plan||'Growth')}</label><label class="mu">Business type${sel('dty',[['lead','Lead generation'],['ecom','E-commerce'],['local','Local store'],['org','No ads: posts & reels only']],c.type||'lead')}</label></div>
   <div class="row"><label class="mu">Digital marketer${sel('das',[['','Not assigned']].concat(staff.map(s=>[s.id,s.name])),c.assignee||'')}</label>${i('dst','Day 1 (start date)',c.start||today(),'date')}</div>
   <div class="row">${i('dfb','Facebook page link',c.fb)}${i('dig','Instagram link',c.ig)}</div>
+  <div class="row"><label class="mu">Client has a website?${sel('dweb',[['','Choose'],['yes','Yes, website'],['no','No website']],c.web||'')}</label>${i('dwu','Website link (if yes)',c.site)}</div>
   <div class="row"><label class="mu"><input type="checkbox" id="dma"${c.meta?' checked':''}> Page access received in Meta Business Suite</label></div>
   <div class="row">${i('dg','Monthly goal (number)',c.goal,'number')}${i('du','Goal unit (leads, sales, calls…)',c.unit||'leads')}${i('db','Monthly ad budget ₹',c.budget,'number')}</div>
   <p class="mu" style="margin-top:10px"><b>The 4 numbers</b> (from the first meeting)</p>
@@ -114,7 +147,7 @@ function dmForm(c){c=c||{};const sel=(id,opts,v)=>`<select id="${id}">${opts.map
   <div class="row">${i('dmx','Max cost per result ₹ (optional, overrides)',c.maxCpa,'number')}</div>
   <div class="row"><button onclick="dmSave('${c.id||''}')">Save</button><button class="s" onclick="dmNew=false;dmOpen='';render()">Cancel</button></div></div>`}
 function dmSave(id){const nm=val('dn').trim();if(!nm)return say('Enter the client name');const as=val('das');
-  const ph=val('dp');const o={name:nm,plan:val('dpl'),type:val('dty'),assignee:as,assigneeName:as?dmName(as):'',start:val('dst')||today(),goal:n0(val('dg')),unit:val('du')||'leads',budget:n0(val('db')),margin:n0(val('dmg')),aov:n0(val('dav')),value:n0(val('dvl')),close:n0(val('dcl')),maxCpa:n0(val('dmx')),fb:val('dfb').trim(),ig:val('dig').trim(),meta:!!($('dma')||{}).checked};
+  const ph=val('dp');const o={name:nm,plan:val('dpl'),type:val('dty'),assignee:as,assigneeName:as?dmName(as):'',start:val('dst')||today(),goal:n0(val('dg')),unit:val('du')||'leads',budget:n0(val('db')),margin:n0(val('dmg')),aov:n0(val('dav')),value:n0(val('dvl')),close:n0(val('dcl')),maxCpa:n0(val('dmx')),fb:val('dfb').trim(),ig:val('dig').trim(),web:val('dweb'),site:val('dwu').trim(),meta:!!($('dma')||{}).checked};
   if((o.fb&&!/^https?:\/\//i.test(o.fb))||(o.ig&&!/^https?:\/\//i.test(o.ig)))return say('Page links must start with https://');
   const nid=id||uid();if(id){save('dm',id,o,true)}else{o.steps={};o.status='active';o.created=Date.now();save('dm',nid,o)}
   if(owner)save('dmph',nid,{phone:ph});
@@ -131,6 +164,7 @@ function dmClient(c){const n=dmDay(c),r=dmResult(c),f=dmFocus(c),N=dmNums(c),st=
   ${dmAlerts(c).map(a=>`<div style="margin-top:6px"><span class="tag ${a[0]}">!</span> ${esc(a[1])}</div>`).join('')}
   ${owner?`<div class="row"><button class="s" onclick="dmOpen='edit';render()">Edit account</button><button class="s" onclick="save('dm','${c.id}',{status:'${c.status==='paused'?'active':'paused'}'},1)">${c.status==='paused'?'Resume':'Pause'}</button></div>`:''}</div>`;
   if(dmOpen==='edit'&&owner)h+=dmForm(c);
+  if(trkNeed(c))h+=sec('trk','🎯 Tracking checklist ('+(c.web?trkCount(c)+'/'+trkList(c).length:'choose')+')'+(trkOk(c)?' ✅':' 🔒'),trkSec(c));
   /* steps */
   h+=sec('steps','✅ Day-wise steps ('+Object.keys(st).length+'/'+dmSteps(c).length+')',dmSteps(c).map(s=>{const done=st[s[0]],dd=dmDate(c,s[1]),cls=done?'ok':dd<t?'bad':dd===t?'wr':'';
     return `<div style="border-top:1px solid var(--bd);padding:10px 0"><span class="tag ${cls}">Day ${s[1]} · ${dd}</span> <b>${esc(s[2])}</b>${done?`<div class="mu">✔ Done ${esc(done.d)} by ${esc(dmName(done.by))}${done.p?' · '+esc(done.p):''}${done.u?` · <a href="${esc(done.u)}" target="_blank" rel="noopener">proof</a>`:''}</div>`:`<div class="row"><input id="sp_${s[0]}" placeholder="Proof: ${esc(s[3])}"><label class="btn s" style="flex:0 0 auto">📎<input type="file" id="sf_${s[0]}" accept="image/*,application/pdf" style="display:none"></label><button onclick="dmStep('${c.id}','${s[0]}')">Mark done</button></div>`}</div>`}).join(''));
@@ -150,6 +184,7 @@ function dmClient(c){const n=dmDay(c),r=dmResult(c),f=dmFocus(c),N=dmNums(c),st=
   const WL=dmLogs(c.id,'weekly').sort((a,b)=>a.date<b.date?1:-1);
   h+=sec('weekly','📊 Weekly update (Friday)',`<p class="mu">Numbers for the last 7 days + 5 lines for the client. Upload an Ads Manager screenshot as proof.</p>
    ${dmOrg(c)?`<div class="row"><input id="lw_posts" type="number" placeholder="Posts published"><input id="lw_reels" type="number" placeholder="Reels published"><input id="lw_reach" type="number" placeholder="Reach"><input id="lw_fol" type="number" placeholder="New followers"></div>`:`<div class="row"><input id="lw_spend" type="number" placeholder="Spend ₹ (7 days)"><input id="lw_res" type="number" placeholder="Results"><input id="lw_rev" type="number" placeholder="Revenue ₹ (if known)"></div>
+   <div class="row">${c.web==='yes'?'<input id="lw_vis" type="number" placeholder="Website visitors (GA4)"><input id="lw_pix" type="number" placeholder="Tracked leads (Pixel: Lead/Contact)"><input id="lw_wa" type="number" placeholder="WhatsApp clicks on website">':'<input id="lw_chat" type="number" placeholder="WhatsApp chats started (Meta)"><input id="lw_form" type="number" placeholder="Instant Form leads (Meta)">'}</div>
    <div class="row"><input id="lw_ctr" type="number" step="0.01" placeholder="CTR %"><input id="lw_clicks" type="number" placeholder="Link clicks"><input id="lw_qual" type="number" placeholder="Good-quality leads"><input id="lw_sales" type="number" placeholder="Sales from leads"><input id="lw_newCre" type="number" placeholder="New creatives tested"></div>`}
    <div class="row"><input id="lw_w" placeholder="What worked"><input id="lw_c" placeholder="What we changed"></div><div class="row"><input id="lw_n" placeholder="What we test next week"><input id="lw_need" placeholder="What we need from the client"></div>
    <div class="row"><label class="btn s">📎 Ads Manager screenshot<input type="file" id="lw_shot" accept="image/*" style="display:none"></label><button onclick="dmWeekly('${c.id}')">Save weekly update</button></div>
@@ -167,7 +202,7 @@ function dmDiag(c,w){if(dmOrg(c))return '';const ctr=n0(w.ctr),cl=n0(w.clicks),r
 function dmWeekMsg(c,w){if(dmOrg(c))return `Hello ${c.name} 🙏\nWeekly update from VRN Digital Marketing (${w.date})\n\n📱 ${n0(w.posts)} posts + ${n0(w.reels)} reels published · Reach ${n0(w.reach)} · New followers ${n0(w.fol)}\n✅ What worked: ${w.w||'-'}\n🔁 What we changed: ${w.c||'-'}\n🧪 Next week: ${w.n||'-'}\n🙏 Need from you: ${w.need||'-'}`;
   const cpa=n0(w.res)?Math.round(n0(w.spend)/n0(w.res)):0;return `Hello ${c.name} 🙏\nWeekly ads update from VRN Digital Marketing (${w.date})\n\n💰 Spend: ${money(w.spend)}\n🎯 Results: ${n0(w.res)} ${c.unit||'leads'}${cpa?' · '+money(cpa)+' each':''}\n${n0(w.rev)?'📈 Revenue: '+money(w.rev)+' (ROAS '+(n0(w.rev)/Math.max(1,n0(w.spend))).toFixed(1)+')\n':''}✅ What worked: ${w.w||'-'}\n🔁 What we changed: ${w.c||'-'}\n🧪 Next week: ${w.n||'-'}\n🙏 Need from you: ${w.need||'-'}`}
 async function dmUp(id){const f=$(id)&&$(id).files[0];if(!f||!assets)return '';try{const u=await assets.upload(f);return u.url||''}catch(e){say('Upload failed');return ''}}
-async function dmStep(cid,sid){const c=D.dm.find(x=>x.id===cid);if(!c)return;const p=val('sp_'+sid).trim(),u=await dmUp('sf_'+sid);if(!p&&!u)return say('Add proof: a note or a file');
+async function dmStep(cid,sid){const c=D.dm.find(x=>x.id===cid);if(!c)return;if(['s12','s13','s14','s15'].includes(sid)&&!trkOk(c)){dmOpen='trk';render();return say('🔒 Finish the Tracking checklist first. No ads without tracking.')}const p=val('sp_'+sid).trim(),u=await dmUp('sf_'+sid);if(!p&&!u)return say('Add proof: a note or a file');
   const st=Object.assign({},c.steps||{});st[sid]={d:today(),by:me,p:p,u:u};dmOpen='steps';await save('dm',cid,{steps:st},1);say('Step done ✔');render()}
 function dmDaily(cid){const c=D.dm.find(x=>x.id===cid);const id=cid+'_'+today()+'_'+me;
   const o={cid,kind:'daily',date:today(),by:me,mins:n0(val('ld_mins')),note:val('ld_note'),created:Date.now()};
@@ -175,7 +210,7 @@ function dmDaily(cid){const c=D.dm.find(x=>x.id===cid);const id=cid+'_'+today()+
   dmOpen='daily';save('dmlog',id,o);say('Daily log saved ✔');render()}
 function dmChange(cid){const w=val('lc_what').trim();if(!w)return say('Write what changed');dmOpen='change';save('dmlog',uid(),{cid,kind:'change',date:today(),by:me,what:w,why:val('lc_why'),mins:n0(val('lc_mins')),created:Date.now()});say('Change saved ✔');render()}
 async function dmWeekly(cid){const c=D.dm.find(x=>x.id===cid),o={cid,kind:'weekly',date:today(),by:me,w:val('lw_w'),c:val('lw_c'),n:val('lw_n'),need:val('lw_need'),created:Date.now(),sent:false};
-  (dmOrg(c)?['posts','reels','reach','fol']:['spend','res','rev','ctr','clicks','qual','sales','newCre']).forEach(k=>o[k]=n0(val('lw_'+k)));
+  (dmOrg(c)?['posts','reels','reach','fol']:['spend','res','rev','ctr','clicks','qual','sales','newCre','vis','pix','wa','chat','form']).forEach(k=>o[k]=n0(val('lw_'+k)));
   if(!dmOrg(c)&&!o.spend&&!o.res)return say('Enter the week’s spend and results');
   o.shot=await dmUp('lw_shot');if(!dmOrg(c)&&!o.shot)say('Tip: add an Ads Manager screenshot as proof');
   dmOpen='weekly';await save('dmlog',cid+'_w_'+today(),o);render()}
@@ -196,6 +231,7 @@ function dmMonthly(c){const ym=dmYm||addDaysFrom(today().slice(0,7)+'-01',-1).sl
    <div class="paper" style="margin-top:12px">${lh()}<h2 class="dh">Monthly Marketing Report · ${esc(ym)}</h2><p><b>${esc(c.name)}</b> · ${esc(c.plan||'')}</p>
    <p><b>Result:</b> ${goalLine}${R.sum?' — '+esc(R.sum):''}</p>
    <table class="ft"><tr><th>KPI</th><th>This month</th><th>Last month</th>${dmOrg(c)?'':'<th>Change</th>'}</tr>${rows.map(r=>`<tr>${r.map((x,i)=>i===0?`<th>${esc(x)}</th>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>
+   ${dmOrg(c)?'':`<h3 class="dh" style="font-size:15px;margin-top:14px">Tracking report</h3><table class="ft"><tr><th>Tracked result</th><th>This month</th><th>Last month</th></tr>${(c.web==='yes'?[['Website visitors (Google Analytics)',M.vis,P.vis],['Tracked leads (Meta Pixel)',M.pix,P.pix],['WhatsApp clicks on the website',M.wa,P.wa],['Cost per tracked lead',M.pix?money(Math.round(M.spend/M.pix)):'-',P.pix?money(Math.round(P.spend/P.pix)):'-']]:[['WhatsApp chats started (Meta)',M.chat,P.chat],['Instant Form leads (Meta)',M.form,P.form],['Cost per chat / lead',(M.chat+M.form)?money(Math.round(M.spend/(M.chat+M.form))):'-',(P.chat+P.form)?money(Math.round(P.spend/(P.chat+P.form))):'-']]).concat([['Good-quality leads',M.qual,P.qual],['Sales from leads (client confirmed)',M.sales,P.sales]]).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table><p class="mu">Tracking: ${trkOk(c)?'complete ✔':'not complete – numbers may be missing'} · ${c.web==='yes'?'Meta Pixel + Google Analytics':'Meta counts chats and form leads'}</p>`}
    <p><b>Top creatives and lessons:</b> ${esc(R.top||'-')}</p><p><b>What did not work:</b> ${esc(R.no||'-')}</p><p><b>Next month:</b> ${esc(R.next||'-')}</p><p><b>What we need from you:</b> ${esc(R.need||'-')}</p>
    <div class="pf">VRN Digital Marketing | Monthly Marketing Report${R.approved?' | Approved':''}</div></div>`}
 function dmMSave(cid,ym){save('dmlog',cid+'_m_'+ym,{cid,kind:'monthly',ym,date:today(),by:me,sum:val('mr_sum'),top:val('mr_top'),no:val('mr_no'),next:val('mr_next'),need:val('mr_need'),total:n0(val('mr_total')),approved:false,created:Date.now()});
@@ -219,7 +255,7 @@ async function dmAI(cid,ym){const c=D.dm.find(x=>x.id===cid);if(!c||typeof VRN==
   const CH=dmLogs(c.id,'change').filter(l=>(l.date||'').slice(0,7)===ym).map(l=>`${l.date}: ${l.what} (${l.why||''})`).join('\n');
   const prompt=`You write the monthly marketing report for a client of VRN Digital Marketing (Surat). Use ONLY the numbers below, never invent numbers. Simple English a business owner understands.
 Client: ${c.name}. Plan: ${c.plan}. Type: ${c.type}. Monthly goal: ${n0(c.goal)} ${c.unit||'results'}. Ad budget: ₹${n0(c.budget)}. Max cost per result: ${N.max?'₹'+N.max:'not set'}.
-This month (${ym}): spend ₹${M.spend}, results ${M.res}, good leads ${M.qual}, sales ${M.sales}, revenue ₹${M.rev}, posts ${M.posts}, reels ${M.reels}, reach ${M.reach}, new followers ${M.fol}, new creatives tested ${M.newCre}.
+This month (${ym}): spend ₹${M.spend}, results ${M.res}, good leads ${M.qual}, sales ${M.sales}, revenue ₹${M.rev}, posts ${M.posts}, reels ${M.reels}, reach ${M.reach}, new followers ${M.fol}, new creatives tested ${M.newCre}. Tracking: ${c.web==='yes'?'website visitors '+M.vis+', Pixel tracked leads '+M.pix+', WhatsApp clicks '+M.wa:'WhatsApp chats '+M.chat+', Instant Form leads '+M.form}.
 Last month (${pm}): spend ₹${P.spend}, results ${P.res}, good leads ${P.qual}, sales ${P.sales}, posts ${P.posts}, reels ${P.reels}.
 Weekly notes:\n${W||'none'}\nChanges made:\n${CH||'none'}
 Return ONLY JSON with these keys, each one short (1-2 sentences): {"sum":"goal vs result and why","top":"top creatives and lessons","no":"what did not work and why","next":"next month plan and budget","need":"what we need from the client"}`;
