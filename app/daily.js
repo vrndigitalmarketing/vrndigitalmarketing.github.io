@@ -52,7 +52,25 @@ function dwAlerts(){const t=today(),now=dwT(),A=[];
     if(!r&&now>'09:30'&&new Date().getDay()!==0&&!hol(t)&&!(typeof lvOk==='function'&&lvOk(s.id,t)))A.push({k:s.id+'_att',s,t:'Attendance not marked yet'});
     if(!r)return;
     dwNeeds(s.id,t).filter(x=>!x.done&&x.by<now).forEach(x=>A.push({k:s.id+'_'+x.k,s,t:x.t+' (by '+x.by+')'}))});
+  /* overdue tasks, one alert per employee */
+  const od={};D.tasks.filter(x=>x.kind!=='quota'&&overdue(x)).forEach(x=>{const k=x.assignee||'none';(od[k]=od[k]||[]).push(x)});
+  Object.keys(od).forEach(k=>{const s=D.staff.find(z=>z.id===k)||{id:k,name:k==='none'?'Not assigned':(od[k][0].assigneeName||'Team')};A.push({k:'od_'+k+'_'+t+'_'+od[k].length,s,t:od[k].length+' overdue task(s): '+od[k].slice(0,2).map(x=>x.title).join(', ')+(od[k].length>2?'…':'')})});
+  /* digital marketing: serious client alerts (no daily log, tracking not done, etc.) */
+  if(typeof dmAlerts==='function'&&D.dm)D.dm.forEach(c=>dmAlerts(c).filter(a=>a[0]==='bad').forEach((a,i)=>{const s=D.staff.find(z=>z.id===c.assignee)||{id:'dm',name:'Digital Marketing'};A.push({k:'dm_'+c.id+'_'+t+'_'+i,s,t:c.name+': '+a[1]})}));
   return A}
+/* owner: all tasks of every employee in one place */
+let OTF={st:'open',who:''};
+function ownerTasks(){const T=today(),who=OTF.who,st=OTF.st;
+  let L=D.tasks.filter(x=>(!who||(who==='none'?!x.assignee:x.assignee===who))&&(st==='all'||(st==='open'&&x.status!=='done')||(st==='late'&&overdue(x))||(st==='done'&&x.status==='done')||(st==='today'&&x.status!=='done'&&x.due===T)));
+  L.sort((a,b)=>(a.status==='done')-(b.status==='done')||(String(a.due)<String(b.due)?-1:1));
+  const cnt=f=>D.tasks.filter(f).length,staff=D.staff.filter(z=>z.role!=='sales'||D.tasks.some(x=>x.assignee===z.id));
+  const per=D.staff.map(z=>{const m=D.tasks.filter(x=>x.assignee===z.id);return{z,open:m.filter(x=>x.status!=='done').length,late:m.filter(overdue).length,done:m.filter(x=>x.status==='done'&&x.doneAt&&ds(new Date(x.doneAt)).startsWith(T.slice(0,7))).length}}).filter(r=>r.open||r.late||r.done);
+  const un=D.tasks.filter(x=>!x.assignee&&x.status!=='done').length;
+  let h=`<div class="kpis"><div class="kpi"><b>${cnt(x=>x.status!=='done')}</b><span class="mu">Open tasks</span></div><div class="kpi"><b class="${cnt(overdue)?'bad':''}">${cnt(overdue)}</b><span class="mu">Overdue</span></div><div class="kpi"><b>${cnt(x=>x.status!=='done'&&x.due===T)}</b><span class="mu">Due today</span></div><div class="kpi"><b class="${un?'wr':''}">${un}</b><span class="mu">Not assigned yet</span></div></div>`;
+  h+=`<div class="card"><b>👥 By employee (this month)</b>${per.length?per.map(r=>`<div class="li"><span><a href="#" onclick="OTF.who='${r.z.id}';render();return false">${esc(r.z.name)}</a></span><span><span class="tag">${r.open} open</span> <span class="tag ${r.late?'bad':'ok'}">${r.late} late</span> <span class="tag ok">${r.done} done</span></span></div>`).join(''):'<p class="mu">No tasks yet.</p>'}</div>`;
+  h+=`<div class="row"><select onchange="OTF.st=this.value;render()">${[['open','Open (not done)'],['today','Due today'],['late','Overdue'],['done','Done'],['all','All']].map(o=>`<option value="${o[0]}"${st===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><select onchange="OTF.who=this.value;render()"><option value="">All employees</option><option value="none"${who==='none'?' selected':''}>Not assigned</option>${D.staff.map(z=>`<option value="${z.id}"${who===z.id?' selected':''}>${esc(z.name)}</option>`).join('')}</select></div>`;
+  h+=`<p class="mu">${L.length} task(s)</p>`+(L.length?L.slice(0,200).map(x=>{const o=(D.orders||[]).find(y=>y.id===x.orderId)||{};return `<div class="card"><b>${esc(x.title)}</b> <span class="tag ${x.status==='done'?'ok':overdue(x)?'bad':'wr'}">${ST[x.status]||x.status}${overdue(x)?' · Overdue':''}</span><div class="mu">${o.client||o.name?esc(o.client||o.name)+' · ':''}${esc(x.product||'')} · Due: ${esc(x.due||'-')} · ${x.assignee?esc(x.assigneeName||((D.staff.find(z=>z.id===x.assignee)||{}).name)||''):'<b class="wr">Not assigned</b>'}${x.status==='done'?' · Took '+(x.mins||'-')+' min':''}</div></div>`}).join(''):'<p class="mu">No tasks for this filter.</p>');
+  return h}
 function dwOwnerCard(){const A=dwAlerts(),on=typeof Notification!=='undefined'&&Notification.permission==='granted';
   return `<div class="card ${A.length?'hl':''}"><b>🚨 Live alerts today (${A.length})</b>${on?'':` <button class="s" onclick="dwAsk()">🔔 Turn on phone alerts</button>`}
 ${A.length?A.map(a=>{const x=dwStaff(a.s.id);return `<div class="li"><span><b>${esc(a.s.name||'')}</b>: ${esc(a.t)}</span>${x.phone?`<a class="wa" target="_blank" rel="noopener" href="${wa(x.phone,'Hello '+(a.s.name||'')+', this work is not done yet: '+a.t+'. Please finish it now. – VRN')}">WhatsApp</a>`:''}</div>`}).join(''):'<p class="mu ok">Everyone is on time ✔</p>'}
