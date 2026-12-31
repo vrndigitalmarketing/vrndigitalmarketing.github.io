@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--b:#1C397F;--ink:#23263A;--mu:#677089;--ln:#E2E6EE;--bg:#F4F6FA;--ok:#2C8542;--warn:#B4561E}
-*{box-sizing:border-box}body{margin:0;font:14.5px/1.6 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}.demo{background:#FFF6D6;border:1px solid #F0C64A;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13.5px}body{margin:0;font:14.5px/1.6 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.top img{height:44px}.top b{color:var(--b);font-size:16px;display:block;line-height:1.2}.top span{color:var(--mu);font-size:12.5px}.top button{margin-left:auto}
 .auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#F2F4F8,#E5EBF8)}
@@ -62,6 +62,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const rs=n=>'₹'+(Math.round(+n||0)).toLocaleString('en-IN');
 const dt=v=>{if(!v)return'';const d=typeof v==='number'?new Date(v):new Date(v+'T00:00');return isNaN(d)?esc(v):d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
 let email='';
+const DEMO=/[?&]demo=1/.test(location.search);
 function box(html){root.innerHTML=`<div class="auth"><div class="box"><img src="${LOGO}" alt="VRN Digital Marketing"><h1>Client Portal</h1>${html}</div></div>`}
 function step1(msg){box(`<p class="s">See your posts, reports and payments</p><form id="f"><label>Your email</label><input id="e" type="email" autocomplete="email" required value="${esc(email)}"><button class="m">Send login code</button><div class="er" id="er">${esc(msg||'')}</div></form>`);
  document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),er=document.getElementById('er');email=document.getElementById('e').value.trim().toLowerCase();er.textContent='';b.disabled=true;b.textContent='Please wait…';
@@ -97,7 +98,7 @@ const addM=(ds,m)=>{if(!ds)return'';const d=new Date(ds+'T00:00');d.setMonth(d.g
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let V={d:null,tab:'home',cal:null,em:''};
 function view(d,em){V.d=d;V.em=em;if(!V.cal){const n=new Date();V.cal=new Date(n.getFullYear(),n.getMonth(),1)}draw()}
-function tabs(){const t=[['home','🏠 Home'],['cal','📅 Calendar'],['posts','🖼 Posts'],['bills','🧾 Bills'],['reports','📊 Reports'],['rules','📋 Rules']];
+function tabs(){const t=[['home','🏠 Home'],['cal','📅 Calendar'],['posts','🖼 Posts'],['bills','🧾 Bills'],['reports','📊 Reports'],['rules','📋 Rules']].filter(x=>!(DEMO&&x[0]==='bills'));
  return `<div class="tabs">${t.map(([k,l])=>`<button class="${V.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>`}
 function planCard(o,T){const mine=T.filter(t=>t.order===o.id),m=+o.months||1,mon=o.kind==='monthly',ren=mon?addM(o.day,m):'';
  const inc={};mine.filter(t=>(+t.month||0)===m-1||!mon).forEach(t=>{const k=(t.label||'').replace(/\s\d+\/\d+$/,'');if(!k)return;const q=t.kind==='quota'?(+t.total||1):1;inc[k]=(inc[k]||0)+q});
@@ -106,13 +107,13 @@ function planCard(o,T){const mine=T.filter(t=>t.order===o.id),m=+o.months||1,mon
  <div class="info"><div><small>Start date</small><b>${dt(o.day)}</b></div>${mon?`<div><small>Current month</small><b>Month ${m}</b></div><div><small>Renewal date</small><b class="${left?'due':''}">${dt(ren)}</b></div>`:''}<div><small>Status</small><b>${o.cancelled?'Stopped':pc===100?'Completed':'Running'}</b></div></div>
  ${o.desc?`<p class="mu" style="margin:10px 0 0"><b>Work details:</b> ${esc(o.desc)}</p>`:''}
  ${Object.keys(inc).length?`<p style="margin:12px 0 4px;font-weight:600">Included in your ${mon?'plan (this month)':'order'}:</p><ul class="inc">${Object.entries(inc).map(([k,q])=>`<li>${esc(k)}${q>1?' × '+q:''}</li>`).join('')}</ul>`:''}
- <div class="nums"><div><small>Total</small><b>${rs(a)}</b></div><div><small>Paid</small><b class="paid">${rs(p)}</b></div><div><small>Pending</small><b class="${left?'due':'paid'}">${rs(left)}</b></div></div>
+ ${DEMO?'':`<div class="nums"><div><small>Total</small><b>${rs(a)}</b></div><div><small>Paid</small><b class="paid">${rs(p)}</b></div><div><small>Pending</small><b class="${left?'due':'paid'}">${rs(left)}</b></div></div>`}
  ${left&&o.due?`<p class="mu" style="margin:10px 0 0">Next payment date: <b class="due">${dt(o.due)}</b></p>`:''}
  ${mine.length?`<div class="bar"><i style="width:${pc}%"></i></div><p class="mu" style="margin:6px 0 0">Work done: ${done} of ${mine.length} (${pc}%)</p>`:''}
- <div class="acts"><button data-bill="${esc(o.id)}">🧾 Download bill</button>${o.drive&&/^https?:\/\//.test(o.drive)?`<a class="btn" href="${esc(o.drive)}" target="_blank" rel="noopener">📁 Files folder</a>`:''}</div></div>`}
+ <div class="acts">${DEMO?'':`<button data-bill="${esc(o.id)}">🧾 Download bill</button>`}${o.drive&&/^https?:\/\//.test(o.drive)?`<a class="btn" href="${esc(o.drive)}" target="_blank" rel="noopener">📁 Files folder</a>`:''}</div></div>`}
 function home(){const d=V.d,O=d.orders||[],T=d.tasks||[];const due=O.filter(o=>!o.cancelled).reduce((s,o)=>s+Math.max(0,(+o.amount||0)-(+o.recv||0)),0);
  const wait=(d.files||[]).filter(f=>!f.fb).length,today=ymd(new Date()),soon=T.filter(t=>t.status!=='done'&&t.kind!=='quota'&&t.due>=today).slice(0,4);
- return`<div class="hello"><h1>Hello, ${esc(d.name||'')}</h1><p>${due?`Pending payment: <b>${rs(due)}</b>`:'All payments are clear. Thank you!'}${wait?` · <b>${wait}</b> post(s) waiting for your approval`:''}</p></div>
+ return`<div class="hello"><h1>Hello, ${esc(d.name||'')}</h1><p>${DEMO?'This is how your own portal looks when you join a VRN plan.':due?`Pending payment: <b>${rs(due)}</b>`:'All payments are clear. Thank you!'}${wait?` · <b>${wait}</b> post(s) waiting for your approval`:''}</p></div>
  ${soon.length?`<h2>Coming up</h2><div class="card">${soon.map(t=>`<div class="li"><span class="dot"></span><b>${dt(t.due)}</b>&nbsp; ${esc(t.label)} <span class="mu">· ${esc(t.product||'')}</span></div>`).join('')}</div>`:''}
  <h2>Your plan and services</h2>${O.map(o=>planCard(o,T)).join('')||'<div class="empty">No services added yet.</div>'}`}
 function cal(){const T=V.d.tasks||[],c=V.cal,y=c.getFullYear(),m=c.getMonth(),ym=y+'-'+String(m+1).padStart(2,'0');
@@ -127,8 +128,8 @@ function cal(){const T=V.d.tasks||[],c=V.cal,y=c.getFullYear(),m=c.getMonth(),ym
  <p class="mu"><i class="ev" style="display:inline-block">Planned</i> <i class="ev ok" style="display:inline-block">Done</i></p>
  ${quota.length?`<h2>This month's posts</h2><div class="card">${quota.map(t=>`<div class="li"><span class="dot"></span>${esc(t.label)}: <b>${+t.count||0} of ${+t.total||0}</b> done <span class="mu">· ${esc(t.product||'')}</span></div>`).join('')}</div>`:''}
  <h2>All work this month</h2>${list.length?`<div class="card">${list.map(t=>`<div class="li"><b style="min-width:88px;display:inline-block">${dt(t.due)}</b> ${esc(t.label)} <span class="mu">· ${t.status==='done'?'✔ Done':t.status==='doing'?'In progress':'Planned'}</span></div>`).join('')}</div>`:'<div class="empty">No work planned for this month.</div>'}`}
-function posts(){const F=(V.d.files||[]).filter(f=>/^https?:\/\//.test(f.url||''));
- return`<h2>Your posts and work</h2><p class="mu">Tap a post to open it. Please ✔ Approve it, or write the change you want.</p>${F.length?`<div class="grid">${F.map(f=>{const img=/\.(jpe?g|png|webp|gif)(\?|$)/i.test(f.url)||/\.(jpe?g|png|webp|gif)$/i.test(f.name||''),fb=f.fb;
+function posts(){const F=(V.d.files||[]).filter(f=>/^https?:\/\//.test(f.url||'')||(DEMO&&/^demo\//.test(f.url||'')));
+ return`<h2>Your posts and work</h2><p class="mu">Tap a post to open it. Please ✔ Approve it, or write the change you want.</p>${F.length?`<div class="grid">${F.map(f=>{const img=/\.(jpe?g|png|webp|gif|svg)(\?|$)/i.test(f.url)||/\.(jpe?g|png|webp|gif)$/i.test(f.name||''),fb=f.fb;
   return`<div class="file"><a href="${esc(f.url)}" target="_blank" rel="noopener"><div class="th" style="${img?`background-image:url('${esc(f.url)}')`:''}">${img?'':(/\.pdf/i.test(f.url)?'📄':/\.(mp4|mov)/i.test(f.url)?'🎬':'🔗')}</div></a>
   <div class="t" title="${esc(f.title||f.name)}">${esc(f.title||f.name)}<br><span class="mu">${dt(f.at)}</span></div>
   <div class="fb">${fb?(fb.s==='approved'?'<span class="ap">✔ Approved</span>':`<span class="ch">✎ Change asked</span><small>${esc(fb.n)}</small>`):''}
@@ -139,23 +140,23 @@ function bills(){const O=V.d.orders||[];
  <div class="note">💡 ${esc(RULES[1])}</div>`}
 function reports(){const R=V.d.reports||[],L={spend:'Ad spend ₹',res:'Results',rev:'Revenue ₹',clicks:'Link clicks',qual:'Good leads',sales:'Sales',ctr:'CTR %',total:'Total results'};
  const nums=x=>{const k=Object.keys(L).filter(k=>x[k]!=null&&x[k]!==''&&+x[k]);return k.length?`<div class="nums">${k.map(k=>`<div><small>${L[k]}</small><b>${esc(x[k])}</b></div>`).join('')}</div>`:''};
- const lk=(R.find(x=>x.kind==='monthly'&&/^https:\/\//.test(x.link||''))||{}).link;
- return`<h2>Your reports</h2>`+(lk?`<div class="card rep"><span class="tag">📊 Live report</span><p>See your website visitors, leads and Google searches any time.</p><p><a class="btn" href="${esc(lk)}" target="_blank" rel="noopener">Open live report</a></p></div>`:'')+(R.map(x=>x.kind==='monthly'?`<div class="card rep"><span class="tag">Monthly report · ${esc(x.ym||'')}</span>${nums(x)}${x.sum?`<p><b>Result:</b> ${esc(x.sum)}</p>`:''}${x.top?`<p><b>What worked best:</b> ${esc(x.top)}</p>`:''}${x.no?`<p><b>What did not work:</b> ${esc(x.no)}</p>`:''}${x.next?`<p><b>Next month:</b> ${esc(x.next)}</p>`:''}${x.need?`<p><b>What we need from you:</b> ${esc(x.need)}</p>`:''}</div>`
+ const lk=DEMO?'demo':(R.find(x=>x.kind==='monthly'&&/^https:\/\//.test(x.link||''))||{}).link;
+ return`<h2>Your reports</h2>`+(lk?`<div class="card rep"><span class="tag">📊 Live report</span><p>See your website visitors, leads and Google searches any time.</p><p>${DEMO?'<button onclick="alert(\'In your plan, this opens your own live dashboard: website visitors, leads, ad results and Google searches, updated every day.\')">Open live report</button>':`<a class="btn" href="${esc(lk)}" target="_blank" rel="noopener">Open live report</a>`}</p></div>`:'')+(R.map(x=>x.kind==='monthly'?`<div class="card rep"><span class="tag">Monthly report · ${esc(x.ym||'')}</span>${nums(x)}${x.sum?`<p><b>Result:</b> ${esc(x.sum)}</p>`:''}${x.top?`<p><b>What worked best:</b> ${esc(x.top)}</p>`:''}${x.no?`<p><b>What did not work:</b> ${esc(x.no)}</p>`:''}${x.next?`<p><b>Next month:</b> ${esc(x.next)}</p>`:''}${x.need?`<p><b>What we need from you:</b> ${esc(x.need)}</p>`:''}</div>`
   :`<div class="card rep"><span class="tag">Weekly update · ${dt(x.date)}</span>${nums(x)}${x.w?`<p><b>What worked:</b> ${esc(x.w)}</p>`:''}${x.c?`<p><b>What we changed:</b> ${esc(x.c)}</p>`:''}${x.n?`<p><b>Next week:</b> ${esc(x.n)}</p>`:''}${x.need?`<p><b>What we need from you:</b> ${esc(x.need)}</p>`:''}</div>`).join('')||'<div class="empty">Your weekly and monthly reports will show here.</div>')}
-function rules(){return`<h2>Work rules</h2><div class="card"><ol class="rules">${RULES.map((r,i)=>`<li${i===1||i===3?' class="hl"':''}>${esc(r)}</li>`).join('')}</ol></div>
+function rules(){if(DEMO)return`<h2>Work rules</h2><div class="card"><ol class="rules">${RULES.filter(r=>!/₹|refund/i.test(r)).map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>`;return`<h2>Work rules</h2><div class="card"><ol class="rules">${RULES.map((r,i)=>`<li${i===1||i===3?' class="hl"':''}>${esc(r)}</li>`).join('')}</ol></div>
  <div class="card"><h3>Extra work charges</h3><p class="mu" style="margin:6px 0 0">Extra post: from ₹499 each · Extra reel, extra design changes or new work: as per quote. Ask us on WhatsApp before ordering extra work.</p></div>`}
 function draw(){const d=V.d,b={home,cal,posts,bills,reports,rules}[V.tab]();
- root.innerHTML=`<div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><b>VRN Digital Marketing</b><span>Client Portal</span></div><button id="lo">Sign out</button></div>${tabs()}${b}
- <div class="foot">Signed in as ${esc(V.em)}<br>VRN Digital Marketing, Surat · 📞 83068 95861</div></div>
- <a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello VRN, I am '+(d.name||'')+' (client portal).')}" target="_blank" rel="noopener">💬 Message VRN</a>`;
- root.querySelector('#lo').onclick=out;
+ root.innerHTML=`<div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><b>VRN Digital Marketing</b><span>Client Portal</span></div><button id="lo">${DEMO?'Exit demo':'Sign out'}</button></div>${DEMO?'<div class="demo">👀 <b>DEMO</b> · Sample client “Shree Krishna Sweets” (fictional business, sample numbers). Tap the tabs to explore.</div>':''}${tabs()}${b}
+ <div class="foot">${DEMO?'<a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hello VRN, I saw the Client Portal demo. I want to know more about your plans.')+'" target="_blank" rel="noopener">💬 I want this for my business</a><br><br>':'Signed in as '+esc(V.em)+'<br>'}VRN Digital Marketing, Surat · 📞 83068 95861</div></div>
+ <a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent(DEMO?'Hello VRN, I saw the Client Portal demo.':'Hello VRN, I am '+(d.name||'')+' (client portal).')}" target="_blank" rel="noopener">💬 Message VRN</a>`;
+ root.querySelector('#lo').onclick=DEMO?()=>{location.href='../'}:out;
  root.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{V.tab=x.dataset.t;draw();scrollTo(0,0)});
  root.querySelectorAll('[data-cm]').forEach(x=>x.onclick=()=>{V.cal=new Date(V.cal.getFullYear(),V.cal.getMonth()+(+x.dataset.cm),1);draw()});
  root.querySelectorAll('[data-bill]').forEach(x=>x.onclick=()=>bill(x.dataset.bill,-1));
  root.querySelectorAll('[data-rc]').forEach(x=>x.onclick=()=>{const[a,i]=x.dataset.rc.split('|');bill(a,+i)});
  root.querySelectorAll('[data-ap]').forEach(x=>x.onclick=()=>fb(x.dataset.ap,'approved',''));
  root.querySelectorAll('[data-chg]').forEach(x=>x.onclick=()=>{const n=prompt('What change do you want in this post?');if(n&&n.trim())fb(x.dataset.chg,'changes',n.trim())})}
-async function fb(ref,s,n){const r=await sb.rpc('portal_feedback_set',{p_ref:ref,p_status:s,p_note:n});
+async function fb(ref,s,n){if(DEMO){const f=(V.d.files||[]).find(x=>x.id===ref);if(f)f.fb={s,n};draw();return}const r=await sb.rpc('portal_feedback_set',{p_ref:ref,p_status:s,p_note:n});
  if(r.error||!r.data){alert('Could not save. Please try again.');return}const f=(V.d.files||[]).find(x=>x.id===ref);if(f)f.fb={s,n};draw()}
 function items(o){const T=(V.d.tasks||[]).filter(t=>t.order===o.id),m=+o.months||1,mon=o.kind==='monthly',inc={};
  T.filter(t=>(+t.month||0)===m-1||!mon).forEach(t=>{const k=(t.label||'').replace(/\s\d+\/\d+$/,'');if(!k)return;inc[k]=(inc[k]||0)+(t.kind==='quota'?(+t.total||1):1)});
@@ -166,8 +167,16 @@ function bill(id,pi){const o=(V.d.orders||[]).find(x=>x.id===id);if(!o)return;co
  vrnInvoice(Object.assign({},o,{dueDate:o.due||''}),items(o),V.d.upi||'',RC,f=>{if(bt)bt.disabled=false;if(!f){alert('Could not create the bill. Please try again.');return}
   const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)})}
 
-sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&/access_token|code=/.test(location.href)){history.replaceState(null,'',location.pathname);load()}});
-load().catch(()=>step1('Could not connect. Check the internet and try again.'));
+function demoData(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=k=>ymd(new Date(y,m,k)),td=n.getDate(),st=(k,lab,ord)=>({order:ord,label:lab,due:d(k),status:k<td?'done':k===td?'doing':'todo',product:ord==='g1'?'Growth Plan':'Google Business Profile'}),pm=ymd(new Date(y,m-1,5));
+ const T=[{order:'g1',kind:'quota',label:'Social media posts',total:12,count:Math.min(12,Math.round(td/2.6)),due:d(1),month:1,product:'Growth Plan'},{order:'g1',kind:'quota',label:'Reels',total:4,count:Math.min(4,Math.floor(td/7)),due:d(1),month:1,product:'Growth Plan'},{order:'g1',kind:'quota',label:'Meta ads campaign (lead ads)',total:1,count:1,due:d(1),month:1,product:'Growth Plan'}];
+ [[2,'Post: Festival greeting'],[4,'Post: Product photo – Kaju Katli'],[6,'Reel: Behind the kitchen'],[8,'Post: Customer review'],[10,'Post: Weekend offer'],[12,'Ad check + weekly update'],[13,'Reel: Gift box packing'],[15,'Post: New arrival'],[17,'Post: Tips – storing sweets'],[19,'Ad check + weekly update'],[20,'Reel: Customer smiles'],[22,'Post: Combo offer'],[24,'Post: Thank you post'],[26,'Ad check + weekly update'],[27,'Reel: Morning fresh batch'],[28,'Monthly report + review call']].forEach(([k,l])=>{if(k<=new Date(y,m+1,0).getDate())T.push(st(k,l,'g1'))});
+ T.push({order:'b1',label:'Google Business Profile setup',due:pm,status:'done',product:'Google Business Profile'},{order:'b1',label:'10 photos + services on Google',due:pm,status:'done',product:'Google Business Profile'});
+ const F=[1,2,3,4,5,6].map(i=>({id:'f'+i,url:'demo/p'+i+'.svg',title:['Sankranti post','Gift box post','Weekend offer','Brand post','Reel cover','Thank-you post'][i-1],at:Date.now()-(7-i)*86400000*2,fb:i<4?{s:'approved',n:''}:i===4?{s:'changes',n:'Please make the logo bigger.'}:null}));
+ return{name:'Shree Krishna Sweets (DEMO)',orders:[{id:'g1',ono:1024,product:'Growth Plan',business:'Shree Krishna Sweets',kind:'monthly',months:2,day:pm,desc:'12 posts + 4 reels every month, Instagram + Facebook handling, Meta lead ads, free ads tracking + live report, monthly report and review call.'},{id:'b1',ono:1019,product:'Google Business Profile Setup',business:'Shree Krishna Sweets',kind:'once',day:pm,desc:'Profile created and verified, photos, services and opening hours added.'}],tasks:T,files:F,
+ reports:[{kind:'monthly',ym:ymd(new Date(y,m-1,1)).slice(0,7),link:'demo',spend:9000,clicks:1840,ctr:2.1,res:146,qual:61,sales:23,sum:'146 WhatsApp enquiries from ads, 61 good leads, 23 confirmed orders (shared by the client).',top:'Reel ad of the gift box with a WhatsApp button.',no:'Plain photo posts got low reach.',next:'More reels, a Sankranti combo offer ad, and Google reviews from happy customers.',need:'Photos of new sweets every week and quick replies to WhatsApp enquiries.'},
+ {kind:'weekly',date:d(Math.max(1,td-3)),spend:2100,clicks:430,res:38,qual:15,w:'Gift-box reel brought the most enquiries.',c:'Stopped the low-result ad and moved budget to the reel.',n:'Test a new Sankranti offer ad.',need:'Send this week\'s offer price list.'}]}}
+if(DEMO){view(demoData(),'demo')}else{sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&/access_token|code=/.test(location.href)){history.replaceState(null,'',location.pathname);load()}});
+load().catch(()=>step1('Could not connect. Check the internet and try again.'))}
 </script>
 </body>
 </html>
