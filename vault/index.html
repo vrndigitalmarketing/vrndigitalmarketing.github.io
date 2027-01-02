@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>My Vault</title><meta name="theme-color" content="#1C397F"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{--nv:#1C397F;--gr:#2C8542;--bad:#C0392B;--bg:#F3F5F9;--ln:#DBE1EA;--mu:#64708A}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif;background:var(--bg);color:#16203A;font-size:15px}
+.top{background:var(--nv);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.top b{font-size:17px;flex:1}.top button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:52px;z-index:4}
+.tabs button{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:8px 13px;font-size:14px;white-space:nowrap}
+.tabs button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+main{padding:12px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;margin:0 0 12px}
+h2{font-size:17px;margin:4px 0 10px}.mu{color:var(--mu);font-size:13px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;margin:4px 0}
+textarea{min-height:60px}.row{display:flex;gap:8px}.row>*{flex:1}
+button.p,.p{background:var(--nv);color:#fff;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+button.d{background:#fff;color:var(--bad);border:1px solid #F0C4BE;border-radius:10px;padding:7px 11px;font-size:13px;cursor:pointer}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.kpi div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px}.kpi b{display:block;font-size:21px;color:var(--nv);margin-top:2px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}.it:first-child{border-top:0}
+.it .m{flex:1;min-width:0}.it .m b{display:block;overflow-wrap:anywhere}.amt{font-weight:700;white-space:nowrap}
+.in{color:var(--gr)}.out{color:var(--bad)}
+.pw{font-family:ui-monospace,monospace;background:#F3F5F9;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:11px;background:#EEF2FB;color:var(--nv);border-radius:10px;padding:2px 8px;margin-right:4px}
+.center{max-width:420px;margin:8vh auto;padding:0 16px}.warn{background:#FFF6D6;border:1px solid #F0C64A;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;background:#EEF2FB;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:20;flex-direction:column}
+#viewer .vb{display:flex;gap:8px;padding:12px;justify-content:flex-end}#viewer .vc{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:8px}
+#viewer img{max-width:100%;max-height:100%}#viewer iframe{width:100%;height:100%;border:0;background:#fff}
+.hide{display:none}.small{font-size:12px}
+</style></head><body>
+<div id="app"><div class="center"><p class="mu">Loading…</p></div></div>
+<div id="viewer"><div class="vb"><button class="g" id="vdl">⬇ Download</button><button class="g" id="vx">✕ Close</button></div><div class="vc" id="vc"></div></div>
+<script src="../app/supabase.min.js"></script>
+<script>
+'use strict';
+const URL_='https://ejnumnurgwfwdysanakt.supabase.co',KEY='sb_publishable_nwl7X4c8ChAQUXD9rjhv-Q_gPIBAu_E',OWNER='vrninfo7@gmail.com';
+const sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id),A=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const uid=()=>Date.now().toString(36)+crypto.getRandomValues(new Uint32Array(2)).join('').slice(0,10);
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KEYC=null,REC=new Map(),TAB='home',lockT=null,ME='';
+const EXP_CAT=['Office rent','Electricity','Internet / Mobile','Salary','Tea / Snacks','Travel / Petrol','Software / Tools','Ads / Marketing','Stationery / Print','Repair / Maintenance','Furniture / Equipment','Other'];
+const MODES=['Cash','UPI','Bank','Card'];
+const PW_CAT=['Company','Personal'],DOC_CAT=['Personal','Company','ID / Legal','Bills','Screenshots','Photos','Other'];
+
+/* ---------- crypto ---------- */
+async function derive(pass,salt){const base=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encB(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes);const o=new Uint8Array(12+c.byteLength);o.set(iv);o.set(new Uint8Array(c),12);return o}
+async function decB(key,buf){const a=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12))}
+const encJ=async o=>b64(await encB(KEYC,te.encode(JSON.stringify(o))));
+const decJ=async(s,k=KEYC)=>JSON.parse(td.decode(await decB(k,ub64(s))));
+
+/* ---------- data ---------- */
+async function loadAll(){REC.clear();let from=0;for(;;){const{data,error}=await sb.from('vault').select('id,data,deleted').neq('id','meta').range(from,from+999);if(error)throw error;
+ for(const r of data){if(r.deleted)continue;try{REC.set(r.id,await decJ(r.data))}catch(e){console.warn('skip',r.id)}}if(data.length<1000)break;from+=1000}}
+async function put(id,obj){const{error}=await sb.from('vault').upsert({id,data:await encJ(obj),deleted:false,updated_at:new Date().toISOString()});if(error)throw error;REC.set(id,obj)}
+async function del(id){const r=REC.get(id);const{error}=await sb.from('vault').upsert({id,data:'-',deleted:true,updated_at:new Date().toISOString()});if(error)throw error;
+ if(r&&r.file)await sb.storage.from('vault').remove([r.file]);REC.delete(id)}
+const list=k=>[...REC.entries()].filter(([,v])=>v.k===k).map(([id,v])=>({id,...v}));
+async function saveFile(file){const buf=new Uint8Array(await file.arrayBuffer());const path=uid()+'.bin';
+ const{error}=await sb.storage.from('vault').upload(path,new Blob([await encB(KEYC,buf)],{type:'application/octet-stream'}),{upsert:false});if(error)throw error;return path}
+async function openFile(r){const{data,error}=await sb.storage.from('vault').download(r.file);if(error)throw error;
+ return new Blob([await decB(KEYC,await data.arrayBuffer())],{type:r.type||'application/octet-stream'})}
+
+/* ---------- lock ---------- */
+function lock(){KEYC=null;REC.clear();closeViewer();unlockScreen()}
+function bump(){clearTimeout(lockT);if(KEYC)lockT=setTimeout(lock,5*60*1000)}
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,bump,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&KEYC){clearTimeout(lockT);lockT=setTimeout(lock,60*1000)}});
+
+/* ---------- screens ---------- */
+function loginScreen(msg){A.innerHTML=`<div class="center"><div class="card"><h2>🔒 My Vault</h2><p class="mu">Owner login (Work App નો owner email અને password).</p>
+<input id="le" type="email" value="${OWNER}" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password">
+<button class="p" id="lb" style="width:100%;margin-top:6px">Login</button><p class="mu out" id="lm">${esc(msg||'')}</p></div></div>`;
+ $('lb').onclick=async()=>{$('lm').textContent='…';const{error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error){$('lm').textContent='Login failed: '+error.message;return}start()}}
+async function start(){const{data:{session}}=await sb.auth.getSession();if(!session)return loginScreen();
+ ME=(session.user.email||'').toLowerCase();if(ME!==OWNER){await sb.auth.signOut();return loginScreen('આ app ફક્ત owner માટે છે.')}unlockScreen()}
+async function unlockScreen(){const{data,error}=await sb.from('vault').select('data').eq('id','meta').maybeSingle();
+ if(error){A.innerHTML=`<div class="center"><div class="card"><h2>⚙️ Setup બાકી</h2><p>Supabase માં vault table હજુ બન્યું નથી. Claude એ આપેલો SQL એક વાર Supabase → SQL Editor માં ચલાવો.</p><p class="mu small">${esc(error.message)}</p><button class="p" onclick="location.reload()">ફરી try કરો</button></div></div>`;return}
+ const first=!data;
+ A.innerHTML=`<div class="center"><div class="card"><h2>🔑 ${first?'Master password બનાવો':'Vault ખોલો'}</h2>
+${first?`<div class="warn"><b>ખાસ ધ્યાન:</b> આ master password થી તમારો બધો data phone માં જ lock થાય છે. <b>ભૂલી જશો તો data કોઈ પણ રીતે પાછો નહીં મળે</b> (Claude કે Supabase પણ નહીં ખોલી શકે). કાગળ પર લખીને ઘરે સુરક્ષિત રાખો. Gmail કે Work App નો password ન રાખતા, નવો લાંબો password રાખો (ઓછામાં ઓછા 10 અક્ષર).</div>`:''}
+<input id="m1" type="password" placeholder="Master password" autocomplete="off">${first?'<input id="m2" type="password" placeholder="ફરી લખો" autocomplete="off">':''}
+<button class="p" id="mb" style="width:100%;margin-top:6px">${first?'બનાવો અને ખોલો':'Unlock'}</button><p class="mu" id="mm"></p>
+<button class="g" id="so" style="margin-top:8px">Logout</button></div></div>`;
+ $('so').onclick=async()=>{await sb.auth.signOut();loginScreen()};
+ const go=async()=>{const p=$('m1').value;$('mm').textContent='Opening… (થોડી સેકન્ડ)';
+  try{if(first){if(p.length<10)return $('mm').textContent='ઓછામાં ઓછા 10 અક્ષર રાખો.';if(p!==$('m2').value)return $('mm').textContent='બંને password સરખા નથી.';
+    const salt=crypto.getRandomValues(new Uint8Array(16));KEYC=await derive(p,salt);
+    const{error:e}=await sb.from('vault').insert({id:'meta',data:JSON.stringify({v:1,salt:b64(salt),chk:b64(await encB(KEYC,te.encode('vault-ok')))})});if(e)throw e}
+   else{const m=JSON.parse(data.data);const k=await derive(p,ub64(m.salt));try{if(td.decode(await decB(k,ub64(m.chk)))!=='vault-ok')throw 0}catch(_){$('mm').textContent='❌ Master password ખોટો છે.';return}KEYC=k}
+   await loadAll();bump();draw()}catch(e){console.error(e);KEYC=null;$('mm').textContent='Error: '+(e.message||e)}};
+ $('mb').onclick=go;$('m1').onkeydown=e=>{if(e.key==='Enter'&&!first)go()}}
+
+/* ---------- main ---------- */
+const TABS=[['home','🏠 Home'],['exp','💰 ખર્ચ'],['cash','💵 Cash'],['pw','🔑 Passwords'],['doc','📁 Documents']];
+function draw(){const body={home,exp,cash,pw,doc}[TAB]();
+ A.innerHTML=`<div class="top"><b>🔒 My Vault</b><button id="lk">Lock</button></div><div class="tabs">${TABS.map(([k,l])=>`<button data-t="${k}" class="${k===TAB?'on':''}">${l}</button>`).join('')}</div><main>${body}</main>`;
+ $('lk').onclick=lock;A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;draw();scrollTo(0,0)});wire()}
+let wire=()=>{};
+const ym=d=>(d||'').slice(0,7),thisM=()=>today().slice(0,7);
+function cashBal(){let b=0;list('cash').forEach(r=>b+=r.t==='in'?+r.a:-r.a);list('exp').forEach(r=>{if(r.mode==='Cash')b-=+r.a});return b}
+function home(){const m=thisM(),E=list('exp').filter(r=>ym(r.d)===m),tot=E.reduce((s,r)=>s+ +r.a,0),bc={};E.forEach(r=>bc[r.c]=(bc[r.c]||0)+ +r.a);
+ wire=()=>{};
+ return`<div class="kpi"><div><span class="mu">આ મહિનાનો ખર્ચ</span><b>${rs(tot)}</b></div><div><span class="mu">Cash હાથમાં</span><b class="${cashBal()<0?'out':''}">${rs(cashBal())}</b></div><div><span class="mu">Passwords</span><b>${list('pw').length}</b></div><div><span class="mu">Documents</span><b>${list('doc').length}</b></div></div>
+<div class="card"><h2>આ મહિનાનો ખર્ચ: category પ્રમાણે</h2>${Object.keys(bc).length?Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="it"><div class="m">${esc(c)}</div><div class="amt">${rs(v)}</div></div>`).join(''):'<p class="mu">હજુ કોઈ ખર્ચ નથી.</p>'}</div>
+<div class="card mu small">🔒 બધો data તમારા master password થી phone માં જ encrypt થઈને save થાય છે. 5 મિનિટ કંઈ ન કરો તો app આપોઆપ lock થાય છે.</div>`}
+
+/* expenses */
+let EM=thisM();
+function exp(){const E=list('exp').filter(r=>ym(r.d)===EM).sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at),tot=E.reduce((s,r)=>s+ +r.a,0);
+ wire=()=>{$('ea').onclick=async()=>{const a=+$('eam').value;if(!a)return alert('Amount લખો');await put(uid(),{k:'exp',d:$('ed').value||today(),a,c:$('ec').value,mode:$('emo').value,n:$('en').value.trim(),at:Date.now()});draw()};
+  $('em').onchange=e=>{EM=e.target.value||thisM();draw()};$('ecsv').onclick=()=>csv('expenses-'+EM,[['Date','Category','Amount','Paid by','Note'],...E.map(r=>[r.d,r.c,r.a,r.mode,r.n||''])]);
+  A.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('આ entry delete કરવી છે?')){await del(b.dataset.del);draw()}})};
+ return`<div class="card"><h2>➕ નવો ખર્ચ</h2><div class="row"><input id="ed" type="date" value="${today()}"><input id="eam" type="number" inputmode="decimal" placeholder="Amount ₹"></div>
+<div class="row"><select id="ec">${EXP_CAT.map(c=>`<option>${c}</option>`).join('')}</select><select id="emo">${MODES.map(c=>`<option>${c}</option>`).join('')}</select></div>
+<input id="en" placeholder="Note (કોને, શેના માટે)"><button class="p" id="ea" style="width:100%">Save</button><p class="mu small">"Cash" પસંદ કરો તો Cash હાથમાં આપોઆપ ઓછું થશે.</p></div>
+<div class="card"><div class="row" style="align-items:center"><input id="em" type="month" value="${EM}"><div style="text-align:right"><span class="mu">કુલ</span><br><b style="font-size:19px">${rs(tot)}</b></div></div>
+<button class="g" id="ecsv">⬇ Excel (CSV)</button>
+${E.map(r=>`<div class="it"><div class="m"><b>${esc(r.c)}</b><span class="mu small">${r.d} · ${esc(r.mode)}${r.n?' · '+esc(r.n):''}</span></div><div class="amt out">${rs(r.a)}</div><button class="d" data-del="${r.id}">✕</button></div>`).join('')||'<p class="mu">આ મહિનામાં કોઈ ખર્ચ નથી.</p>'}</div>`}
+
+/* cash */
+function cash(){const C=[...list('cash').map(r=>({...r,src:'c'})),...list('exp').filter(r=>r.mode==='Cash').map(r=>({...r,t:'out',why:r.c+(r.n?' · '+r.n:''),src:'e'}))].sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at);
+ wire=()=>{const add=t=>async()=>{const a=+$('ca').value;if(!a)return alert('Amount લખો');await put(uid(),{k:'cash',t,d:$('cd').value||today(),a,why:$('cw').value.trim(),at:Date.now()});draw()};
+  $('cin').onclick=add('in');$('cout').onclick=add('out');
+  $('ccsv').onclick=()=>csv('cash',[['Date','In/Out','Amount','Details'],...C.map(r=>[r.d,r.t,r.a,r.why||''])]);
+  A.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('આ entry delete કરવી છે?')){await del(b.dataset.del);draw()}})};
+ return`<div class="kpi"><div style="grid-column:span 2"><span class="mu">Cash હાથમાં (balance)</span><b class="${cashBal()<0?'out':''}">${rs(cashBal())}</b></div></div>
+<div class="card"><h2>Cash entry</h2><div class="row"><input id="cd" type="date" value="${today()}"><input id="ca" type="number" inputmode="decimal" placeholder="Amount ₹"></div>
+<input id="cw" placeholder="વિગત (client payment, bank માંથી ઉપાડ, …)"><div class="row"><button class="p" id="cin" style="background:var(--gr)">＋ Cash આવ્યા</button><button class="p" id="cout" style="background:var(--bad)">－ Cash ગયા</button></div></div>
+<div class="card"><button class="g" id="ccsv">⬇ Excel (CSV)</button>${C.map(r=>`<div class="it"><div class="m"><b>${esc(r.why||(r.t==='in'?'Cash in':'Cash out'))}</b><span class="mu small">${r.d}${r.src==='e'?' · ખર્ચ tab':''}</span></div><div class="amt ${r.t==='in'?'in':'out'}">${r.t==='in'?'+':'−'}${rs(r.a)}</div>${r.src==='c'?`<button class="d" data-del="${r.id}">✕</button>`:''}</div>`).join('')||'<p class="mu">હજુ કોઈ entry નથી.</p>'}</div>`}
+
+/* passwords */
+let PF='All',PQ='',PE=null;
+function pw(){const P=list('pw').filter(r=>(PF==='All'||r.c===PF)&&(!PQ||(r.name+' '+r.user+' '+(r.url||'')).toLowerCase().includes(PQ))).sort((a,b)=>a.name.localeCompare(b.name));
+ const e=PE?REC.get(PE)||{}:{};
+ wire=()=>{$('ps').onclick=async()=>{const name=$('pn').value.trim();if(!name)return alert('Account નું નામ લખો');
+   await put(PE||uid(),{k:'pw',name,c:$('pc').value,user:$('pu').value.trim(),pass:$('pp').value,url:$('pl').value.trim(),n:$('pno').value.trim(),at:Date.now()});PE=null;draw()};
+  $('pg').onclick=()=>{const cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';const r=crypto.getRandomValues(new Uint32Array(16));$('pp').value=[...r].map(x=>cs[x%cs.length]).join('');$('pp').type='text'};
+  if($('pcx'))$('pcx').onclick=()=>{PE=null;draw()};
+  $('pq').oninput=ev=>{PQ=ev.target.value.toLowerCase();const s=ev.target.selectionStart;draw();$('pq').focus();$('pq').setSelectionRange(s,s)};
+  A.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{PF=b.dataset.pf;draw()});
+  A.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const s=$('s_'+b.dataset.show);s.textContent=s.dataset.on?'••••••••':REC.get(b.dataset.show).pass||'';s.dataset.on=s.dataset.on?'':'1'});
+  A.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const [id,f]=b.dataset.copy.split('|');await navigator.clipboard.writeText(REC.get(id)[f]||'');b.textContent='✔ Copied';setTimeout(()=>{b.textContent=f==='pass'?'Copy password':'Copy ID'},1500);if(f==='pass')setTimeout(()=>navigator.clipboard.writeText('').catch(()=>{}),30000)});
+  A.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{PE=b.dataset.edit;draw();scrollTo(0,0)});
+  A.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('આ password delete કરવો છે?')){await del(b.dataset.del);draw()}})};
+ return`<div class="card"><h2>${PE?'✎ Edit':'➕ નવું account'}</h2><input id="pn" placeholder="Account (Gmail, Instagram VRN, Facebook personal…)" value="${esc(e.name)}">
+<select id="pc">${PW_CAT.map(c=>`<option ${e.c===c?'selected':''}>${c}</option>`).join('')}</select>
+<input id="pu" placeholder="ID / Email / Username / Phone" value="${esc(e.user)}" autocomplete="off">
+<div class="row"><input id="pp" type="password" placeholder="Password" value="${esc(e.pass)}" autocomplete="new-password"><button class="g" id="pg" style="flex:0 0 auto">🎲 નવો</button></div>
+<input id="pl" placeholder="Website / app link (optional)" value="${esc(e.url)}"><textarea id="pno" placeholder="Note: recovery email, backup codes ક્યાં રાખ્યા છે, વગેરે">${esc(e.n)}</textarea>
+<div class="row"><button class="p" id="ps">Save</button>${PE?'<button class="g" id="pcx">Cancel</button>':''}</div></div>
+<div class="card"><input id="pq" placeholder="🔍 Search" value="${esc(PQ)}"><div style="margin:6px 0">${['All',...PW_CAT].map(c=>`<button class="g" data-pf="${c}" style="${PF===c?'background:var(--nv);color:#fff':''}">${c}</button>`).join(' ')}</div>
+${P.map(r=>`<div class="it"><div class="m"><b>${esc(r.name)} <span class="tag">${esc(r.c)}</span></b><span class="mu small">${esc(r.user)}</span><br><span class="pw" id="s_${r.id}">••••••••</span>${r.url?`<br><a class="small" href="${esc(/^https?:/.test(r.url)?r.url:'https://'+r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.url)}</a>`:''}${r.n?`<div class="mu small">${esc(r.n)}</div>`:''}
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px"><button class="g" data-show="${r.id}">👁 Show</button><button class="g" data-copy="${r.id}|user">Copy ID</button><button class="g" data-copy="${r.id}|pass">Copy password</button><button class="g" data-edit="${r.id}">✎</button><button class="d" data-del="${r.id}">✕</button></div></div></div>`).join('')||'<p class="mu">કોઈ account નથી.</p>'}</div>`}
+
+/* documents */
+let DF='All',curBlob=null,curName='';
+function doc(){const Dl=list('doc').filter(r=>DF==='All'||r.c===DF).sort((a,b)=>b.at-a.at);
+ wire=()=>{$('du').onclick=async()=>{const fs=[...$('df').files];if(!fs.length)return alert('File પસંદ કરો');const big=fs.find(f=>f.size>25*1024*1024);if(big)return alert(big.name+' 25 MB થી મોટી છે.');
+   $('du').disabled=true;$('dm').textContent='Uploading…';
+   try{for(const f of fs){const file=await saveFile(f);await put(uid(),{k:'doc',title:$('dt').value.trim()||f.name,name:f.name,type:f.type,size:f.size,c:$('dc').value,file,at:Date.now()})}draw()}catch(e){$('dm').textContent='Error: '+e.message;$('du').disabled=false}};
+  A.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{DF=b.dataset.df;draw()});
+  A.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const r=REC.get(b.dataset.open);b.textContent='…';try{showViewer(await openFile(r),r.name)}catch(e){alert('Error: '+e.message)}b.textContent='👁 Open'});
+  A.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('આ document કાયમ માટે delete કરવું છે?')){await del(b.dataset.del);draw()}})};
+ const ic=t=>/^image/.test(t)?'🖼':/pdf/.test(t)?'📄':/sheet|excel|csv/.test(t)?'📊':/word|doc/.test(t)?'📝':'📎';
+ const sz=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+ return`<div class="card"><h2>⬆ Upload</h2><input id="df" type="file" multiple><input id="dt" placeholder="નામ (optional) – જેમ કે Aadhaar, Rent agreement"><select id="dc">${DOC_CAT.map(c=>`<option>${c}</option>`).join('')}</select>
+<button class="p" id="du" style="width:100%">Upload (encrypted)</button><p class="mu small" id="dm">Photo, PDF, screenshot, Excel… એક file 25 MB સુધી.</p></div>
+<div class="card"><div style="margin-bottom:6px">${['All',...DOC_CAT].map(c=>`<button class="g" data-df="${c}" style="margin:2px;${DF===c?'background:var(--nv);color:#fff':''}">${c}</button>`).join('')}</div>
+${Dl.map(r=>`<div class="it"><div class="thumb">${ic(r.type||'')}</div><div class="m"><b>${esc(r.title)}</b><span class="mu small">${esc(r.c)} · ${sz(r.size||0)} · ${new Date(r.at).toLocaleDateString('en-IN')}</span><div style="margin-top:6px;display:flex;gap:6px"><button class="g" data-open="${r.id}">👁 Open</button><button class="d" data-del="${r.id}">✕</button></div></div></div>`).join('')||'<p class="mu">કોઈ document નથી.</p>'}</div>`}
+
+/* viewer + csv */
+function showViewer(blob,name){closeViewer();curBlob=URL.createObjectURL(blob);curName=name;const vc=$('vc');
+ vc.innerHTML=/^image/.test(blob.type)?`<img src="${curBlob}" alt="">`:/pdf/.test(blob.type)?`<iframe src="${curBlob}"></iframe>`:`<p style="color:#fff">Preview નથી. Download કરીને ખોલો.</p>`;$('viewer').style.display='flex'}
+function closeViewer(){$('viewer').style.display='none';$('vc').innerHTML='';if(curBlob)URL.revokeObjectURL(curBlob);curBlob=null}
+$('vx').onclick=closeViewer;$('vdl').onclick=()=>{if(!curBlob)return;const a=document.createElement('a');a.href=curBlob;a.download=curName||'file';a.click()};
+function csv(name,rows){const s='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=name+'.csv';a.click()}
+
+start().catch(e=>{A.innerHTML='<div class="center"><div class="card">Error: '+esc(e.message)+'</div></div>'});
+</script></body></html>
